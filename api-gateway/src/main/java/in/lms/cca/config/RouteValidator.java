@@ -52,6 +52,7 @@ public class RouteValidator {
 					"/admin-service/get-all-country",
 					"/admin-service/get-all-active-country",
 					"/admin-service/get-all-state",
+					"/admin-service/get-all-active-state",
 					"/admin-service/get-all-city",
 					"/admin-service/get-city-by-state-id",
 					"/admin-service/get-intent-by-unique-code",
