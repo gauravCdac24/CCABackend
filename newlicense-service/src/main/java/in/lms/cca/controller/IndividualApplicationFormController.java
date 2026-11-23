@@ -3655,17 +3655,48 @@ List<ApplicationDocument> sortedActiveDocuments = applicationDocument.stream()
 		            return new ResponseEntity<>("Invalid date format. Please use yyyy-MM-dd.", HttpStatus.BAD_REQUEST);
 		        }
 
-		        // Save Bank Draft
-		        BankDraft bankDraft = new BankDraft();
+		        IntentApplication intentApplication = intentAppServ.getIntentByIntentAppId(Long.valueOf(bankDraftDTO.getIntentId()));
+
+		        // Keep only one Active draft per intent: reuse Form4 draft when id is sent,
+		        // otherwise inactivate existing Active rows before inserting payment draft.
+		        Long paymentBankDraftId = null;
+		        if (bankDraftDTO.getBankDraftId() != null && !bankDraftDTO.getBankDraftId().trim().isEmpty()) {
+		            try {
+		                paymentBankDraftId = Long.valueOf(bankDraftDTO.getBankDraftId().trim());
+		            } catch (NumberFormatException e) {
+		                return new ResponseEntity<>("Invalid Bank Draft ID format.", HttpStatus.BAD_REQUEST);
+		            }
+		        }
+
+		        List<BankDraft> existingDrafts = bankDraftServ.findIntentWithoutAppById(intentApplication.getIntentAppId());
+		        BankDraft draftToReuse = null;
+		        if (existingDrafts != null) {
+		            for (BankDraft existing : existingDrafts) {
+		                if (existing == null) {
+		                    continue;
+		                }
+		                if (paymentBankDraftId != null && paymentBankDraftId.equals(existing.getBankDraftId())) {
+		                    draftToReuse = existing;
+		                    continue;
+		                }
+		                if ("Active".equalsIgnoreCase(existing.getStatus())) {
+		                    existing.setStatus("Inactive");
+		                    bankDraftServ.updateBankDraft(existing);
+		                }
+		            }
+		        }
+
+		        BankDraft bankDraft = draftToReuse != null ? draftToReuse : new BankDraft();
 		        bankDraft.setTransactionType(transactionType);
 		        bankDraft.setDraftNo(referenceNo);
 		        bankDraft.setAmount(Integer.valueOf(bankDraftDTO.getAmount()));
 		        bankDraft.setBankName(bankDraftDTO.getBankName());
 		        bankDraft.setIssueDate(issueDate);
 		        bankDraft.setStatus("Active");
-		        IntentApplication intentApplication = intentAppServ.getIntentByIntentAppId(Long.valueOf(bankDraftDTO.getIntentId()));
 		        bankDraft.setIntentAppId(intentApplication);
-		        Optional<BankDraft> savedBankDraft = bankDraftServ.addBankDraft(bankDraft);
+		        Optional<BankDraft> savedBankDraft = draftToReuse != null
+		        		? bankDraftServ.updateBankDraft(bankDraft)
+		        		: bankDraftServ.addBankDraft(bankDraft);
 		        
 		        // Fetch the intent application
 		        IntentApplication intentApplication1 = intentAppServ.getIntentByIntentAppId(Long.valueOf(bankDraftDTO.getIntentId()));

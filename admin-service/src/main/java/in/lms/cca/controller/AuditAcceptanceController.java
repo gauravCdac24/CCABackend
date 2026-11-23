@@ -327,11 +327,27 @@ public class AuditAcceptanceController {
 				Path filePath = filePathOpt.get();
 				Resource resource = new UrlResource(filePath.toUri());
 				if (resource.exists()) {
+					String storedName = document.getFileName() != null && !document.getFileName().isBlank()
+							? document.getFileName()
+							: resource.getFilename();
+					String lower = storedName != null ? storedName.toLowerCase() : "";
 					String contentType = Files.probeContentType(filePath);
+					// Admin uploads only .doc/.docx — never serve as PDF.
+					if (contentType == null || contentType.isBlank()
+							|| contentType.contains("application/pdf")
+							|| contentType.contains("text/")) {
+						if (lower.endsWith(".doc")) {
+							contentType = "application/msword";
+						} else if (lower.endsWith(".docx")) {
+							contentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+						} else {
+							contentType = "application/octet-stream";
+						}
+					}
 					return ResponseEntity.ok()
-							.contentType(MediaType.parseMediaType(
-									contentType != null ? contentType : "application/octet-stream"))
-							.header("Content-Disposition", "attachment; filename=\"" + resource.getFilename() + "\"")
+							.contentType(MediaType.parseMediaType(contentType))
+							.header("Content-Disposition", "attachment; filename=\"" + storedName + "\"")
+							.header("Access-Control-Expose-Headers", "Content-Disposition, Content-Type")
 							.body(resource);
 				}
 			}

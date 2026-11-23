@@ -486,19 +486,7 @@ public class ApplicationReviewController {
             System.out.println("No BankDetails found for intentAppId: " + intentApp.getIntentAppId());
         }
 	      
-     // Find BankDraft by the IntentApplication's ID
-        BankDraft bankDraft = bankDraftServ.findByindivApplicationId(intentApp.getIntentAppId());
-
-        if (bankDraft != null) {
-            // Set the BankDraft status to "Inactive"
-            bankDraft.setStatus("Inactive");
-            
-            // Update the BankDraft status in the database
-            bankDraftServ.updateBankDraft(bankDraft);
-        } else {
-            // Optionally log or handle the case where no BankDraft is found
-            System.out.println("No BankDraft found for intentAppId: " + intentApp.getIntentAppId());
-        }
+        inactivateActiveBankDrafts(intentApp.getIntentAppId());
 	    }
 
         intentAppServ.updateIntentApp(intentApp);
@@ -638,19 +626,7 @@ public class ApplicationReviewController {
             System.out.println("No BankDetails found for intentAppId: " + intentApp.getIntentAppId());
         }
 	      
-     // Find BankDraft by the IntentApplication's ID
-        BankDraft bankDraft = bankDraftServ.findByindivApplicationId(intentApp.getIntentAppId());
-
-        if (bankDraft != null) {
-            // Set the BankDraft status to "Inactive"
-            bankDraft.setStatus("Inactive");
-            
-            // Update the BankDraft status in the database
-            bankDraftServ.updateBankDraft(bankDraft);
-        } else {
-            // Optionally log or handle the case where no BankDraft is found
-            System.out.println("No BankDraft found for intentAppId: " + intentApp.getIntentAppId());
-        }
+        inactivateActiveBankDrafts(intentApp.getIntentAppId());
 	    }
 
         intentAppServ.updateIntentApp(intentApp);
@@ -811,19 +787,7 @@ public class ApplicationReviewController {
 	    }else {
 	    	  System.out.println("No bankDetails found for intentAppId: " + intentApp.getIntentAppId());
 	    }
-     // Find BankDraft by the IntentApplication's ID
-        BankDraft bankDraft = bankDraftServ.findByindivApplicationId(intentApp.getIntentAppId());
-
-        if (bankDraft != null) {
-            // Set the BankDraft status to "Inactive"
-            bankDraft.setStatus("Inactive");
-            
-            // Update the BankDraft status in the database
-            bankDraftServ.updateBankDraft(bankDraft);
-        } else {
-            // Optionally log or handle the case where no BankDraft is found
-            System.out.println("No BankDraft found for intentAppId: " + intentApp.getIntentAppId());
-        }
+        inactivateActiveBankDrafts(intentApp.getIntentAppId());
 	    }
 
         intentAppServ.updateIntentApp(intentApp);
@@ -832,6 +796,24 @@ public class ApplicationReviewController {
 	    sendApplicationRejectionSmsIfNeeded(intentApp);
 	   
 	    return ResponseEntity.ok("Application Review Data Saved Successfully");
+	}
+
+	/**
+	 * Inactivate every Active bank draft for an intent.
+	 * Payment can leave more than one Active row; unique-result lookups then fail with NonUniqueResultException.
+	 */
+	private void inactivateActiveBankDrafts(Long intentAppId) {
+		List<BankDraft> bankDrafts = bankDraftServ.findIntentWithoutAppById(intentAppId);
+		if (bankDrafts == null || bankDrafts.isEmpty()) {
+			System.out.println("No BankDraft found for intentAppId: " + intentAppId);
+			return;
+		}
+		for (BankDraft bankDraft : bankDrafts) {
+			if (bankDraft != null && "Active".equalsIgnoreCase(bankDraft.getStatus())) {
+				bankDraft.setStatus("Inactive");
+				bankDraftServ.updateBankDraft(bankDraft);
+			}
+		}
 	}
 
 	private boolean isReviewCommitteeQueue(IntentApplication app) {

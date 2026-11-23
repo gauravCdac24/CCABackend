@@ -4916,8 +4916,10 @@ contentBuilder.append("<h3 style='color: red;'>15. CA Self-assessment for audit 
 			return null;
 		}
 		try {
+			// Gateway routes are under /api/<service>/... (same as browser + other RestTemplate calls)
+			String base = apigatewayServiceUrl.replaceAll("/$", "");
 			java.net.URI uri = UriComponentsBuilder
-					.fromHttpUrl(apigatewayServiceUrl + "/esign-service/get-digitally-signed-document")
+					.fromHttpUrl(base + "/api/esign-service/get-digitally-signed-document")
 					.queryParam("id", signedDocId)
 					.build()
 					.encode()
