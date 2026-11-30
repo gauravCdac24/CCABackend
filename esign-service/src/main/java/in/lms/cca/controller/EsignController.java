@@ -110,7 +110,7 @@ public class EsignController {
     	// Create XML File for eSign
         String hashDocId = "1";
         String transactionId = "";
-        String resUrl = "http://localhost:8080/api/esign-service/esignresponse";
+        String resUrl = "http://localhost:80/api/esign-service/esignresponse";
         String fileHash = "";
         String xmlData = "";
         String xmlasstring = "";
