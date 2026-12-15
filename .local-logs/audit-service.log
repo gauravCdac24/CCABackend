@@ -35,37 +35,37 @@
 
  :: Spring Boot ::                (v3.3.2)
 
-2026-11-25 18:39:31 - Starting AuditServiceApplication using Java 17.0.11 with PID 33280 (C:\Users\hp\Documents\CCABackend\audit-service\target\classes started by hp in C:\Users\hp\Documents\CCABackend\audit-service)
-2026-11-25 18:39:31 - Running with Spring Boot v3.3.2, Spring v6.1.11
-2026-11-25 18:39:31 - The following 1 profile is active: "test"
-2026-11-25 18:39:31 - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-11-25 18:39:31 - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-11-25 18:39:34 - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-11-25 18:39:35 - Finished Spring Data repository scanning in 751 ms. Found 42 JPA repository interfaces.
-2026-11-25 18:39:36 - BeanFactory id=e0507cc2-b54c-3f68-b6ad-b7d412721786
-2026-11-25 18:39:36 - Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
-2026-11-25 18:39:36 - Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
-2026-11-25 18:39:37 - Tomcat initialized with port 7787 (http)
-2026-11-25 18:39:37 - Starting service [Tomcat]
-2026-11-25 18:39:37 - Starting Servlet engine: [Apache Tomcat/10.1.26]
-2026-11-25 18:39:37 - Initializing Spring embedded WebApplicationContext
-2026-11-25 18:39:37 - Root WebApplicationContext: initialization completed in 5507 ms
-2026-11-25 18:39:37 - Filter 'annualAuditScheduleFilter' configured for use
-2026-11-25 18:39:37 - HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-11-25 18:39:37 - HHH000412: Hibernate ORM core version 6.5.2.Final
-2026-11-25 18:39:37 - HHH000026: Second-level cache disabled
-2026-11-25 18:39:38 - No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-11-25 18:39:38 - HikariPool-1 - Starting...
-2026-11-25 18:39:38 - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@24406d6e
-2026-11-25 18:39:38 - HikariPool-1 - Start completed.
-2026-11-25 18:39:38 - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-11-25 18:39:41 - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07 14:28:47 - Starting AuditServiceApplication using Java 17.0.11 with PID 29496 (C:\Users\hp\Documents\CCABackend\audit-service\target\classes started by hp in C:\Users\hp\Documents\CCABackend\audit-service)
+2026-12-07 14:28:47 - Running with Spring Boot v3.3.2, Spring v6.1.11
+2026-12-07 14:28:47 - The following 1 profile is active: "dev"
+2026-12-07 14:28:47 - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-07 14:28:47 - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-07 14:28:49 - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07 14:28:49 - Finished Spring Data repository scanning in 556 ms. Found 43 JPA repository interfaces.
+2026-12-07 14:28:50 - BeanFactory id=27e27fa7-d6b8-322d-8e23-179e5b1c226d
+2026-12-07 14:28:50 - Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-12-07 14:28:50 - Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-12-07 14:28:51 - Tomcat initialized with port 7787 (http)
+2026-12-07 14:28:51 - Starting service [Tomcat]
+2026-12-07 14:28:51 - Starting Servlet engine: [Apache Tomcat/10.1.26]
+2026-12-07 14:28:51 - Initializing Spring embedded WebApplicationContext
+2026-12-07 14:28:51 - Root WebApplicationContext: initialization completed in 4085 ms
+2026-12-07 14:28:51 - Filter 'annualAuditScheduleFilter' configured for use
+2026-12-07 14:28:51 - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-07 14:28:51 - HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-12-07 14:28:51 - HHH000026: Second-level cache disabled
+2026-12-07 14:28:52 - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07 14:28:52 - HikariPool-1 - Starting...
+2026-12-07 14:28:52 - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1750eff1
+2026-12-07 14:28:52 - HikariPool-1 - Start completed.
+2026-12-07 14:28:52 - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-07 14:28:55 - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
 Hibernate: alter table if exists audit_management.annual_audit_period_details alter column observations set data type TEXT
 Hibernate: alter table if exists audit_management.application_action_taken alter column auditor_remarks set data type TEXT
 Hibernate: alter table if exists audit_management.application_action_taken alter column remarks set data type TEXT
 Hibernate: alter table if exists audit_management.application_audit alter column applicant_remarks set data type TEXT
 Hibernate: alter table if exists audit_management.application_audit alter column intent_app_id set data type varchar(11)
-2026-11-25 18:39:41 - GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists audit_management.application_audit alter column intent_app_id set data type varchar(11)" via JDBC [ERROR: value too long for type character varying(11)]
+2026-12-07 14:28:55 - GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists audit_management.application_audit alter column intent_app_id set data type varchar(11)" via JDBC [ERROR: value too long for type character varying(11)]
 org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table if exists audit_management.application_audit alter column intent_app_id set data type varchar(11)" via JDBC [ERROR: value too long for type character varying(11)]
 	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
 	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:575)
@@ -136,16 +136,86 @@ Hibernate: alter table if exists audit_management.audit_short_coming alter colum
 Hibernate: alter table if exists audit_management.auditor_review_report_entity alter column remarks set data type TEXT
 Hibernate: alter table if exists audit_management.down_time alter column reason_and_measures_taken set data type TEXT
 Hibernate: alter table if exists audit_management.public_info_details alter column web_link set data type TEXT
-2026-11-25 18:39:42 - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-11-25 18:39:42 - Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-11-25 18:39:45 - Unable to start LiveReload server
-2026-11-25 18:39:46 - Eureka HTTP Client uses RestTemplate.
-2026-11-25 18:39:46 - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
-2026-11-25 18:39:46 - Setting initial instance status as: STARTING
-2026-11-25 18:39:46 - Initializing Eureka in region us-east-1
-2026-11-25 18:39:46 - Client configured to neither register nor query for data.
-2026-11-25 18:39:46 - Discovery Client initialized at timestamp 1795612186389 with initial instances count: 0
-2026-11-25 18:39:46 - Registering application AUDIT-SERVICE with eureka with status UP
-2026-11-25 18:39:46 - Tomcat started on port 7787 (http) with context path '/'
-2026-11-25 18:39:46 - Updating port to 7787
-2026-11-25 18:39:46 - Started AuditServiceApplication in 17.162 seconds (process running for 18.787)
+2026-12-07 14:28:56 - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:28:56 - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-07 14:28:59 - Unable to start LiveReload server
+2026-12-07 14:29:00 - Eureka HTTP Client uses RestTemplate.
+2026-12-07 14:29:01 - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-07 14:29:01 - Setting initial instance status as: STARTING
+2026-12-07 14:29:01 - Initializing Eureka in region us-east-1
+2026-12-07 14:29:01 - Resolving eureka endpoints via configuration
+2026-12-07 14:29:01 - Disable delta property : false
+2026-12-07 14:29:01 - Single vip registry refresh property : null
+2026-12-07 14:29:01 - Force full registry fetch : false
+2026-12-07 14:29:01 - Application is null : false
+2026-12-07 14:29:01 - Registered Applications size is zero : true
+2026-12-07 14:29:01 - Application version is -1: true
+2026-12-07 14:29:01 - Getting all instance registry info from the eureka server
+2026-12-07 14:29:01 - The response status is 200
+2026-12-07 14:29:01 - Starting heartbeat executor: renew interval is: 30
+2026-12-07 14:29:01 - InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-07 14:29:01 - Discovery Client initialized at timestamp 1796633941691 with initial instances count: 9
+2026-12-07 14:29:01 - Registering application AUDIT-SERVICE with eureka with status UP
+2026-12-07 14:29:01 - Saw local status change event StatusChangeEvent [timestamp=1796633941699, current=UP, previous=STARTING]
+2026-12-07 14:29:01 - DiscoveryClient_AUDIT-SERVICE/host.docker.internal:AUDIT-SERVICE:7787: registering service...
+2026-12-07 14:29:01 - Tomcat started on port 7787 (http) with context path '/'
+2026-12-07 14:29:01 - Updating port to 7787
+2026-12-07 14:29:01 - DiscoveryClient_AUDIT-SERVICE/host.docker.internal:AUDIT-SERVICE:7787 - registration status: 204
+2026-12-07 14:29:02 - Started AuditServiceApplication in 16.789 seconds (process running for 18.123)
+2026-12-07 14:34:01 - Resolving eureka endpoints via configuration
+2026-12-07 14:39:01 - Resolving eureka endpoints via configuration
+2026-12-07 14:44:01 - Resolving eureka endpoints via configuration
+2026-12-07 14:49:01 - Resolving eureka endpoints via configuration
+2026-12-07 14:54:01 - Resolving eureka endpoints via configuration
+2026-12-07 14:59:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:04:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:09:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:14:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:19:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:24:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:29:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:34:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:39:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:44:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:49:00 - Resolving eureka endpoints via configuration
+2026-12-07 15:54:00 - Resolving eureka endpoints via configuration
+2026-12-07 15:59:00 - Resolving eureka endpoints via configuration
+2026-12-07 16:04:00 - Resolving eureka endpoints via configuration
+2026-12-07 16:09:00 - Resolving eureka endpoints via configuration
+2026-12-07 16:14:00 - Resolving eureka endpoints via configuration
+2026-12-07 16:19:00 - Resolving eureka endpoints via configuration
+2026-12-07 16:24:00 - Resolving eureka endpoints via configuration
+2026-12-07 16:29:00 - Resolving eureka endpoints via configuration
+2026-12-07 16:34:00 - Resolving eureka endpoints via configuration
+2026-12-07 16:39:00 - Resolving eureka endpoints via configuration
+2026-12-07 16:44:00 - Resolving eureka endpoints via configuration
+2026-12-07 16:49:00 - Resolving eureka endpoints via configuration
+2026-12-07 16:54:00 - Resolving eureka endpoints via configuration
+2026-12-07 16:59:00 - Resolving eureka endpoints via configuration
+2026-12-07 17:04:00 - Resolving eureka endpoints via configuration
+2026-12-07 17:09:00 - Resolving eureka endpoints via configuration
+2026-12-07 17:14:00 - Resolving eureka endpoints via configuration
+2026-12-07 17:19:00 - Resolving eureka endpoints via configuration
+2026-12-07 17:24:00 - Resolving eureka endpoints via configuration
+2026-12-07 17:29:00 - Resolving eureka endpoints via configuration
+2026-12-07 17:34:00 - Resolving eureka endpoints via configuration
+2026-12-07 17:39:00 - Resolving eureka endpoints via configuration
+2026-12-07 17:44:00 - Resolving eureka endpoints via configuration
+2026-12-07 17:49:00 - Resolving eureka endpoints via configuration
+2026-12-07 17:54:01 - Resolving eureka endpoints via configuration
+2026-12-07 17:59:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:04:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:09:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:14:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:19:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:24:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:29:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:34:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:39:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:44:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:49:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:54:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:59:01 - Resolving eureka endpoints via configuration
+2026-12-07 19:04:01 - Resolving eureka endpoints via configuration
+2026-12-07 19:09:01 - Resolving eureka endpoints via configuration
+2026-12-07 19:14:01 - Resolving eureka endpoints via configuration

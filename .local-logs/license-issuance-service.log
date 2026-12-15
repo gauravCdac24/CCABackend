@@ -46,28 +46,28 @@
 |                                                                                                                           |
 =============================================================================================================================
 
-2026-11-25 18:39:32 - Starting LicenseIssuanceServiceApplication using Java 17.0.11 with PID 14752 (C:\Users\hp\Documents\CCABackend\license-issuance-service\target\classes started by hp in C:\Users\hp\Documents\CCABackend\license-issuance-service)
-2026-11-25 18:39:32 - Running with Spring Boot v3.4.0, Spring v6.2.0
-2026-11-25 18:39:32 - The following 1 profile is active: "test"
-2026-11-25 18:39:32 - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-11-25 18:39:32 - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-11-25 18:39:34 - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-11-25 18:39:35 - Finished Spring Data repository scanning in 429 ms. Found 3 JPA repository interfaces.
-2026-11-25 18:39:36 - BeanFactory id=caac5cd7-8609-35e8-a4ec-85a4c8a2e76b
-2026-11-25 18:39:36 - Tomcat initialized with port 7784 (http)
-2026-11-25 18:39:36 - Starting service [Tomcat]
-2026-11-25 18:39:36 - Starting Servlet engine: [Apache Tomcat/10.1.33]
-2026-11-25 18:39:37 - Initializing Spring embedded WebApplicationContext
-2026-11-25 18:39:37 - Root WebApplicationContext: initialization completed in 4534 ms
-2026-11-25 18:39:37 - HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-11-25 18:39:37 - HHH000412: Hibernate ORM core version 6.6.2.Final
-2026-11-25 18:39:37 - HHH000026: Second-level cache disabled
-2026-11-25 18:39:38 - No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-11-25 18:39:38 - HikariPool-1 - Starting...
-2026-11-25 18:39:38 - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@482ca911
-2026-11-25 18:39:38 - HikariPool-1 - Start completed.
-2026-11-25 18:39:38 - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-11-25 18:39:38 - HHH10001005: Database info:
+2026-12-07 14:28:47 - Starting LicenseIssuanceServiceApplication using Java 17.0.11 with PID 20700 (C:\Users\hp\Documents\CCABackend\license-issuance-service\target\classes started by hp in C:\Users\hp\Documents\CCABackend\license-issuance-service)
+2026-12-07 14:28:47 - Running with Spring Boot v3.4.0, Spring v6.2.0
+2026-12-07 14:28:47 - The following 1 profile is active: "dev"
+2026-12-07 14:28:47 - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-07 14:28:47 - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-07 14:28:49 - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07 14:28:49 - Finished Spring Data repository scanning in 286 ms. Found 3 JPA repository interfaces.
+2026-12-07 14:28:49 - BeanFactory id=caac5cd7-8609-35e8-a4ec-85a4c8a2e76b
+2026-12-07 14:28:50 - Tomcat initialized with port 7784 (http)
+2026-12-07 14:28:50 - Starting service [Tomcat]
+2026-12-07 14:28:50 - Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-12-07 14:28:50 - Initializing Spring embedded WebApplicationContext
+2026-12-07 14:28:50 - Root WebApplicationContext: initialization completed in 3593 ms
+2026-12-07 14:28:51 - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-07 14:28:51 - HHH000412: Hibernate ORM core version 6.6.2.Final
+2026-12-07 14:28:51 - HHH000026: Second-level cache disabled
+2026-12-07 14:28:51 - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07 14:28:51 - HikariPool-1 - Starting...
+2026-12-07 14:28:52 - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7c03c25b
+2026-12-07 14:28:52 - HikariPool-1 - Start completed.
+2026-12-07 14:28:52 - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-07 14:28:52 - HHH10001005: Database info:
 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
 	Database driver: undefined/unknown
 	Database version: 18.4
@@ -75,20 +75,90 @@
 	Isolation level: undefined/unknown
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-11-25 18:39:40 - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-11-25 18:39:40 - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-11-25 18:39:40 - Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-11-25 18:39:42 - Unable to start LiveReload server
-2026-11-25 18:39:44 - Eureka HTTP Client uses RestTemplate.
-2026-11-25 18:39:44 - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
-2026-11-25 18:39:44 - Setting initial instance status as: STARTING
-2026-11-25 18:39:44 - Initializing Eureka in region us-east-1
-2026-11-25 18:39:44 - Client configured to neither register nor query for data.
-2026-11-25 18:39:44 - Discovery Client initialized at timestamp 1795612184177 with initial instances count: 0
-2026-11-25 18:39:44 - Registering application LICENSE-ISSUANCE-SERVICE with eureka with status UP
-2026-11-25 18:39:44 - Tomcat started on port 7784 (http) with context path '/'
-2026-11-25 18:39:44 - Updating port to 7784
-2026-11-25 18:39:44 - Started LicenseIssuanceServiceApplication in 14.524 seconds (process running for 16.415)
+2026-12-07 14:28:54 - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07 14:28:54 - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:28:54 - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-07 14:28:56 - Unable to start LiveReload server
+2026-12-07 14:28:58 - Eureka HTTP Client uses RestTemplate.
+2026-12-07 14:28:58 - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-07 14:28:58 - Setting initial instance status as: STARTING
+2026-12-07 14:28:58 - Initializing Eureka in region us-east-1
+2026-12-07 14:28:58 - Resolving eureka endpoints via configuration
+2026-12-07 14:28:58 - Disable delta property : false
+2026-12-07 14:28:58 - Single vip registry refresh property : null
+2026-12-07 14:28:58 - Force full registry fetch : false
+2026-12-07 14:28:58 - Application is null : false
+2026-12-07 14:28:58 - Registered Applications size is zero : true
+2026-12-07 14:28:58 - Application version is -1: true
+2026-12-07 14:28:58 - Getting all instance registry info from the eureka server
+2026-12-07 14:28:58 - The response status is 200
+2026-12-07 14:28:58 - Starting heartbeat executor: renew interval is: 30
+2026-12-07 14:28:58 - InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-07 14:28:58 - Discovery Client initialized at timestamp 1796633938790 with initial instances count: 1
+2026-12-07 14:28:58 - Registering application LICENSE-ISSUANCE-SERVICE with eureka with status UP
+2026-12-07 14:28:58 - Saw local status change event StatusChangeEvent [timestamp=1796633938797, current=UP, previous=STARTING]
+2026-12-07 14:28:58 - DiscoveryClient_LICENSE-ISSUANCE-SERVICE/host.docker.internal:LICENSE-ISSUANCE-SERVICE:7784: registering service...
+2026-12-07 14:28:58 - Tomcat started on port 7784 (http) with context path '/'
+2026-12-07 14:28:58 - Updating port to 7784
+2026-12-07 14:28:58 - DiscoveryClient_LICENSE-ISSUANCE-SERVICE/host.docker.internal:LICENSE-ISSUANCE-SERVICE:7784 - registration status: 204
+2026-12-07 14:28:59 - Started LicenseIssuanceServiceApplication in 14.087 seconds (process running for 15.42)
 Hibernate: select ld1_0.license_id,ld1_0.created,ld1_0.created_by,ld1_0.expiry_date,ld1_0.intent_app_id,ld1_0.issue_date,ld1_0.license_certificate,ld1_0.licensename,ld1_0.public_key,ld1_0.serial_no,ld1_0.status,ld1_0.updated,ld1_0.updated_by,ld1_0.username from license_issuance_management.license_details ld1_0
------->22
 Hibernate: select ld1_0.license_id,ld1_0.created,ld1_0.created_by,ld1_0.expiry_date,ld1_0.intent_app_id,ld1_0.issue_date,ld1_0.license_certificate,ld1_0.licensename,ld1_0.public_key,ld1_0.serial_no,ld1_0.status,ld1_0.updated,ld1_0.updated_by,ld1_0.username from license_issuance_management.license_details ld1_0
+------>11
+2026-12-07 14:33:58 - Resolving eureka endpoints via configuration
+2026-12-07 14:38:58 - Resolving eureka endpoints via configuration
+2026-12-07 14:43:58 - Resolving eureka endpoints via configuration
+2026-12-07 14:48:58 - Resolving eureka endpoints via configuration
+2026-12-07 14:53:58 - Resolving eureka endpoints via configuration
+2026-12-07 14:58:58 - Resolving eureka endpoints via configuration
+2026-12-07 15:03:58 - Resolving eureka endpoints via configuration
+2026-12-07 15:08:58 - Resolving eureka endpoints via configuration
+2026-12-07 15:13:58 - Resolving eureka endpoints via configuration
+2026-12-07 15:18:58 - Resolving eureka endpoints via configuration
+2026-12-07 15:23:58 - Resolving eureka endpoints via configuration
+2026-12-07 15:28:58 - Resolving eureka endpoints via configuration
+2026-12-07 15:33:58 - Resolving eureka endpoints via configuration
+2026-12-07 15:38:58 - Resolving eureka endpoints via configuration
+2026-12-07 15:43:58 - Resolving eureka endpoints via configuration
+2026-12-07 15:48:58 - Resolving eureka endpoints via configuration
+2026-12-07 15:53:58 - Resolving eureka endpoints via configuration
+2026-12-07 15:58:58 - Resolving eureka endpoints via configuration
+2026-12-07 16:03:58 - Resolving eureka endpoints via configuration
+2026-12-07 16:08:58 - Resolving eureka endpoints via configuration
+2026-12-07 16:13:58 - Resolving eureka endpoints via configuration
+2026-12-07 16:18:58 - Resolving eureka endpoints via configuration
+2026-12-07 16:23:58 - Resolving eureka endpoints via configuration
+2026-12-07 16:28:58 - Resolving eureka endpoints via configuration
+2026-12-07 16:33:58 - Resolving eureka endpoints via configuration
+2026-12-07 16:38:58 - Resolving eureka endpoints via configuration
+2026-12-07 16:43:58 - Resolving eureka endpoints via configuration
+2026-12-07 16:48:58 - Resolving eureka endpoints via configuration
+2026-12-07 16:53:58 - Resolving eureka endpoints via configuration
+2026-12-07 16:58:58 - Resolving eureka endpoints via configuration
+2026-12-07 17:03:58 - Resolving eureka endpoints via configuration
+2026-12-07 17:08:58 - Resolving eureka endpoints via configuration
+2026-12-07 17:13:58 - Resolving eureka endpoints via configuration
+2026-12-07 17:18:58 - Resolving eureka endpoints via configuration
+2026-12-07 17:23:58 - Resolving eureka endpoints via configuration
+2026-12-07 17:28:58 - Resolving eureka endpoints via configuration
+2026-12-07 17:33:58 - Resolving eureka endpoints via configuration
+2026-12-07 17:38:58 - Resolving eureka endpoints via configuration
+2026-12-07 17:43:58 - Resolving eureka endpoints via configuration
+2026-12-07 17:48:58 - Resolving eureka endpoints via configuration
+2026-12-07 17:53:58 - Resolving eureka endpoints via configuration
+2026-12-07 17:58:58 - Resolving eureka endpoints via configuration
+2026-12-07 18:03:58 - Resolving eureka endpoints via configuration
+2026-12-07 18:08:58 - Resolving eureka endpoints via configuration
+2026-12-07 18:13:58 - Resolving eureka endpoints via configuration
+2026-12-07 18:18:58 - Resolving eureka endpoints via configuration
+2026-12-07 18:23:58 - Resolving eureka endpoints via configuration
+2026-12-07 18:28:58 - Resolving eureka endpoints via configuration
+2026-12-07 18:33:58 - Resolving eureka endpoints via configuration
+2026-12-07 18:38:58 - Resolving eureka endpoints via configuration
+2026-12-07 18:43:58 - Resolving eureka endpoints via configuration
+2026-12-07 18:48:58 - Resolving eureka endpoints via configuration
+2026-12-07 18:53:58 - Resolving eureka endpoints via configuration
+2026-12-07 18:58:58 - Resolving eureka endpoints via configuration
+2026-12-07 19:03:58 - Resolving eureka endpoints via configuration
+2026-12-07 19:08:58 - Resolving eureka endpoints via configuration
+2026-12-07 19:13:58 - Resolving eureka endpoints via configuration

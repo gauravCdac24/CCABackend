@@ -35,40 +35,123 @@
 
  :: Spring Boot ::                (v3.3.3)
 
-2026-11-25 18:39:35 - Starting CessationServiceApplication using Java 17.0.11 with PID 6036 (C:\Users\hp\Documents\CCABackend\cessation-service\target\classes started by hp in C:\Users\hp\Documents\CCABackend\cessation-service)
-2026-11-25 18:39:35 - Running with Spring Boot v3.3.3, Spring v6.1.12
-2026-11-25 18:39:35 - The following 1 profile is active: "test"
-2026-11-25 18:39:36 - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-11-25 18:39:36 - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-11-25 18:39:37 - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-11-25 18:39:37 - Finished Spring Data repository scanning in 297 ms. Found 5 JPA repository interfaces.
-2026-11-25 18:39:38 - BeanFactory id=39215ab4-5f59-38b6-8c0a-1701dc6073b4
-2026-11-25 18:39:38 - Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
-2026-11-25 18:39:38 - Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
-2026-11-25 18:39:39 - Tomcat initialized with port 7789 (http)
-2026-11-25 18:39:39 - Starting service [Tomcat]
-2026-11-25 18:39:39 - Starting Servlet engine: [Apache Tomcat/10.1.28]
-2026-11-25 18:39:39 - Initializing Spring embedded WebApplicationContext
-2026-11-25 18:39:39 - Root WebApplicationContext: initialization completed in 3554 ms
-2026-11-25 18:39:39 - HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-11-25 18:39:39 - HHH000412: Hibernate ORM core version 6.5.2.Final
-2026-11-25 18:39:40 - HHH000026: Second-level cache disabled
-2026-11-25 18:39:40 - No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-11-25 18:39:40 - HikariPool-1 - Starting...
-2026-11-25 18:39:41 - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@46bea663
-2026-11-25 18:39:41 - HikariPool-1 - Start completed.
-2026-11-25 18:39:41 - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-11-25 18:39:42 - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-11-25 18:39:42 - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-11-25 18:39:43 - Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-11-25 18:39:44 - Unable to start LiveReload server
-2026-11-25 18:39:45 - Eureka HTTP Client uses RestTemplate.
-2026-11-25 18:39:45 - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
-2026-11-25 18:39:45 - Setting initial instance status as: STARTING
-2026-11-25 18:39:45 - Initializing Eureka in region us-east-1
-2026-11-25 18:39:45 - Client configured to neither register nor query for data.
-2026-11-25 18:39:45 - Discovery Client initialized at timestamp 1795612185857 with initial instances count: 0
-2026-11-25 18:39:45 - Registering application CESSATION-SERVICE with eureka with status UP
-2026-11-25 18:39:45 - Tomcat started on port 7789 (http) with context path '/'
-2026-11-25 18:39:45 - Updating port to 7789
-2026-11-25 18:39:46 - Started CessationServiceApplication in 12.16 seconds (process running for 13.387)
+2026-12-07 14:28:46 - Starting CessationServiceApplication using Java 17.0.11 with PID 9124 (C:\Users\hp\Documents\CCABackend\cessation-service\target\classes started by hp in C:\Users\hp\Documents\CCABackend\cessation-service)
+2026-12-07 14:28:46 - Running with Spring Boot v3.3.3, Spring v6.1.12
+2026-12-07 14:28:46 - The following 1 profile is active: "dev"
+2026-12-07 14:28:46 - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-07 14:28:46 - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-07 14:28:48 - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07 14:28:48 - Finished Spring Data repository scanning in 288 ms. Found 5 JPA repository interfaces.
+2026-12-07 14:28:48 - BeanFactory id=39215ab4-5f59-38b6-8c0a-1701dc6073b4
+2026-12-07 14:28:49 - Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-12-07 14:28:49 - Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-12-07 14:28:49 - Tomcat initialized with port 7789 (http)
+2026-12-07 14:28:49 - Starting service [Tomcat]
+2026-12-07 14:28:49 - Starting Servlet engine: [Apache Tomcat/10.1.28]
+2026-12-07 14:28:50 - Initializing Spring embedded WebApplicationContext
+2026-12-07 14:28:50 - Root WebApplicationContext: initialization completed in 3666 ms
+2026-12-07 14:28:50 - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-07 14:28:50 - HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-12-07 14:28:50 - HHH000026: Second-level cache disabled
+2026-12-07 14:28:50 - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07 14:28:51 - HikariPool-1 - Starting...
+2026-12-07 14:28:51 - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6eaf3029
+2026-12-07 14:28:51 - HikariPool-1 - Start completed.
+2026-12-07 14:28:51 - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-07 14:28:53 - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07 14:28:53 - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:28:53 - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-07 14:28:55 - Unable to start LiveReload server
+2026-12-07 14:28:57 - Eureka HTTP Client uses RestTemplate.
+2026-12-07 14:28:57 - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-07 14:28:57 - Setting initial instance status as: STARTING
+2026-12-07 14:28:57 - Initializing Eureka in region us-east-1
+2026-12-07 14:28:57 - Resolving eureka endpoints via configuration
+2026-12-07 14:28:57 - Disable delta property : false
+2026-12-07 14:28:57 - Single vip registry refresh property : null
+2026-12-07 14:28:57 - Force full registry fetch : false
+2026-12-07 14:28:57 - Application is null : false
+2026-12-07 14:28:57 - Registered Applications size is zero : true
+2026-12-07 14:28:57 - Application version is -1: true
+2026-12-07 14:28:57 - Getting all instance registry info from the eureka server
+2026-12-07 14:28:57 - The response status is 200
+2026-12-07 14:28:57 - Starting heartbeat executor: renew interval is: 30
+2026-12-07 14:28:57 - InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-07 14:28:57 - Discovery Client initialized at timestamp 1796633937754 with initial instances count: 1
+2026-12-07 14:28:57 - Registering application CESSATION-SERVICE with eureka with status UP
+2026-12-07 14:28:57 - Saw local status change event StatusChangeEvent [timestamp=1796633937761, current=UP, previous=STARTING]
+2026-12-07 14:28:57 - DiscoveryClient_CESSATION-SERVICE/host.docker.internal:CESSATION-SERVICE:7789: registering service...
+2026-12-07 14:28:57 - Tomcat started on port 7789 (http) with context path '/'
+2026-12-07 14:28:57 - Updating port to 7789
+2026-12-07 14:28:57 - DiscoveryClient_CESSATION-SERVICE/host.docker.internal:CESSATION-SERVICE:7789 - registration status: 204
+2026-12-07 14:28:58 - Started CessationServiceApplication in 13.887 seconds (process running for 15.172)
+2026-12-07 14:33:57 - Resolving eureka endpoints via configuration
+2026-12-07 14:38:57 - Resolving eureka endpoints via configuration
+2026-12-07 14:43:57 - Resolving eureka endpoints via configuration
+2026-12-07 14:48:57 - Resolving eureka endpoints via configuration
+2026-12-07 14:53:57 - Resolving eureka endpoints via configuration
+2026-12-07 14:58:57 - Resolving eureka endpoints via configuration
+2026-12-07 15:03:57 - Resolving eureka endpoints via configuration
+2026-12-07 15:08:57 - Resolving eureka endpoints via configuration
+2026-12-07 15:13:57 - Resolving eureka endpoints via configuration
+2026-12-07 15:18:57 - Resolving eureka endpoints via configuration
+2026-12-07 15:23:57 - Resolving eureka endpoints via configuration
+2026-12-07 15:28:57 - Resolving eureka endpoints via configuration
+2026-12-07 15:33:57 - Resolving eureka endpoints via configuration
+2026-12-07 15:38:57 - Resolving eureka endpoints via configuration
+2026-12-07 15:43:57 - Resolving eureka endpoints via configuration
+2026-12-07 15:48:57 - Resolving eureka endpoints via configuration
+2026-12-07 15:53:57 - Resolving eureka endpoints via configuration
+2026-12-07 15:58:57 - Resolving eureka endpoints via configuration
+2026-12-07 16:03:57 - Resolving eureka endpoints via configuration
+2026-12-07 16:08:57 - Resolving eureka endpoints via configuration
+2026-12-07 16:13:57 - Resolving eureka endpoints via configuration
+2026-12-07 16:18:56 - Resolving eureka endpoints via configuration
+2026-12-07 16:23:56 - Resolving eureka endpoints via configuration
+2026-12-07 16:28:56 - Resolving eureka endpoints via configuration
+2026-12-07 16:33:56 - Resolving eureka endpoints via configuration
+2026-12-07 16:38:56 - Resolving eureka endpoints via configuration
+2026-12-07 16:43:56 - Resolving eureka endpoints via configuration
+2026-12-07 16:48:56 - Resolving eureka endpoints via configuration
+2026-12-07 16:53:56 - Resolving eureka endpoints via configuration
+2026-12-07 16:58:56 - Resolving eureka endpoints via configuration
+2026-12-07 17:03:56 - Resolving eureka endpoints via configuration
+2026-12-07 17:08:56 - Resolving eureka endpoints via configuration
+2026-12-07 17:13:56 - Resolving eureka endpoints via configuration
+2026-12-07 17:18:56 - Resolving eureka endpoints via configuration
+2026-12-07 17:23:56 - Resolving eureka endpoints via configuration
+2026-12-07 17:28:56 - Resolving eureka endpoints via configuration
+2026-12-07 17:33:56 - Resolving eureka endpoints via configuration
+2026-12-07 17:38:56 - Resolving eureka endpoints via configuration
+2026-12-07 17:43:56 - Resolving eureka endpoints via configuration
+2026-12-07 17:48:56 - Resolving eureka endpoints via configuration
+2026-12-07 17:53:57 - Resolving eureka endpoints via configuration
+2026-12-07 17:58:57 - Resolving eureka endpoints via configuration
+2026-12-07 18:03:57 - Resolving eureka endpoints via configuration
+2026-12-07 18:08:57 - Resolving eureka endpoints via configuration
+2026-12-07 18:13:57 - Resolving eureka endpoints via configuration
+2026-12-07 18:18:57 - Resolving eureka endpoints via configuration
+2026-12-07 18:23:57 - Resolving eureka endpoints via configuration
+2026-12-07 18:28:57 - Resolving eureka endpoints via configuration
+2026-12-07 18:33:57 - Resolving eureka endpoints via configuration
+2026-12-07 18:38:57 - Resolving eureka endpoints via configuration
+2026-12-07 18:43:57 - Resolving eureka endpoints via configuration
+2026-12-07 18:48:57 - Resolving eureka endpoints via configuration
+2026-12-07 18:53:57 - Resolving eureka endpoints via configuration
+2026-12-07 18:58:57 - Resolving eureka endpoints via configuration
+2026-12-07 19:03:57 - Resolving eureka endpoints via configuration
+2026-12-07 19:08:57 - Resolving eureka endpoints via configuration
+2026-12-07 19:13:57 - Resolving eureka endpoints via configuration
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  04:48 h
+[INFO] Finished at: 2026-12-07T19:16:43+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:3.3.3:run (default-cli) on project cessation-service: Process terminated with exit code: -1 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

@@ -35,35 +35,35 @@
 
  :: Spring Boot ::                (v3.3.2)
 
-2026-11-25 18:39:32 - Starting RenewalServiceApplication using Java 17.0.11 with PID 24280 (C:\Users\hp\Documents\CCABackend\renewal-service\target\classes started by hp in C:\Users\hp\Documents\CCABackend\renewal-service)
-2026-11-25 18:39:32 - Running with Spring Boot v3.3.2, Spring v6.1.11
-2026-11-25 18:39:32 - The following 1 profile is active: "test"
-2026-11-25 18:39:32 - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-11-25 18:39:32 - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-11-25 18:39:35 - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-11-25 18:39:35 - Finished Spring Data repository scanning in 521 ms. Found 20 JPA repository interfaces.
-2026-11-25 18:39:36 - BeanFactory id=d865d01c-a81f-3356-a37a-4392f9a58123
-2026-11-25 18:39:36 - Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
-2026-11-25 18:39:36 - Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
-2026-11-25 18:39:37 - Tomcat initialized with port 7786 (http)
-2026-11-25 18:39:37 - Starting service [Tomcat]
-2026-11-25 18:39:37 - Starting Servlet engine: [Apache Tomcat/10.1.26]
-2026-11-25 18:39:37 - Initializing Spring embedded WebApplicationContext
-2026-11-25 18:39:37 - Root WebApplicationContext: initialization completed in 4539 ms
-2026-11-25 18:39:37 - HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-11-25 18:39:37 - HHH000412: Hibernate ORM core version 6.5.2.Final
-2026-11-25 18:39:37 - HHH000026: Second-level cache disabled
-2026-11-25 18:39:38 - No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-11-25 18:39:38 - HikariPool-1 - Starting...
-2026-11-25 18:39:38 - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@62a3b483
-2026-11-25 18:39:38 - HikariPool-1 - Start completed.
-2026-11-25 18:39:38 - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-11-25 18:39:41 - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07 14:28:49 - Starting RenewalServiceApplication using Java 17.0.11 with PID 3516 (C:\Users\hp\Documents\CCABackend\renewal-service\target\classes started by hp in C:\Users\hp\Documents\CCABackend\renewal-service)
+2026-12-07 14:28:49 - Running with Spring Boot v3.3.2, Spring v6.1.11
+2026-12-07 14:28:49 - The following 1 profile is active: "dev"
+2026-12-07 14:28:49 - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-07 14:28:49 - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-07 14:28:50 - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07 14:28:51 - Finished Spring Data repository scanning in 335 ms. Found 20 JPA repository interfaces.
+2026-12-07 14:28:51 - BeanFactory id=d865d01c-a81f-3356-a37a-4392f9a58123
+2026-12-07 14:28:51 - Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-12-07 14:28:51 - Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-12-07 14:28:52 - Tomcat initialized with port 7786 (http)
+2026-12-07 14:28:52 - Starting service [Tomcat]
+2026-12-07 14:28:52 - Starting Servlet engine: [Apache Tomcat/10.1.26]
+2026-12-07 14:28:52 - Initializing Spring embedded WebApplicationContext
+2026-12-07 14:28:52 - Root WebApplicationContext: initialization completed in 3554 ms
+2026-12-07 14:28:53 - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-07 14:28:53 - HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-12-07 14:28:53 - HHH000026: Second-level cache disabled
+2026-12-07 14:28:53 - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07 14:28:53 - HikariPool-1 - Starting...
+2026-12-07 14:28:54 - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4c72b073
+2026-12-07 14:28:54 - HikariPool-1 - Start completed.
+2026-12-07 14:28:54 - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-07 14:28:56 - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
 Hibernate: alter table if exists new_license_management.application_timeline alter column application_status set data type varchar(50)
 Hibernate: alter table if exists new_license_management.govt_organization_application alter column public_key set data type TEXT
 Hibernate: alter table if exists new_license_management.intent_application alter column acknowledgementno set data type varchar(30)
 Hibernate: alter table if exists new_license_management.intent_application alter column application_status set data type varchar(30)
-2026-11-25 18:39:41 - GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists new_license_management.intent_application alter column application_status set data type varchar(30)" via JDBC [ERROR: value too long for type character varying(30)]
+2026-12-07 14:28:57 - GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists new_license_management.intent_application alter column application_status set data type varchar(30)" via JDBC [ERROR: value too long for type character varying(30)]
 org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table if exists new_license_management.intent_application alter column application_status set data type varchar(30)" via JDBC [ERROR: value too long for type character varying(30)]
 	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
 	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:575)
@@ -123,7 +123,7 @@ Caused by: org.postgresql.util.PSQLException: ERROR: value too long for type cha
 	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80)
 	... 42 common frames omitted
 Hibernate: alter table if exists new_license_management.payment_proof alter column payment_proof_doc set data type varchar(30)
-2026-11-25 18:39:41 - GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists new_license_management.payment_proof alter column payment_proof_doc set data type varchar(30)" via JDBC [ERROR: value too long for type character varying(30)]
+2026-12-07 14:28:57 - GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists new_license_management.payment_proof alter column payment_proof_doc set data type varchar(30)" via JDBC [ERROR: value too long for type character varying(30)]
 org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table if exists new_license_management.payment_proof alter column payment_proof_doc set data type varchar(30)" via JDBC [ERROR: value too long for type character varying(30)]
 	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
 	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:575)
@@ -183,7 +183,7 @@ Caused by: org.postgresql.util.PSQLException: ERROR: value too long for type cha
 	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80)
 	... 42 common frames omitted
 Hibernate: alter table if exists new_license_management.payment_verification alter column payment_verification_proof set data type varchar(30)
-2026-11-25 18:39:41 - GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists new_license_management.payment_verification alter column payment_verification_proof set data type varchar(30)" via JDBC [ERROR: value too long for type character varying(30)]
+2026-12-07 14:28:57 - GenerationTarget encountered exception accepting command : Error executing DDL "alter table if exists new_license_management.payment_verification alter column payment_verification_proof set data type varchar(30)" via JDBC [ERROR: value too long for type character varying(30)]
 org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table if exists new_license_management.payment_verification alter column payment_verification_proof set data type varchar(30)" via JDBC [ERROR: value too long for type character varying(30)]
 	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94)
 	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:575)
@@ -243,16 +243,99 @@ Caused by: org.postgresql.util.PSQLException: ERROR: value too long for type cha
 	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80)
 	... 42 common frames omitted
 Hibernate: alter table if exists new_license_management.review_application alter column status set data type varchar(50)
-2026-11-25 18:39:42 - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-11-25 18:39:42 - Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-11-25 18:39:44 - Unable to start LiveReload server
-2026-11-25 18:39:45 - Eureka HTTP Client uses RestTemplate.
-2026-11-25 18:39:45 - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
-2026-11-25 18:39:45 - Setting initial instance status as: STARTING
-2026-11-25 18:39:45 - Initializing Eureka in region us-east-1
-2026-11-25 18:39:45 - Client configured to neither register nor query for data.
-2026-11-25 18:39:45 - Discovery Client initialized at timestamp 1795612185874 with initial instances count: 0
-2026-11-25 18:39:45 - Registering application RENEWAL-SERVICE with eureka with status UP
-2026-11-25 18:39:45 - Tomcat started on port 7786 (http) with context path '/'
-2026-11-25 18:39:45 - Updating port to 7786
-2026-11-25 18:39:46 - Started RenewalServiceApplication in 16.176 seconds (process running for 17.75)
+2026-12-07 14:28:57 - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07 14:28:57 - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-07 14:29:00 - Unable to start LiveReload server
+2026-12-07 14:29:01 - Eureka HTTP Client uses RestTemplate.
+2026-12-07 14:29:01 - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-07 14:29:01 - Setting initial instance status as: STARTING
+2026-12-07 14:29:01 - Initializing Eureka in region us-east-1
+2026-12-07 14:29:01 - Resolving eureka endpoints via configuration
+2026-12-07 14:29:01 - Disable delta property : false
+2026-12-07 14:29:01 - Single vip registry refresh property : null
+2026-12-07 14:29:01 - Force full registry fetch : false
+2026-12-07 14:29:01 - Application is null : false
+2026-12-07 14:29:01 - Registered Applications size is zero : true
+2026-12-07 14:29:01 - Application version is -1: true
+2026-12-07 14:29:01 - Getting all instance registry info from the eureka server
+2026-12-07 14:29:02 - The response status is 200
+2026-12-07 14:29:02 - Starting heartbeat executor: renew interval is: 30
+2026-12-07 14:29:02 - InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-07 14:29:02 - Discovery Client initialized at timestamp 1796633942148 with initial instances count: 9
+2026-12-07 14:29:02 - Registering application RENEWAL-SERVICE with eureka with status UP
+2026-12-07 14:29:02 - Saw local status change event StatusChangeEvent [timestamp=1796633942155, current=UP, previous=STARTING]
+2026-12-07 14:29:02 - DiscoveryClient_RENEWAL-SERVICE/host.docker.internal:RENEWAL-SERVICE:7786: registering service...
+2026-12-07 14:29:02 - Tomcat started on port 7786 (http) with context path '/'
+2026-12-07 14:29:02 - Updating port to 7786
+2026-12-07 14:29:02 - DiscoveryClient_RENEWAL-SERVICE/host.docker.internal:RENEWAL-SERVICE:7786 - registration status: 204
+2026-12-07 14:29:02 - Started RenewalServiceApplication in 14.571 seconds (process running for 15.576)
+2026-12-07 14:34:01 - Resolving eureka endpoints via configuration
+2026-12-07 14:39:01 - Resolving eureka endpoints via configuration
+2026-12-07 14:44:01 - Resolving eureka endpoints via configuration
+2026-12-07 14:49:01 - Resolving eureka endpoints via configuration
+2026-12-07 14:54:01 - Resolving eureka endpoints via configuration
+2026-12-07 14:59:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:04:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:09:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:14:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:19:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:24:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:29:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:34:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:39:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:44:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:49:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:54:01 - Resolving eureka endpoints via configuration
+2026-12-07 15:59:01 - Resolving eureka endpoints via configuration
+2026-12-07 16:04:01 - Resolving eureka endpoints via configuration
+2026-12-07 16:09:01 - Resolving eureka endpoints via configuration
+2026-12-07 16:14:01 - Resolving eureka endpoints via configuration
+2026-12-07 16:19:01 - Resolving eureka endpoints via configuration
+2026-12-07 16:24:01 - Resolving eureka endpoints via configuration
+2026-12-07 16:29:01 - Resolving eureka endpoints via configuration
+2026-12-07 16:34:01 - Resolving eureka endpoints via configuration
+2026-12-07 16:39:01 - Resolving eureka endpoints via configuration
+2026-12-07 16:44:01 - Resolving eureka endpoints via configuration
+2026-12-07 16:49:01 - Resolving eureka endpoints via configuration
+2026-12-07 16:54:01 - Resolving eureka endpoints via configuration
+2026-12-07 16:59:01 - Resolving eureka endpoints via configuration
+2026-12-07 17:04:01 - Resolving eureka endpoints via configuration
+2026-12-07 17:09:01 - Resolving eureka endpoints via configuration
+2026-12-07 17:14:01 - Resolving eureka endpoints via configuration
+2026-12-07 17:19:01 - Resolving eureka endpoints via configuration
+2026-12-07 17:24:01 - Resolving eureka endpoints via configuration
+2026-12-07 17:29:01 - Resolving eureka endpoints via configuration
+2026-12-07 17:34:01 - Resolving eureka endpoints via configuration
+2026-12-07 17:39:01 - Resolving eureka endpoints via configuration
+2026-12-07 17:44:01 - Resolving eureka endpoints via configuration
+2026-12-07 17:49:01 - Resolving eureka endpoints via configuration
+2026-12-07 17:54:01 - Resolving eureka endpoints via configuration
+2026-12-07 17:59:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:04:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:09:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:14:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:19:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:24:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:29:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:34:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:39:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:44:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:49:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:54:01 - Resolving eureka endpoints via configuration
+2026-12-07 18:59:01 - Resolving eureka endpoints via configuration
+2026-12-07 19:04:01 - Resolving eureka endpoints via configuration
+2026-12-07 19:09:01 - Resolving eureka endpoints via configuration
+2026-12-07 19:14:01 - Resolving eureka endpoints via configuration
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  04:48 h
+[INFO] Finished at: 2026-12-07T19:16:43+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:3.3.2:run (default-cli) on project renewal-service: Process terminated with exit code: -1 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

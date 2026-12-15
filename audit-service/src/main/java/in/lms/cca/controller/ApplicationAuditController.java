@@ -2075,6 +2075,7 @@ public class ApplicationAuditController {
 				existingActionEntity.setCreated(existingActionEntity.getCreated());
 				existingActionEntity.setAuditorRemarks(remarks);
 				existingActionEntity.setUpdated(new Date());
+				existingActionEntity.setStatus("Active");
 			}
 
 			actionTakenService.updateData(existingActionEntity);

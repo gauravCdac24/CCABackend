@@ -1,6 +1,6 @@
 # Start CCAB backends (test profile) + CCAFrontend on localhost.
 # UI:  http://localhost:3000
-# API: http://localhost:8080/api
+# API: http://localhost:80/api
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -16,7 +16,7 @@ $envFile = Join-Path $frontend '.env'
 PORT=3000
 HOST=0.0.0.0
 CORS="*"
-REACT_APP_API_BASE_URL=http://localhost:8080/api
+REACT_APP_API_BASE_URL=http://localhost:80/api
 "@ | Set-Content -Path $envFile -Encoding UTF8
 
 $services = @(
@@ -40,7 +40,7 @@ foreach ($name in $services) {
   $dir = Join-Path $root $name
   $log = Join-Path $logDir "$name.log"
   $err = Join-Path $logDir "$name.err.log"
-  $args = @('/c', 'mvnw.cmd', 'spring-boot:run', '-Dspring-boot.run.profiles=test')
+  $args = @('/c', 'mvnw.cmd', 'spring-boot:run', '-Dspring-boot.run.profiles=dev')
   if ($name -eq 'api-gateway') {
     $args += '-Dspring-boot.run.arguments=--server.port=8080'
   }
@@ -63,7 +63,7 @@ if (Test-Path $nodeModules) {
 
 Write-Host ""
 Write-Host "Frontend: http://localhost:3000"
-Write-Host "API:      http://localhost:8080/api"
+Write-Host "API:      http://localhost:80/api"
 Write-Host "Eureka:   http://localhost:7777"
 Write-Host "Logs:     $logDir"
 Write-Host ""

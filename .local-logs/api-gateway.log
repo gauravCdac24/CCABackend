@@ -46,472 +46,407 @@
 |                                                                                                                           |
 =============================================================================================================================
 
-2026-11-25 18:39:34 - Starting ApiGatewayApplication using Java 17.0.11 with PID 29988 (C:\Users\hp\Documents\CCABackend\api-gateway\target\classes started by hp in C:\Users\hp\Documents\CCABackend\api-gateway)
-2026-11-25 18:39:34 - Running with Spring Boot v3.3.1, Spring v6.1.10
-2026-11-25 18:39:34 - The following 1 profile is active: "test"
-2026-11-25 18:39:34 - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-11-25 18:39:34 - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-11-25 18:39:37 - BeanFactory id=2e14d9ca-3ba3-3d94-90b9-6f39ff276d1a
-2026-11-25 18:39:37 - Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
-2026-11-25 18:39:37 - Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
-2026-11-25 18:39:37 - Bean 'org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration' of type [org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [loadBalancerWebClientBuilderBeanPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
-2026-11-25 18:39:37 - Bean 'org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration$ReactorDeferringLoadBalancerFilterConfig' of type [org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration$ReactorDeferringLoadBalancerFilterConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [loadBalancerWebClientBuilderBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
-2026-11-25 18:39:37 - Bean 'reactorDeferringLoadBalancerExchangeFilterFunction' of type [org.springframework.cloud.client.loadbalancer.reactive.DeferringLoadBalancerExchangeFilterFunction] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [loadBalancerWebClientBuilderBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
-2026-11-25 18:39:37 - Tomcat initialized with port 8080 (http)
-2026-11-25 18:39:37 - Starting service [Tomcat]
-2026-11-25 18:39:37 - Starting Servlet engine: [Apache Tomcat/10.1.25]
-2026-11-25 18:39:39 - Loaded RoutePredicateFactory [After]
-2026-11-25 18:39:39 - Loaded RoutePredicateFactory [Before]
-2026-11-25 18:39:39 - Loaded RoutePredicateFactory [Between]
-2026-11-25 18:39:39 - Loaded RoutePredicateFactory [Cookie]
-2026-11-25 18:39:39 - Loaded RoutePredicateFactory [Header]
-2026-11-25 18:39:39 - Loaded RoutePredicateFactory [Host]
-2026-11-25 18:39:39 - Loaded RoutePredicateFactory [Method]
-2026-11-25 18:39:39 - Loaded RoutePredicateFactory [Path]
-2026-11-25 18:39:39 - Loaded RoutePredicateFactory [Query]
-2026-11-25 18:39:39 - Loaded RoutePredicateFactory [ReadBody]
-2026-11-25 18:39:39 - Loaded RoutePredicateFactory [RemoteAddr]
-2026-11-25 18:39:39 - Loaded RoutePredicateFactory [XForwardedRemoteAddr]
-2026-11-25 18:39:39 - Loaded RoutePredicateFactory [Weight]
-2026-11-25 18:39:39 - Loaded RoutePredicateFactory [CloudFoundryRouteService]
-2026-11-25 18:39:40 - Unable to start LiveReload server
-2026-11-25 18:39:41 - Eureka HTTP Client uses RestTemplate.
-2026-11-25 18:39:41 - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
-2026-11-25 18:39:41 - Setting initial instance status as: STARTING
-2026-11-25 18:39:41 - Initializing Eureka in region us-east-1
-2026-11-25 18:39:41 - Client configured to neither register nor query for data.
-2026-11-25 18:39:41 - Discovery Client initialized at timestamp 1795612181778 with initial instances count: 0
-2026-11-25 18:39:41 - Registering application API-GATEWAY with eureka with status UP
-2026-11-25 18:39:41 - Tomcat started on port 8080 (http)
-2026-11-25 18:39:41 - Updating port to 8080
-2026-11-25 18:39:43 - Started ApiGatewayApplication in 10.294 seconds (process running for 11.515)
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:51 - JWT validated successfully.
-2026-11-25 18:39:52 - JWT validated successfully.
-2026-11-25 18:39:52 - JWT validated successfully.
-2026-11-25 18:39:52 - JWT validated successfully.
-2026-11-25 18:39:52 - JWT validated successfully.
-2026-11-25 18:39:52 - JWT validated successfully.
-2026-11-25 18:39:52 - JWT validated successfully.
-2026-11-25 18:39:52 - JWT validated successfully.
-2026-11-25 18:39:52 - JWT validated successfully.
-2026-11-25 18:39:52 - JWT validated successfully.
-2026-11-25 18:39:52 - JWT validated successfully.
-2026-11-25 18:39:53 - JWT validated successfully.
-2026-11-25 18:39:53 - JWT validated successfully.
-2026-11-25 18:39:54 - JWT validated successfully.
-2026-11-25 18:39:54 - JWT validated successfully.
-2026-11-25 18:39:54 - JWT validated successfully.
-2026-11-25 18:39:54 - JWT validated successfully.
-2026-11-25 18:39:54 - JWT validated successfully.
-2026-11-25 18:39:54 - JWT validated successfully.
-2026-11-25 18:39:54 - JWT validated successfully.
-2026-11-25 18:39:54 - JWT validated successfully.
-2026-11-25 18:39:56 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:39:57 - JWT validated successfully.
-2026-11-25 18:40:00 - JWT validated successfully.
-2026-11-25 18:40:00 - JWT validated successfully.
-2026-11-25 18:40:00 - JWT validated successfully.
-2026-11-25 18:40:00 - JWT validated successfully.
-2026-11-25 18:40:01 - JWT validated successfully.
-2026-11-25 18:40:01 - JWT validated successfully.
-2026-11-25 18:40:01 - JWT validated successfully.
-2026-11-25 18:40:01 - JWT validated successfully.
-2026-11-25 18:40:01 - JWT validated successfully.
-2026-11-25 18:40:01 - JWT validated successfully.
-2026-11-25 18:40:01 - JWT validated successfully.
-2026-11-25 18:40:01 - JWT validated successfully.
-2026-11-25 18:40:01 - JWT validated successfully.
-2026-11-25 18:40:01 - JWT validated successfully.
-2026-11-25 18:40:02 - JWT validated successfully.
-2026-11-25 18:40:02 - JWT validated successfully.
-2026-11-25 18:40:09 - JWT validated successfully.
-2026-11-25 18:40:09 - JWT validated successfully.
-2026-11-25 18:40:09 - JWT validated successfully.
-2026-11-25 18:40:09 - JWT validated successfully.
-2026-11-25 18:40:09 - JWT validated successfully.
-2026-11-25 18:40:09 - JWT validated successfully.
-2026-11-25 18:40:09 - JWT validated successfully.
-2026-11-25 18:40:09 - JWT validated successfully.
-2026-11-25 18:40:10 - JWT validated successfully.
-2026-11-25 18:40:10 - JWT validated successfully.
-2026-11-25 18:40:10 - JWT validated successfully.
-2026-11-25 18:40:10 - JWT validated successfully.
-2026-11-25 18:40:10 - JWT validated successfully.
-2026-11-25 18:40:10 - JWT validated successfully.
-2026-11-25 18:40:10 - JWT validated successfully.
-2026-11-25 18:40:10 - JWT validated successfully.
-2026-11-25 18:40:10 - JWT validated successfully.
-2026-11-25 18:40:10 - JWT validated successfully.
-2026-11-25 18:40:10 - JWT validated successfully.
-2026-11-25 18:40:10 - JWT validated successfully.
-2026-11-25 18:40:15 - JWT validated successfully.
-2026-11-25 18:40:15 - JWT validated successfully.
-2026-11-25 18:40:15 - JWT validated successfully.
-2026-11-25 18:40:16 - JWT validated successfully.
-2026-11-25 18:40:16 - JWT validated successfully.
-2026-11-25 18:40:16 - JWT validated successfully.
-2026-11-25 18:40:16 - JWT validated successfully.
-2026-11-25 18:40:16 - JWT validated successfully.
-2026-11-25 18:40:16 - JWT validated successfully.
-2026-11-25 18:40:16 - JWT validated successfully.
-2026-11-25 18:40:16 - JWT validated successfully.
-2026-11-25 18:40:16 - JWT validated successfully.
-2026-11-25 18:40:16 - JWT validated successfully.
-2026-11-25 18:40:16 - JWT validated successfully.
-2026-11-25 18:40:16 - JWT validated successfully.
-2026-11-25 18:40:18 - JWT validated successfully.
-2026-11-25 18:40:18 - JWT validated successfully.
-2026-11-25 18:40:18 - JWT validated successfully.
-2026-11-25 18:40:18 - JWT validated successfully.
-2026-11-25 18:40:18 - JWT validated successfully.
-2026-11-25 18:40:18 - JWT validated successfully.
-2026-11-25 18:40:18 - JWT validated successfully.
-2026-11-25 18:40:18 - JWT validated successfully.
-2026-11-25 18:40:18 - JWT validated successfully.
-2026-11-25 18:40:18 - JWT validated successfully.
-2026-11-25 18:40:18 - JWT validated successfully.
-2026-11-25 18:40:18 - JWT validated successfully.
-2026-11-25 18:40:18 - JWT validated successfully.
-2026-11-25 18:40:18 - JWT validated successfully.
-2026-11-25 18:40:18 - JWT validated successfully.
-2026-11-25 18:40:24 - JWT validated successfully.
-2026-11-25 18:40:24 - JWT validated successfully.
-2026-11-25 18:40:25 - JWT validated successfully.
-2026-11-25 18:40:25 - JWT validated successfully.
-2026-11-25 18:40:25 - JWT validated successfully.
-2026-11-25 18:40:25 - JWT validated successfully.
-2026-11-25 18:40:25 - JWT validated successfully.
-2026-11-25 18:40:25 - JWT validated successfully.
-2026-11-25 18:40:25 - JWT validated successfully.
-2026-11-25 18:40:25 - JWT validated successfully.
-2026-11-25 18:40:25 - JWT validated successfully.
-2026-11-25 18:40:25 - JWT validated successfully.
-2026-11-25 18:40:25 - JWT validated successfully.
-2026-11-25 18:40:25 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:27 - JWT validated successfully.
-2026-11-25 18:40:29 - JWT validated successfully.
-2026-11-25 18:40:29 - JWT validated successfully.
-2026-11-25 18:40:30 - JWT validated successfully.
-2026-11-25 18:40:30 - JWT validated successfully.
-2026-11-25 18:40:30 - JWT validated successfully.
-2026-11-25 18:40:30 - JWT validated successfully.
-2026-11-25 18:40:30 - JWT validated successfully.
-2026-11-25 18:40:30 - JWT validated successfully.
-2026-11-25 18:40:30 - JWT validated successfully.
-2026-11-25 18:40:30 - JWT validated successfully.
-2026-11-25 18:40:32 - JWT validated successfully.
-2026-11-25 18:40:33 - JWT validated successfully.
-2026-11-25 18:40:33 - JWT validated successfully.
-2026-11-25 18:40:33 - JWT validated successfully.
-2026-11-25 18:40:33 - JWT validated successfully.
-2026-11-25 18:40:33 - JWT validated successfully.
-2026-11-25 18:40:33 - JWT validated successfully.
-2026-11-25 18:40:33 - JWT validated successfully.
-2026-11-25 18:40:33 - JWT validated successfully.
-2026-11-25 18:40:33 - JWT validated successfully.
-2026-11-25 18:40:34 - JWT validated successfully.
-2026-11-25 18:40:34 - JWT validated successfully.
-2026-11-25 18:40:34 - JWT validated successfully.
-2026-11-25 18:40:38 - JWT validated successfully.
-2026-11-25 18:40:38 - JWT validated successfully.
-2026-11-25 18:40:39 - JWT validated successfully.
-2026-11-25 18:40:39 - JWT validated successfully.
-2026-11-25 18:40:39 - JWT validated successfully.
-2026-11-25 18:40:39 - JWT validated successfully.
-2026-11-25 18:40:39 - JWT validated successfully.
-2026-11-25 18:40:39 - JWT validated successfully.
-2026-11-25 18:40:39 - JWT validated successfully.
-2026-11-25 18:40:39 - JWT validated successfully.
-2026-11-25 18:40:39 - JWT validated successfully.
-2026-11-25 18:40:39 - JWT validated successfully.
-2026-11-25 18:40:39 - JWT validated successfully.
-2026-11-25 18:40:39 - JWT validated successfully.
-2026-11-25 18:40:41 - JWT validated successfully.
-2026-11-25 18:40:41 - JWT validated successfully.
-2026-11-25 18:40:41 - JWT validated successfully.
-2026-11-25 18:40:41 - JWT validated successfully.
-2026-11-25 18:40:41 - JWT validated successfully.
-2026-11-25 18:40:41 - JWT validated successfully.
-2026-11-25 18:40:41 - JWT validated successfully.
-2026-11-25 18:40:41 - JWT validated successfully.
-2026-11-25 18:40:41 - JWT validated successfully.
-2026-11-25 18:40:41 - JWT validated successfully.
-2026-11-25 18:40:41 - JWT validated successfully.
-2026-11-25 18:40:41 - JWT validated successfully.
-2026-11-25 18:44:52 - JWT validated successfully.
-2026-11-25 18:44:52 - JWT validated successfully.
-2026-11-25 18:44:52 - JWT validated successfully.
-2026-11-25 18:44:52 - JWT validated successfully.
-2026-11-25 18:44:52 - JWT validated successfully.
-2026-11-25 18:44:52 - JWT validated successfully.
-2026-11-25 18:45:02 - JWT validated successfully.
-2026-11-25 18:45:02 - JWT validated successfully.
-2026-11-25 18:45:02 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:03 - JWT validated successfully.
-2026-11-25 18:45:15 - JWT validated successfully.
-2026-11-25 18:45:15 - JWT validated successfully.
-2026-11-25 18:45:16 - JWT validated successfully.
-2026-11-25 18:45:16 - JWT validated successfully.
-2026-11-25 18:45:16 - JWT validated successfully.
-2026-11-25 18:45:16 - JWT validated successfully.
-2026-11-25 18:45:16 - JWT validated successfully.
-2026-11-25 18:45:16 - JWT validated successfully.
-2026-11-25 18:45:16 - JWT validated successfully.
-2026-11-25 18:45:16 - JWT validated successfully.
-2026-11-25 18:45:18 - JWT validated successfully.
-2026-11-25 18:45:19 - JWT validated successfully.
-2026-11-25 18:45:19 - JWT validated successfully.
-2026-11-25 18:45:19 - JWT validated successfully.
-2026-11-25 18:45:19 - JWT validated successfully.
-2026-11-25 18:45:19 - JWT validated successfully.
-2026-11-25 18:45:19 - JWT validated successfully.
-2026-11-25 18:45:19 - JWT validated successfully.
-2026-11-25 18:45:19 - JWT validated successfully.
-2026-11-25 18:45:19 - JWT validated successfully.
-2026-11-25 18:45:19 - JWT validated successfully.
-2026-11-25 18:45:19 - JWT validated successfully.
-2026-11-25 18:45:19 - JWT validated successfully.
-2026-11-25 18:45:28 - JWT validated successfully.
-2026-11-25 18:45:28 - JWT validated successfully.
-2026-11-25 18:45:29 - JWT validated successfully.
-2026-11-25 18:45:29 - JWT validated successfully.
-2026-11-25 18:45:29 - JWT validated successfully.
-2026-11-25 18:45:29 - JWT validated successfully.
-2026-11-25 18:45:29 - JWT validated successfully.
-2026-11-25 18:45:29 - JWT validated successfully.
-2026-11-25 18:45:29 - JWT validated successfully.
-2026-11-25 18:45:29 - JWT validated successfully.
-2026-11-25 18:45:29 - JWT validated successfully.
-2026-11-25 18:45:29 - JWT validated successfully.
-2026-11-25 18:45:29 - JWT validated successfully.
-2026-11-25 18:45:29 - JWT validated successfully.
-2026-11-25 18:45:32 - JWT validated successfully.
-2026-11-25 18:45:33 - JWT validated successfully.
-2026-11-25 18:45:33 - JWT validated successfully.
-2026-11-25 18:45:33 - JWT validated successfully.
-2026-11-25 18:45:33 - JWT validated successfully.
-2026-11-25 18:45:33 - JWT validated successfully.
-2026-11-25 18:45:33 - JWT validated successfully.
-2026-11-25 18:45:33 - JWT validated successfully.
-2026-11-25 18:45:33 - JWT validated successfully.
-2026-11-25 18:45:33 - JWT validated successfully.
-2026-11-25 18:45:33 - JWT validated successfully.
-2026-11-25 18:45:33 - JWT validated successfully.
-2026-11-25 18:47:10 - JWT validated successfully.
-2026-11-25 18:47:10 - JWT validated successfully.
-2026-11-25 18:47:10 - JWT validated successfully.
-2026-11-25 18:47:10 - JWT validated successfully.
-2026-11-25 18:47:10 - JWT validated successfully.
-2026-11-25 18:47:10 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:38 - JWT validated successfully.
-2026-11-25 18:47:39 - JWT validated successfully.
-2026-11-25 18:47:39 - JWT validated successfully.
-2026-11-25 18:47:39 - JWT validated successfully.
-2026-11-25 18:47:39 - JWT validated successfully.
-2026-11-25 18:47:40 - JWT validated successfully.
-2026-11-25 18:47:40 - JWT validated successfully.
-2026-11-25 18:47:41 - JWT validated successfully.
-2026-11-25 18:47:41 - JWT validated successfully.
-2026-11-25 18:47:41 - JWT validated successfully.
-2026-11-25 18:47:41 - JWT validated successfully.
-2026-11-25 18:47:41 - JWT validated successfully.
-2026-11-25 18:47:41 - JWT validated successfully.
-2026-11-25 18:47:41 - JWT validated successfully.
-2026-11-25 18:47:41 - JWT validated successfully.
-2026-11-25 18:47:42 - JWT validated successfully.
-2026-11-25 18:47:43 - JWT validated successfully.
-2026-11-25 18:47:43 - JWT validated successfully.
-2026-11-25 18:47:43 - JWT validated successfully.
-2026-11-25 18:47:43 - JWT validated successfully.
-2026-11-25 18:47:43 - JWT validated successfully.
-2026-11-25 18:47:43 - JWT validated successfully.
-2026-11-25 18:47:43 - JWT validated successfully.
-2026-11-25 18:47:43 - JWT validated successfully.
-2026-11-25 18:47:44 - JWT validated successfully.
-2026-11-25 18:47:44 - JWT validated successfully.
-2026-11-25 18:47:44 - JWT validated successfully.
-2026-11-25 18:47:44 - JWT validated successfully.
-2026-11-25 18:48:05 - JWT validated successfully.
-2026-11-25 18:48:05 - JWT validated successfully.
-2026-11-25 18:48:05 - JWT validated successfully.
-2026-11-25 18:48:05 - JWT validated successfully.
-2026-11-25 18:48:05 - JWT validated successfully.
-2026-11-25 18:48:05 - JWT validated successfully.
-2026-11-25 18:48:12 - JWT validated successfully.
-2026-11-25 18:48:12 - JWT validated successfully.
-2026-11-25 18:48:12 - JWT validated successfully.
-2026-11-25 18:48:12 - JWT validated successfully.
-2026-11-25 18:48:12 - JWT validated successfully.
-2026-11-25 18:48:12 - JWT validated successfully.
-2026-11-25 18:48:12 - JWT validated successfully.
-2026-11-25 18:48:12 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:14 - JWT validated successfully.
-2026-11-25 18:48:38 - JWT validated successfully.
-2026-11-25 18:48:38 - JWT validated successfully.
-2026-11-25 18:48:38 - JWT validated successfully.
-2026-11-25 18:48:38 - JWT validated successfully.
-2026-11-25 18:48:38 - JWT validated successfully.
-2026-11-25 18:48:38 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
-2026-11-25 18:48:41 - JWT validated successfully.
+2026-12-07 14:28:45 - Starting ApiGatewayApplication using Java 17.0.11 with PID 36236 (C:\Users\hp\Documents\CCABackend\api-gateway\target\classes started by hp in C:\Users\hp\Documents\CCABackend\api-gateway)
+2026-12-07 14:28:45 - Running with Spring Boot v3.3.1, Spring v6.1.10
+2026-12-07 14:28:45 - The following 1 profile is active: "dev"
+2026-12-07 14:28:45 - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-07 14:28:45 - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-07 14:28:47 - BeanFactory id=7cf3635d-2f87-3247-9690-2afa968338fa
+2026-12-07 14:28:47 - Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-12-07 14:28:47 - Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-12-07 14:28:47 - Bean 'org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration' of type [org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [loadBalancerWebClientBuilderBeanPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-12-07 14:28:47 - Bean 'org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration$ReactorDeferringLoadBalancerFilterConfig' of type [org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration$ReactorDeferringLoadBalancerFilterConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [loadBalancerWebClientBuilderBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-12-07 14:28:47 - Bean 'reactorDeferringLoadBalancerExchangeFilterFunction' of type [org.springframework.cloud.client.loadbalancer.reactive.DeferringLoadBalancerExchangeFilterFunction] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [loadBalancerWebClientBuilderBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-12-07 14:28:48 - Tomcat initialized with port 80 (http)
+2026-12-07 14:28:48 - Starting service [Tomcat]
+2026-12-07 14:28:48 - Starting Servlet engine: [Apache Tomcat/10.1.25]
+2026-12-07 14:28:50 - Loaded RoutePredicateFactory [After]
+2026-12-07 14:28:50 - Loaded RoutePredicateFactory [Before]
+2026-12-07 14:28:50 - Loaded RoutePredicateFactory [Between]
+2026-12-07 14:28:50 - Loaded RoutePredicateFactory [Cookie]
+2026-12-07 14:28:50 - Loaded RoutePredicateFactory [Header]
+2026-12-07 14:28:50 - Loaded RoutePredicateFactory [Host]
+2026-12-07 14:28:50 - Loaded RoutePredicateFactory [Method]
+2026-12-07 14:28:50 - Loaded RoutePredicateFactory [Path]
+2026-12-07 14:28:50 - Loaded RoutePredicateFactory [Query]
+2026-12-07 14:28:50 - Loaded RoutePredicateFactory [ReadBody]
+2026-12-07 14:28:50 - Loaded RoutePredicateFactory [RemoteAddr]
+2026-12-07 14:28:50 - Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-12-07 14:28:50 - Loaded RoutePredicateFactory [Weight]
+2026-12-07 14:28:50 - Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-12-07 14:28:50 - LiveReload server is running on port 35729
+2026-12-07 14:28:51 - Eureka HTTP Client uses RestTemplate.
+2026-12-07 14:28:51 - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-07 14:28:51 - Setting initial instance status as: STARTING
+2026-12-07 14:28:52 - Initializing Eureka in region us-east-1
+2026-12-07 14:28:52 - Resolving eureka endpoints via configuration
+2026-12-07 14:28:52 - Disable delta property : false
+2026-12-07 14:28:52 - Single vip registry refresh property : null
+2026-12-07 14:28:52 - Force full registry fetch : false
+2026-12-07 14:28:52 - Application is null : false
+2026-12-07 14:28:52 - Registered Applications size is zero : true
+2026-12-07 14:28:52 - Application version is -1: true
+2026-12-07 14:28:52 - Getting all instance registry info from the eureka server
+2026-12-07 14:28:52 - Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:7777/eureka/}, exception=I/O error on GET request for "http://localhost:7777/eureka/apps/": Connect to http://localhost:7777 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information stacktrace=org.springframework.web.client.ResourceAccessException: I/O error on GET request for "http://localhost:7777/eureka/apps/": Connect to http://localhost:7777 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+	at org.springframework.web.client.RestTemplate.createResourceAccessException(RestTemplate.java:915)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:895)
+	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:790)
+	at org.springframework.web.client.RestTemplate.exchange(RestTemplate.java:672)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateEurekaHttpClient.getApplicationsInternal(RestTemplateEurekaHttpClient.java:145)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateEurekaHttpClient.getApplications(RestTemplateEurekaHttpClient.java:135)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$6.execute(EurekaHttpClientDecorator.java:137)
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.executeOnNewServer(RedirectingEurekaHttpClient.java:121)
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.execute(RedirectingEurekaHttpClient.java:80)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getApplications(EurekaHttpClientDecorator.java:134)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$6.execute(EurekaHttpClientDecorator.java:137)
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:120)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getApplications(EurekaHttpClientDecorator.java:134)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$6.execute(EurekaHttpClientDecorator.java:137)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getApplications(EurekaHttpClientDecorator.java:134)
+	at com.netflix.discovery.DiscoveryClient.getAndStoreFullRegistry(DiscoveryClient.java:1045)
+	at com.netflix.discovery.DiscoveryClient.fetchRegistry(DiscoveryClient.java:958)
+	at com.netflix.discovery.DiscoveryClient.<init>(DiscoveryClient.java:396)
+	at com.netflix.discovery.DiscoveryClient.<init>(DiscoveryClient.java:247)
+	at com.netflix.discovery.DiscoveryClient.<init>(DiscoveryClient.java:242)
+	at org.springframework.cloud.netflix.eureka.CloudEurekaClient.<init>(CloudEurekaClient.java:68)
+	at org.springframework.cloud.netflix.eureka.EurekaClientAutoConfiguration$RefreshableEurekaClientConfiguration.eurekaClient(EurekaClientAutoConfiguration.java:321)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:140)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:644)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:636)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1337)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1167)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:562)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$1(AbstractBeanFactory.java:376)
+	at org.springframework.cloud.context.scope.GenericScope$BeanLifecycleWrapper.getBean(GenericScope.java:375)
+	at org.springframework.cloud.context.scope.GenericScope.get(GenericScope.java:179)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.aop.target.SimpleBeanTargetSource.getTarget(SimpleBeanTargetSource.java:35)
+	at org.springframework.cloud.netflix.eureka.serviceregistry.EurekaRegistration.getTargetObject(EurekaRegistration.java:128)
+	at org.springframework.cloud.netflix.eureka.serviceregistry.EurekaRegistration.getEurekaClient(EurekaRegistration.java:116)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:281)
+	at org.springframework.cloud.context.scope.GenericScope$LockedScopedProxyFactoryBean.invoke(GenericScope.java:482)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720)
+	at org.springframework.cloud.netflix.eureka.serviceregistry.EurekaRegistration$$SpringCGLIB$$0.getEurekaClient(<generated>)
+	at org.springframework.cloud.netflix.eureka.serviceregistry.EurekaServiceRegistry.maybeInitializeClient(EurekaServiceRegistry.java:83)
+	at org.springframework.cloud.netflix.eureka.serviceregistry.EurekaServiceRegistry.register(EurekaServiceRegistry.java:66)
+	at org.springframework.cloud.netflix.eureka.serviceregistry.EurekaAutoServiceRegistration.start(EurekaAutoServiceRegistration.java:89)
+	at org.springframework.context.support.DefaultLifecycleProcessor.doStart(DefaultLifecycleProcessor.java:285)
+	at org.springframework.context.support.DefaultLifecycleProcessor$LifecycleGroup.start(DefaultLifecycleProcessor.java:469)
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75)
+	at org.springframework.context.support.DefaultLifecycleProcessor.startBeans(DefaultLifecycleProcessor.java:257)
+	at org.springframework.context.support.DefaultLifecycleProcessor.onRefresh(DefaultLifecycleProcessor.java:202)
+	at org.springframework.context.support.AbstractApplicationContext.finishRefresh(AbstractApplicationContext.java:981)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.reactive.context.ReactiveWebServerApplicationContext.refresh(ReactiveWebServerApplicationContext.java:66)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:335)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1363)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1352)
+	at in.lms.cca.ApiGatewayApplication.main(ApiGatewayApplication.java:12)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:7777 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:672)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:547)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:602)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:633)
+	at org.apache.hc.client5.http.socket.PlainConnectionSocketFactory.lambda$connectSocket$0(PlainConnectionSocketFactory.java:91)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.apache.hc.client5.http.socket.PlainConnectionSocketFactory.connectSocket(PlainConnectionSocketFactory.java:90)
+	at org.apache.hc.client5.http.socket.ConnectionSocketFactory.connectSocket(ConnectionSocketFactory.java:123)
+	at org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:189)
+	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:450)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:162)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:172)
+	at org.apache.hc.client5.http.impl.classic.ConnectExec.execute(ConnectExec.java:142)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ProtocolExec.execute(ProtocolExec.java:192)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec.execute(HttpRequestRetryExec.java:113)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ContentCompressionExec.execute(ContentCompressionExec.java:152)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.RedirectExec.execute(RedirectExec.java:116)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.InternalHttpClient.doExecute(InternalHttpClient.java:170)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:87)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:55)
+	at org.apache.hc.client5.http.classic.HttpClient.executeOpen(HttpClient.java:183)
+	at org.springframework.http.client.HttpComponentsClientHttpRequest.executeInternal(HttpComponentsClientHttpRequest.java:99)
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:70)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:112)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateTransportClientFactory.lambda$restTemplate$3(RestTemplateTransportClientFactory.java:170)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:88)
+	at org.springframework.http.client.InterceptingClientHttpRequest.executeInternal(InterceptingClientHttpRequest.java:72)
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:48)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:889)
+	... 72 more
+
+2026-12-07 14:28:52 - Request execution failed with message: I/O error on GET request for "http://localhost:7777/eureka/apps/": Connect to http://localhost:7777 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+2026-12-07 14:28:52 - DiscoveryClient_API-GATEWAY/host.docker.internal:API-GATEWAY:80 - was unable to refresh its cache! This periodic background refresh will be retried in 30 seconds. status = Cannot execute request on any known server stacktrace = com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getApplications(EurekaHttpClientDecorator.java:134)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$6.execute(EurekaHttpClientDecorator.java:137)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.getApplications(EurekaHttpClientDecorator.java:134)
+	at com.netflix.discovery.DiscoveryClient.getAndStoreFullRegistry(DiscoveryClient.java:1045)
+	at com.netflix.discovery.DiscoveryClient.fetchRegistry(DiscoveryClient.java:958)
+	at com.netflix.discovery.DiscoveryClient.<init>(DiscoveryClient.java:396)
+	at com.netflix.discovery.DiscoveryClient.<init>(DiscoveryClient.java:247)
+	at com.netflix.discovery.DiscoveryClient.<init>(DiscoveryClient.java:242)
+	at org.springframework.cloud.netflix.eureka.CloudEurekaClient.<init>(CloudEurekaClient.java:68)
+	at org.springframework.cloud.netflix.eureka.EurekaClientAutoConfiguration$RefreshableEurekaClientConfiguration.eurekaClient(EurekaClientAutoConfiguration.java:321)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:140)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:644)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:636)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1337)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1167)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:562)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$1(AbstractBeanFactory.java:376)
+	at org.springframework.cloud.context.scope.GenericScope$BeanLifecycleWrapper.getBean(GenericScope.java:375)
+	at org.springframework.cloud.context.scope.GenericScope.get(GenericScope.java:179)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.aop.target.SimpleBeanTargetSource.getTarget(SimpleBeanTargetSource.java:35)
+	at org.springframework.cloud.netflix.eureka.serviceregistry.EurekaRegistration.getTargetObject(EurekaRegistration.java:128)
+	at org.springframework.cloud.netflix.eureka.serviceregistry.EurekaRegistration.getEurekaClient(EurekaRegistration.java:116)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:281)
+	at org.springframework.cloud.context.scope.GenericScope$LockedScopedProxyFactoryBean.invoke(GenericScope.java:482)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720)
+	at org.springframework.cloud.netflix.eureka.serviceregistry.EurekaRegistration$$SpringCGLIB$$0.getEurekaClient(<generated>)
+	at org.springframework.cloud.netflix.eureka.serviceregistry.EurekaServiceRegistry.maybeInitializeClient(EurekaServiceRegistry.java:83)
+	at org.springframework.cloud.netflix.eureka.serviceregistry.EurekaServiceRegistry.register(EurekaServiceRegistry.java:66)
+	at org.springframework.cloud.netflix.eureka.serviceregistry.EurekaAutoServiceRegistration.start(EurekaAutoServiceRegistration.java:89)
+	at org.springframework.context.support.DefaultLifecycleProcessor.doStart(DefaultLifecycleProcessor.java:285)
+	at org.springframework.context.support.DefaultLifecycleProcessor$LifecycleGroup.start(DefaultLifecycleProcessor.java:469)
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75)
+	at org.springframework.context.support.DefaultLifecycleProcessor.startBeans(DefaultLifecycleProcessor.java:257)
+	at org.springframework.context.support.DefaultLifecycleProcessor.onRefresh(DefaultLifecycleProcessor.java:202)
+	at org.springframework.context.support.AbstractApplicationContext.finishRefresh(AbstractApplicationContext.java:981)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.reactive.context.ReactiveWebServerApplicationContext.refresh(ReactiveWebServerApplicationContext.java:66)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:335)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1363)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1352)
+	at in.lms.cca.ApiGatewayApplication.main(ApiGatewayApplication.java:12)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+
+2026-12-07 14:28:52 - Initial registry fetch from primary servers failed
+2026-12-07 14:28:52 - Using default backup registry implementation which does not do anything.
+2026-12-07 14:28:52 - Initial registry fetch from backup servers failed
+2026-12-07 14:28:52 - Starting heartbeat executor: renew interval is: 30
+2026-12-07 14:28:52 - InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-07 14:28:52 - Discovery Client initialized at timestamp 1796633932735 with initial instances count: 0
+2026-12-07 14:28:52 - Registering application API-GATEWAY with eureka with status UP
+2026-12-07 14:28:52 - Saw local status change event StatusChangeEvent [timestamp=1796633932741, current=UP, previous=STARTING]
+2026-12-07 14:28:52 - DiscoveryClient_API-GATEWAY/host.docker.internal:API-GATEWAY:80: registering service...
+2026-12-07 14:28:52 - Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:7777/eureka/}, exception=I/O error on POST request for "http://localhost:7777/eureka/apps/API-GATEWAY": Connect to http://localhost:7777 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information stacktrace=org.springframework.web.client.ResourceAccessException: I/O error on POST request for "http://localhost:7777/eureka/apps/API-GATEWAY": Connect to http://localhost:7777 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+	at org.springframework.web.client.RestTemplate.createResourceAccessException(RestTemplate.java:915)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:895)
+	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:790)
+	at org.springframework.web.client.RestTemplate.exchange(RestTemplate.java:672)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateEurekaHttpClient.register(RestTemplateEurekaHttpClient.java:77)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.executeOnNewServer(RedirectingEurekaHttpClient.java:121)
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.execute(RedirectingEurekaHttpClient.java:80)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:120)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:820)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:121)
+	at com.netflix.discovery.InstanceInfoReplicator$1.run(InstanceInfoReplicator.java:101)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:7777 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:672)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:547)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:602)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:633)
+	at org.apache.hc.client5.http.socket.PlainConnectionSocketFactory.lambda$connectSocket$0(PlainConnectionSocketFactory.java:91)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.apache.hc.client5.http.socket.PlainConnectionSocketFactory.connectSocket(PlainConnectionSocketFactory.java:90)
+	at org.apache.hc.client5.http.socket.ConnectionSocketFactory.connectSocket(ConnectionSocketFactory.java:123)
+	at org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:189)
+	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:450)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:162)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:172)
+	at org.apache.hc.client5.http.impl.classic.ConnectExec.execute(ConnectExec.java:142)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ProtocolExec.execute(ProtocolExec.java:192)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec.execute(HttpRequestRetryExec.java:113)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ContentCompressionExec.execute(ContentCompressionExec.java:152)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.RedirectExec.execute(RedirectExec.java:116)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.InternalHttpClient.doExecute(InternalHttpClient.java:170)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:87)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:55)
+	at org.apache.hc.client5.http.classic.HttpClient.executeOpen(HttpClient.java:183)
+	at org.springframework.http.client.HttpComponentsClientHttpRequest.executeInternal(HttpComponentsClientHttpRequest.java:99)
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:70)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:112)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateTransportClientFactory.lambda$restTemplate$3(RestTemplateTransportClientFactory.java:170)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:88)
+	at org.springframework.http.client.InterceptingClientHttpRequest.executeInternal(InterceptingClientHttpRequest.java:72)
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:48)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:889)
+	... 22 more
+
+2026-12-07 14:28:52 - Request execution failed with message: I/O error on POST request for "http://localhost:7777/eureka/apps/API-GATEWAY": Connect to http://localhost:7777 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: no further information
+2026-12-07 14:28:52 - DiscoveryClient_API-GATEWAY/host.docker.internal:API-GATEWAY:80 - registration failed Cannot execute request on any known server
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:820)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:121)
+	at com.netflix.discovery.InstanceInfoReplicator$1.run(InstanceInfoReplicator.java:101)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-12-07 14:28:52 - There was a problem with the instance info replicator
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:820)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:121)
+	at com.netflix.discovery.InstanceInfoReplicator$1.run(InstanceInfoReplicator.java:101)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+2026-12-07 14:28:52 - Tomcat started on port 80 (http)
+2026-12-07 14:28:52 - Updating port to 80
+2026-12-07 14:28:54 - Started ApiGatewayApplication in 10.156 seconds (process running for 12.464)
+2026-12-07 14:29:22 - Disable delta property : false
+2026-12-07 14:29:22 - Single vip registry refresh property : null
+2026-12-07 14:29:22 - Force full registry fetch : false
+2026-12-07 14:29:22 - Application is null : false
+2026-12-07 14:29:22 - Registered Applications size is zero : true
+2026-12-07 14:29:22 - Application version is -1: true
+2026-12-07 14:29:22 - Getting all instance registry info from the eureka server
+2026-12-07 14:29:22 - The response status is 200
+2026-12-07 14:29:22 - DiscoveryClient_API-GATEWAY/host.docker.internal:API-GATEWAY:80 - Re-registering apps/API-GATEWAY
+2026-12-07 14:29:22 - DiscoveryClient_API-GATEWAY/host.docker.internal:API-GATEWAY:80: registering service...
+2026-12-07 14:29:22 - DiscoveryClient_API-GATEWAY/host.docker.internal:API-GATEWAY:80: registering service...
+2026-12-07 14:29:22 - DiscoveryClient_API-GATEWAY/host.docker.internal:API-GATEWAY:80 - registration status: 204
+2026-12-07 14:29:22 - DiscoveryClient_API-GATEWAY/host.docker.internal:API-GATEWAY:80 - registration status: 204
+2026-12-07 14:33:52 - Resolving eureka endpoints via configuration
+2026-12-07 14:38:52 - Resolving eureka endpoints via configuration
+2026-12-07 14:43:52 - Resolving eureka endpoints via configuration
+2026-12-07 14:48:52 - Resolving eureka endpoints via configuration
+2026-12-07 14:53:52 - Resolving eureka endpoints via configuration
+2026-12-07 14:58:52 - Resolving eureka endpoints via configuration
+2026-12-07 15:03:52 - Resolving eureka endpoints via configuration
+2026-12-07 15:08:52 - Resolving eureka endpoints via configuration
+2026-12-07 15:13:52 - Resolving eureka endpoints via configuration
+2026-12-07 15:18:52 - Resolving eureka endpoints via configuration
+2026-12-07 15:23:52 - Resolving eureka endpoints via configuration
+2026-12-07 15:28:52 - Resolving eureka endpoints via configuration
+2026-12-07 15:33:52 - Resolving eureka endpoints via configuration
+2026-12-07 15:38:52 - Resolving eureka endpoints via configuration
+2026-12-07 15:43:51 - Resolving eureka endpoints via configuration
+2026-12-07 15:48:51 - Resolving eureka endpoints via configuration
+2026-12-07 15:53:51 - Resolving eureka endpoints via configuration
+2026-12-07 15:58:51 - Resolving eureka endpoints via configuration
+2026-12-07 16:03:51 - Resolving eureka endpoints via configuration
+2026-12-07 16:08:51 - Resolving eureka endpoints via configuration
+2026-12-07 16:13:51 - Resolving eureka endpoints via configuration
+2026-12-07 16:18:51 - Resolving eureka endpoints via configuration
+2026-12-07 16:23:51 - Resolving eureka endpoints via configuration
+2026-12-07 16:28:51 - Resolving eureka endpoints via configuration
+2026-12-07 16:33:51 - Resolving eureka endpoints via configuration
+2026-12-07 16:38:51 - Resolving eureka endpoints via configuration
+2026-12-07 16:43:51 - Resolving eureka endpoints via configuration
+2026-12-07 16:48:51 - Resolving eureka endpoints via configuration
+2026-12-07 16:53:51 - Resolving eureka endpoints via configuration
+2026-12-07 16:58:51 - Resolving eureka endpoints via configuration
+2026-12-07 17:03:51 - Resolving eureka endpoints via configuration
+2026-12-07 17:08:51 - Resolving eureka endpoints via configuration
+2026-12-07 17:13:51 - Resolving eureka endpoints via configuration
+2026-12-07 17:18:51 - Resolving eureka endpoints via configuration
+2026-12-07 17:23:51 - Resolving eureka endpoints via configuration
+2026-12-07 17:28:51 - Resolving eureka endpoints via configuration
+2026-12-07 17:33:51 - Resolving eureka endpoints via configuration
+2026-12-07 17:38:51 - Resolving eureka endpoints via configuration
+2026-12-07 17:43:51 - Resolving eureka endpoints via configuration
+2026-12-07 17:48:51 - Resolving eureka endpoints via configuration
+2026-12-07 17:53:51 - Resolving eureka endpoints via configuration
+2026-12-07 17:58:51 - Resolving eureka endpoints via configuration
+2026-12-07 18:03:51 - Resolving eureka endpoints via configuration
+2026-12-07 18:08:51 - Resolving eureka endpoints via configuration
+2026-12-07 18:13:51 - Resolving eureka endpoints via configuration
+2026-12-07 18:18:51 - Resolving eureka endpoints via configuration
+2026-12-07 18:23:51 - Resolving eureka endpoints via configuration
+2026-12-07 18:28:51 - Resolving eureka endpoints via configuration
+2026-12-07 18:33:52 - Resolving eureka endpoints via configuration
+2026-12-07 18:38:52 - Resolving eureka endpoints via configuration
+2026-12-07 18:43:52 - Resolving eureka endpoints via configuration
+2026-12-07 18:48:52 - Resolving eureka endpoints via configuration
+2026-12-07 18:53:52 - Resolving eureka endpoints via configuration
+2026-12-07 18:58:52 - Resolving eureka endpoints via configuration
+2026-12-07 19:03:52 - Resolving eureka endpoints via configuration
+2026-12-07 19:08:52 - Resolving eureka endpoints via configuration
+2026-12-07 19:13:52 - Resolving eureka endpoints via configuration
