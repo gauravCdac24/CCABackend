@@ -2977,6 +2977,17 @@ List<ApplicationDocument> sortedActiveDocuments = applicationDocument.stream()
 	            return new ResponseEntity<>("No undertaking data provided.", HttpStatus.BAD_REQUEST);
 	        }
 
+	        // Checked before the loop, because saving the first undertaking already moves the status on
+	        for (AppUndertakingDTO appUndertakingDTO : appUndertakingDTOList) {
+	            IntentApplication requestedApp = appUndertakingDTO.getUserName() == null ? null
+	                    : intentAppServ.findIntentAppById(appUndertakingDTO.getUserName());
+	            if (requestedApp != null && !licenseAcquisitionWorkflowService
+	                    .buildWorkflow(requestedApp, "APPLICANT").getAllowedActions().contains("EDIT_FORM")) {
+	                return new ResponseEntity<>("This application has already been submitted and cannot be edited now.",
+	                        HttpStatus.CONFLICT);
+	            }
+	        }
+
 	        IntentApplication submittedIntentApp = null;
 
 	        // Loop through each AppUndertakingDTO in the list

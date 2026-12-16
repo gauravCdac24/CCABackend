@@ -58,6 +58,14 @@ public final class ApplicationStatusUtil {
 				|| normalized.equals(normalize(EDIT_UPON_REVIEW_SPACED));
 	}
 
+	/**
+	 * True only while the committee is waiting for the applicant's corrections. The committee's
+	 * send-back is stored as "Edit Upon Review"; the applicant's resubmission as "Edit_Upon_Review".
+	 */
+	public static boolean isSentBackForEdit(String status) {
+		return normalize(status).equals(normalize(EDIT_UPON_REVIEW_SPACED));
+	}
+
 	public static boolean isPending(String status) {
 		return normalize(status).equals(normalize(PENDING));
 	}

@@ -189,7 +189,7 @@ public class LicenseAcquisitionWorkflowServiceImpl implements LicenseAcquisition
 			actions.add("UPLOAD_PAYMENT_PROOF");
 			break;
 		case STEP_COMMITTEE_REVIEW:
-			if (ApplicationStatusUtil.isEditUponReview(intentApplication.getApplicationStatus())) {
+			if (ApplicationStatusUtil.isSentBackForEdit(intentApplication.getApplicationStatus())) {
 				actions.add("EDIT_FORM");
 			}
 			actions.add("VIEW");
