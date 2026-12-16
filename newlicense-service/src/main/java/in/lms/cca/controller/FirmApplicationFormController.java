@@ -1690,7 +1690,8 @@ firmPartner.setStatus("Active");
 	
 
 	  @GetMapping(FirmApplicationFormAPIs.APPLICATION_FORM_GENERATE_FOR_COMPANY)
-		public ResponseEntity<?> generatePdfForCompanyApplication(@RequestParam("intentId") String intentId) {
+		public ResponseEntity<?> generatePdfForCompanyApplication(@RequestParam("intentId") String intentId,
+				@RequestParam(value = "formOnly", defaultValue = "false") boolean formOnly) {
 			
 			
 		 
@@ -2163,6 +2164,9 @@ firmPartner.setStatus("Active");
 
 		        
 		        byte[] pdfBytes = generatePdfFromHtml(contentBuilder.toString());
+		        if (formOnly) {
+		            return ResponseEntity.ok().contentType(MediaType.APPLICATION_PDF).body(pdfBytes);
+		        }
 		        ByteArrayOutputStream finalOutputStream = mergeWithExistingPdf(pdfBytes, activeFileNames);
 
 		        // Step 4: Create HTTP response with the final PDF content

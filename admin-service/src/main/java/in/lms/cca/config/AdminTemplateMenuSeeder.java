@@ -25,15 +25,20 @@ public class AdminTemplateMenuSeeder implements ApplicationRunner {
 
 	@Override
 	public void run(ApplicationArguments args) {
+		runScript("db/admin_template_submenu.sql", "Admin template");
+		runScript("db/admin_history_submenu.sql", "Admin history");
+	}
+
+	private void runScript(String script, String label) {
 		ResourceDatabasePopulator populator = new ResourceDatabasePopulator();
-		populator.addScript(new ClassPathResource("db/admin_template_submenu.sql"));
+		populator.addScript(new ClassPathResource(script));
 		populator.setContinueOnError(false);
 		populator.setSeparator(";");
 		try {
 			DatabasePopulatorUtils.execute(populator, dataSource);
-			System.out.println("Admin template submenu pages are present in menu management.");
+			System.out.println(label + " submenu pages are present in menu management.");
 		} catch (Exception ex) {
-			System.out.println("Could not restore admin template submenu pages: " + ex.getMessage());
+			System.out.println("Could not restore " + label + " submenu pages: " + ex.getMessage());
 		}
 	}
 }

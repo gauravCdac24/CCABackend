@@ -8,9 +8,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import in.lms.cca.entity.ApplicantActionTakenEntity;
+import in.lms.cca.entity.ApplicationAuditEntity;
 import in.lms.cca.entity.AuditReportCriteriaEntity;
 import in.lms.cca.repository.ApplicationActionTakenRepository;
 import in.lms.cca.service.ApplicationActionTakenService;
+import in.lms.cca.util.global.AuditApplicationContext;
 
 @Service
 @Transactional
@@ -69,7 +71,16 @@ public class ApplicationActionTakenServiceImpl implements ApplicationActionTaken
 	@Override
 	public List<ApplicantActionTakenEntity> getAllApplicationTaken(String applicantUserName) {
 		// TODO Auto-generated method stub
-		return actionTakenRepository.getAllApplicationTaken(applicantUserName);
+		List<ApplicantActionTakenEntity> actions = actionTakenRepository.getAllApplicationTaken(applicantUserName);
+		if (AuditApplicationContext.getIntentAppId() == null) {
+			return actions;
+		}
+		return actions.stream().filter(action -> {
+			ApplicationAuditEntity audit = action.getAuditReportCriteriaEntity() != null
+					? action.getAuditReportCriteriaEntity().getAppAuditId()
+					: action.getAuditNCId() != null ? action.getAuditNCId().getAppAuditId() : null;
+			return audit != null && AuditApplicationContext.matches(audit.getIntentAppId());
+		}).toList();
 	}
 
 	@Override

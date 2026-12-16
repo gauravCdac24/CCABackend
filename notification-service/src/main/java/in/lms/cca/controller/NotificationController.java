@@ -288,6 +288,11 @@ public class NotificationController {
 			throw new IllegalArgumentException("Mobile number is required for SMS template: " + templateKey);
 		}
 
+		if (!smsTemplateResolver.isConfigured(templateKey)) {
+			System.out.println("SMS skipped: no approved DLT template id configured for " + templateKey);
+			return;
+		}
+
 		ResolvedSms resolved = smsTemplateResolver.resolve(templateKey, vars);
 		if (SmsTemplateKey.OTP.equals(templateKey)) {
 			signSMS.sendOtpSMS(smsProperties.getUsername(), smsProperties.getPassword(), resolved.getMessage(),

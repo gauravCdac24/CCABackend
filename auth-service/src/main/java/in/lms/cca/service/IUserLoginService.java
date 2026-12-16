@@ -10,6 +10,8 @@ import in.lms.cca.entity.UserLogin;
 public interface IUserLoginService {
 
 	UserLogin saveNewUserLogin(UserLogin ulogin);
+	UserLogin saveNewStaffLogin(UserLogin ulogin);
+	UserLogin saveNewAuditAgencyLogin(UserLogin ulogin);
 	Optional<UserLogin> findUserLoginByUserName(String username);
 	Optional<UserLogin> findUserLoginByEmailId(String emailId);
 	UserLogin changeUserLoginStatusByUserLoginId(Integer userLoginId);
@@ -17,6 +19,7 @@ public interface IUserLoginService {
 	UserLogin statusChangeByLoginId(Integer loginId);
 	UserLoginDTO changeUserStatusById(String userId);
 	UserLoginDTO changeUserAuditAgencyStatusById(String userId);
+	boolean setAuditAgencyLoginStatus(String userId, String status);
 	List<UserLoginDTO> getAllUserLogin();
 	Optional<UserLogin> findUserLoginByUsersId(String userId);
 	Optional<UserLogin> findIntentUserLoginByUsersId(String userId);

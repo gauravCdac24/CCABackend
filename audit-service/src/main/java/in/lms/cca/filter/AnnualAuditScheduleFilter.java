@@ -6,6 +6,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import in.lms.cca.util.global.AnnualAuditContext;
+import in.lms.cca.util.global.AuditApplicationContext;
 import in.lms.cca.util.global.EncryptionUtil;
 import in.lms.cca.util.global.RenewalAnnexureContext;
 import jakarta.servlet.FilterChain;
@@ -18,6 +19,9 @@ public class AnnualAuditScheduleFilter extends OncePerRequestFilter {
 
 	public static final String ANNUAL_AUDIT_SCHEDULE_HEADER = "X-Annual-Audit-Schedule-Id";
 	public static final String RENEWAL_INTENT_APP_HEADER = "X-Renewal-Intent-App-Id";
+
+	/** Reads the audit of one application; ignored on anything but GET. */
+	public static final String AUDIT_APPLICATION_HEADER = "X-Audit-Intent-App-Id";
 
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
@@ -44,10 +48,20 @@ public class AnnualAuditScheduleFilter extends OncePerRequestFilter {
 					}
 				}
 			}
+			String applicationHeader = request.getHeader(AUDIT_APPLICATION_HEADER);
+			if ("GET".equals(request.getMethod()) && applicationHeader != null && !applicationHeader.isBlank()) {
+				String decryptedId = EncryptionUtil.decrypt(applicationHeader);
+				if (decryptedId == null || !decryptedId.replace("\"", "").trim().matches("\\d{1,18}")) {
+					response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+					return;
+				}
+				AuditApplicationContext.setIntentAppId(Long.parseLong(decryptedId.replace("\"", "").trim()));
+			}
 			filterChain.doFilter(request, response);
 		} finally {
 			AnnualAuditContext.clear();
 			RenewalAnnexureContext.clear();
+			AuditApplicationContext.clear();
 		}
 	}
 }

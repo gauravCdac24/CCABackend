@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -158,6 +159,38 @@ public class UserLoginController {
 	}
 	
 	
+	//Block or allow an audit agency's login when the agency is switched off or on
+	@PostMapping(AuthServiceAPIs.SET_AUDIT_AGENCY_LOGIN_STATUS)
+	public ResponseEntity<?> setAuditAgencyLoginStatus(@RequestBody UserLoginDTO ulogin){
+		
+		if(!"Active".equals(ulogin.getStatus()) && !"Inactive".equals(ulogin.getStatus()))
+			return new ResponseEntity<>("Invalid status.", HttpStatus.BAD_REQUEST);
+		
+		boolean updated = userLoginService.setAuditAgencyLoginStatus(ulogin.getUserId(), ulogin.getStatus());
+		return new ResponseEntity<>(updated ? "Login status updated." : "Audit agency has no login.", HttpStatus.OK);
+	}
+	
+	
+	//Check, before an audit agency is saved, that its email and mobile are free
+	@PostMapping(AuthServiceAPIs.CHECK_AUDIT_AGENCY_LOGIN)
+	public ResponseEntity<?> checkAuditAgencyLogin(@RequestBody UserLoginDTO ulogin){
+		
+		if(ulogin.getEmailId() != null) {
+			Optional<UserLogin> byEmail = userLoginService.findUserLoginByEmailId(ulogin.getEmailId());
+			if(byEmail.isPresent() && !isOwnAgencyLogin(byEmail, ulogin.getUserId()))
+				return new ResponseEntity<>("Email id already exists.", HttpStatus.BAD_REQUEST);
+		}
+		
+		if(ulogin.getMobile() != null) {
+			Optional<UserLogin> byMobile = userLoginService.findUserLoginByMobileNo(ulogin.getMobile());
+			if(byMobile.isPresent() && !isOwnAgencyLogin(byMobile, ulogin.getUserId()))
+				return new ResponseEntity<>("Mobile Number already exists.", HttpStatus.BAD_REQUEST);
+		}
+		
+		return new ResponseEntity<>("Available", HttpStatus.OK);
+	}
+	
+	
 	//Login for Audit Agency
 	@PostMapping(AuthServiceAPIs.ADD_NEW_USER_CREATE_BY_AUDIT_AGENCY)
 	public ResponseEntity<?> addNewUserCreateByAuditAgency(@RequestBody UserLoginDTO ulogin){
@@ -172,6 +205,12 @@ public class UserLoginController {
 //		if(!ulogin.getMobile().trim().matches("^[6-9]\\d{9}$"))
 //			return new ResponseEntity<>("Invalid Mobile Number", HttpStatus.CREATED);
 			
+		String currentUser = SecurityContextHolder.getContext().getAuthentication().getName();
+		if(ulogin.getCreatedBy() == null)
+			ulogin.setCreatedBy(currentUser);
+		if(ulogin.getUpdatedBy() == null)
+			ulogin.setUpdatedBy(currentUser);
+		
 		if(EncryptionUtil.decrypt(ulogin.getCreatedBy())==null) {
 			ulogin.setCreatedBy(EncryptionUtil.encrypt(ulogin.getCreatedBy()));
 		}
@@ -188,6 +227,12 @@ public class UserLoginController {
 		//Check for duplicate email id
 		Optional<UserLogin> chkLogin = userLoginService.findUserLoginByEmailId(ulogin.getEmailId());
 				
+		// Verifying the same agency again is not a conflict
+		if(isOwnAgencyLogin(chkLogin, ulogin.getUserId())
+				|| isOwnAgencyLogin(userLoginService.findUserLoginByMobileNo(ulogin.getMobile()), ulogin.getUserId())) {
+			return new ResponseEntity<>("Audit agency already has a login.", HttpStatus.OK);
+		}
+		
 		if(chkLogin.isPresent()) {
 			return new ResponseEntity<>("Email id already exists.", HttpStatus.BAD_REQUEST);
 		}
@@ -211,7 +256,7 @@ public class UserLoginController {
 			nlogin.setCreatedBy(ulogin.getCreatedBy());
 			nlogin.setUserId(ulogin.getUserId());	
 			
-			nlogin = userLoginService.saveNewUserLogin(nlogin);
+			nlogin = userLoginService.saveNewAuditAgencyLogin(nlogin);
 			
 			UserRoles newUserRole = new UserRoles();
 			
@@ -233,6 +278,13 @@ public class UserLoginController {
 		
 	}
 	
+	
+	// Intents, staff and agencies have separate id sequences, so the role must match too
+	private boolean isOwnAgencyLogin(Optional<UserLogin> login, String agencyUserId) {
+		return login.isPresent() && agencyUserId != null && agencyUserId.equals(login.get().getUserId())
+				&& userRoleService.getAllRolesByLoginId(login.get().getLoginId()).stream()
+						.anyMatch(r -> "ROLE_AUDIT_AGENCY".equals(r.getRoleName()));
+	}
 	
 	//Login for CCA Staff
 	
@@ -294,7 +346,7 @@ public class UserLoginController {
 			nlogin.setCreatedBy(ulogin.getCreatedBy());
 			nlogin.setUserId(ulogin.getUserId());	
 			
-			nlogin = userLoginService.saveNewUserLogin(nlogin);
+			nlogin = userLoginService.saveNewStaffLogin(nlogin);
 			
 			
 			
@@ -488,6 +540,10 @@ public class UserLoginController {
 		}
 				
 		
+		if(user.get().getStatus().equals("Inactive")) {
+			return new ResponseEntity<>("Your account is Inactive, Please contact to Admin...", HttpStatus.BAD_REQUEST);
+		}
+		
 		Boolean emailOtp = otpService.verifyEmailOtp(verifyRequest.getOtp().trim(), user.get().getUserName());
 		Boolean mobileOtp = otpService.verifyMobileOtp(verifyRequest.getOtp().trim(), user.get().getUserName());
 		
@@ -523,6 +579,10 @@ public class UserLoginController {
 		
 		Optional<RefreshToken> rtoken = refreshTokenService.findByToken(requestRefreshToken);
 
+		if(rtoken.isPresent() && rtoken.get().getLoginId().getStatus().equals("Inactive")) {
+			throw new TokenRefreshException(requestRefreshToken, "Your account is Inactive, Please contact to Admin...");
+		}
+
 		UserDetails userDetails = userDetailsService.loadUserByUsername(rtoken.get().getLoginId().getUserName());
 
 		return refreshTokenService.findByToken(requestRefreshToken)
@@ -541,6 +601,12 @@ public class UserLoginController {
 				.orElseThrow(() -> new TokenRefreshException(requestRefreshToken, "Refresh token is invalid!"));
 	}
 	
+
+	/** Lets other services confirm the caller is an admin: WebSecurityConfig refuses everyone else. */
+	@GetMapping(AuthServiceAPIs.CHECK_ADMIN)
+	public ResponseEntity<Void> checkAdmin() {
+		return ResponseEntity.noContent().build();
+	}
 
 	@PostMapping(AuthServiceAPIs.LOGOUT)
 	public ResponseEntity<?> logout(jakarta.servlet.http.HttpServletRequest request) {

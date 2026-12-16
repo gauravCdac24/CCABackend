@@ -173,6 +173,9 @@ public class SubMenuMasterController {
 		map.put("/admin/auditacceptance",
 				Set.of("/admin/auditacceptance/addauditacceptance",
 						"/admin/auditacceptance/editauditacceptance"));
+		map.put("/admin/cawisehistory", Set.of("/admin/cawisehistory/licenseehistory"));
+		map.put("/admin/viewhistory/audithistory",
+				Set.of("/admin/viewhistory/audithistory/auditorhistory"));
 		return map;
 	}
 

@@ -37,6 +37,32 @@ public class UserLoginService implements IUserLoginService {
 
 	@Override
 	public UserLogin saveNewUserLogin(UserLogin ulogin) {
+		return createLogin(ulogin, SmsTemplateKey.INTENT_REGISTRATION, "Applicant");
+	}
+
+	@Override
+	public UserLogin saveNewStaffLogin(UserLogin ulogin) {
+		return createLogin(ulogin, SmsTemplateKey.STAFF_REGISTRATION, "Employee");
+	}
+
+	/** False when the agency has no login yet. */
+	@Override
+	public boolean setAuditAgencyLoginStatus(String userId, String status) {
+		Optional<UserLogin> login = userLoginRepository.findUserByIdAuditAgencyAndRole(userId);
+		if (login.isEmpty())
+			return false;
+		login.get().setStatus(status);
+		login.get().setUpdated(new Date());
+		userLoginRepository.save(login.get());
+		return true;
+	}
+
+	@Override
+	public UserLogin saveNewAuditAgencyLogin(UserLogin ulogin) {
+		return createLogin(ulogin, SmsTemplateKey.AUDIT_AGENCY_REGISTRATION, "Audit Agency");
+	}
+
+	private UserLogin createLogin(UserLogin ulogin, String smsTemplateKey, String defaultName) {
 		
 		
 		UserLogin u = userLoginRepository.getLastUserLogin();
@@ -64,8 +90,8 @@ public class UserLoginService implements IUserLoginService {
 		notification.setUsername(ulogin.getUserName());
 		String displayName = ulogin.getFirstName() != null && !ulogin.getFirstName().isBlank()
 				? ulogin.getFirstName()
-				: "Applicant";
-		notification.setSmsTemplateKey(SmsTemplateKey.INTENT_REGISTRATION);
+				: defaultName;
+		notification.setSmsTemplateKey(smsTemplateKey);
 		notification.setSmsVars(List.of(displayName));
 		
 		try {

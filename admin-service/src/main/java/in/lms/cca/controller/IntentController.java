@@ -40,8 +40,7 @@ import in.lms.cca.util.api.IntentServiceAPIs;
 import in.lms.cca.util.global.EncryptionUtil;
 
 @RestController
-//@RequestMapping(AdminServiceAPIs.ADMIN_SERVICE_BASE_URL)
-@RequestMapping("/")
+@RequestMapping(AdminServiceAPIs.ADMIN_SERVICE_BASE_URL)
 @CrossOrigin
 public class IntentController {
 	
@@ -70,7 +69,7 @@ public class IntentController {
 	private IUserLoginService userLoginServ;
 	
 	//Intent Registration
-	  @PostMapping(value = {IntentServiceAPIs.ADD_INTENT, "/admin-service/add-intent"})
+	  @PostMapping(IntentServiceAPIs.ADD_INTENT)
 	    public ResponseEntity<?> addNewIntent(@RequestBody IntentDTO intentObj) {
 		  
 	        // Server Side Validation
@@ -200,7 +199,7 @@ public class IntentController {
 		}
 	
 	
-	 //Get All Intent With Account Status
+	 //Get Intents That Are Still Applicants, With Login Status
 		@GetMapping(IntentServiceAPIs.GET_ALL_INTENT_LOGIN_DETAILS)
 		public ResponseEntity<?> getAllIntentLoginStatus(){
 			
@@ -217,10 +216,17 @@ public class IntentController {
 			
 			for(Intent in: intentList) {
 				
+				boolean verified = "Active".equals(in.getStatus());
+				
+				// A verified intent without an applicant login has become a licensee (or ex-licensee)
+				if(verified && !hashmap.containsKey(in.getIntentId())) {
+					continue;
+				}
+				
 				IntentLoginDTO l = new IntentLoginDTO();
 				l.setIntent(in);
 				
-				if(hashmap.get(in.getIntentId()) != null && in.getStatus().equals("Active")) {
+				if(verified) {
 					l.setAccountStatus(hashmap.get(in.getIntentId()));
 				}
 				
@@ -350,10 +356,7 @@ public class IntentController {
 
 		
 		
-		// *** THIS IS THE FIX: Explicit path matching your frontend ***
-//				@GetMapping("/get-intent-by-username")
-		//@GetMapping(IntentServiceAPIs.GET_INTENT_BY_USERNAME)
-		@GetMapping(value = {"/get-intent-by-username", "/admin-service/get-intent-by-username"})
+		@GetMapping(IntentServiceAPIs.GET_INTENT_BY_USERNAME)
 	    public ResponseEntity<?> getIntentByUserName(@RequestParam("userName") String userName) {
 	        try {
 	            // Decrypt userName

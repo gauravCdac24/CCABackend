@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
@@ -24,6 +25,9 @@ public class IntnetUniqueCodeServiceImpl implements IIntentUniqueCodeService{
 	
 	@Autowired
 	private NotificationClientServiceImpl notificationServ;
+	
+	@Value("${portal.base.url}")
+	private String portalBaseUrl;
 	
 	@Override
 	public Long generateUniqueCode() {
@@ -53,7 +57,11 @@ public class IntnetUniqueCodeServiceImpl implements IIntentUniqueCodeService{
 	    	//Notification
 			
 			String title = "Unique Code For Registration";
-			String message = "Please do not share your code with anyone, your code is " + obj.getUniqueCode();
+			String registrationUrl = portalBaseUrl.replaceAll("/+$", "") + "/intentregistration";
+			String message = "Your unique code for intent registration is <b>" + obj.getUniqueCode() + "</b>.<br/><br/>"
+					+ "To register, open the link below, enter this code and complete the form:<br/>"
+					+ "<a href=\"" + registrationUrl + "\">" + registrationUrl + "</a><br/><br/>"
+					+ "Please do not share your code with anyone.";
 			
 			NotificationsDetailsRequest notification = new NotificationsDetailsRequest();
 			

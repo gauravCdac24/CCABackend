@@ -23,7 +23,7 @@ public interface IndivAplicationMasterRepository extends JpaRepository<IndivAppl
 	@Query("FROM IndivApplication d WHERE d.intentAppId.intentAppId = :intentAppId AND d.status=:status")
 	IndivApplication findIntentAppById(@Param("intentAppId")Long intentAppId,@Param("status") String status);
 
-	@Query("SELECT CONCAT(d.salutation1, ' ', d.firstName1, ' ', d.middleName1, ' ', d.lastName1) AS fullName " +
+	@Query("SELECT CONCAT(COALESCE(d.salutation1, ''), ' ', COALESCE(d.firstName1, ''), ' ', COALESCE(d.middleName1, ''), ' ', COALESCE(d.lastName1, '')) AS fullName " +
 		       "FROM IndivApplication d " +
 		       "WHERE d.intentAppId.intentAppId = :intentAppId")
 		List<String> getFullNameByIntentAppId(@Param("intentAppId") Long intentAppId);

@@ -99,6 +99,7 @@ import in.lms.cca.service.IIntentApplicationService;
 import in.lms.cca.service.IPaymentProof;
 import in.lms.cca.service.IPaymentVerficationService;
 import in.lms.cca.service.LicenseAcquisitionWorkflowService;
+import in.lms.cca.service.impl.ApplicantNameResolver;
 import in.lms.cca.service.IndivAdditionalDetailsService;
 import in.lms.cca.service.impl.NotificationClientServiceImpl;
 import in.lms.cca.util.api.IndividualApplicationFormAPIs;
@@ -129,6 +130,9 @@ public class IndividualApplicationFormController {
 
 	@Autowired
 	private LicenseAcquisitionWorkflowService licenseAcquisitionWorkflowService;
+
+	@Autowired
+	private ApplicantNameResolver applicantNameResolver;
 	
 	@Autowired
 	private AppLocationService appLocationServ;
@@ -3137,7 +3141,9 @@ List<ApplicationDocument> sortedActiveDocuments = applicationDocument.stream()
 
 	
 	  @GetMapping(IndividualApplicationFormAPIs.APPLICATION_FORM_GENERATE_FOR_INDIVIDUAL)
-		public ResponseEntity<?> generatePdf(@RequestParam("intentId") String intentId) {
+		public ResponseEntity<?> generatePdf(@RequestParam("intentId") String intentId,
+				@RequestParam(value = "formOnly", defaultValue = "false") boolean formOnly) {
+			// formOnly: the filled-in form by itself, without attached files and without starting an eSign.
 			
 			
 		 
@@ -3164,8 +3170,9 @@ List<ApplicationDocument> sortedActiveDocuments = applicationDocument.stream()
 	  	         ESignedDocumentsEntity documentsEntity = new ESignedDocumentsEntity();
 				documentsEntity.setUserName(intentApplication.getUserName());
 				documentsEntity.setStatus("Active");
-				Optional<ESignedDocumentsEntity> optional = documentsService.addEsignDocument(documentsEntity);
-				if (!optional.isPresent()) {
+				Optional<ESignedDocumentsEntity> optional = formOnly ? Optional.empty()
+						: documentsService.addEsignDocument(documentsEntity);
+				if (!formOnly && !optional.isPresent()) {
 					return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Failed to save eSigned document");
 				}
 	  	       
@@ -3389,6 +3396,9 @@ List<ApplicationDocument> sortedActiveDocuments = applicationDocument.stream()
 
 		        
 		        byte[] pdfBytes = generatePdfFromHtml(contentBuilder.toString());
+		        if (formOnly) {
+		            return ResponseEntity.ok().contentType(MediaType.APPLICATION_PDF).body(pdfBytes);
+		        }
 		        ByteArrayOutputStream finalOutputStream = mergeWithExistingPdf(pdfBytes, applicationDocument);
 
 		     // Return PDF
@@ -3817,6 +3827,7 @@ List<ApplicationDocument> sortedActiveDocuments = applicationDocument.stream()
 		    LicenseAcquisitionApplicationListDTO dto = new LicenseAcquisitionApplicationListDTO();
 		    dto.setIntentAppId(app.getIntentAppId());
 		    dto.setUserName(app.getUserName());
+		    dto.setApplicantName(applicantNameResolver.resolve(app));
 		    dto.setApplicationStatus(app.getApplicationStatus());
 		    dto.setCreated(app.getCreated());
 		    dto.setCurrentStep(workflow.getCurrentStep());

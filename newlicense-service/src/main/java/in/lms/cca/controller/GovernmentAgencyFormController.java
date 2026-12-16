@@ -762,7 +762,8 @@ public class GovernmentAgencyFormController {
 	}
 
 	@GetMapping(GovernmentAgencyApplicationFormAPIs.APPLICATION_FORM_GENERATE_FOR_ORGANIZATION)
-	public ResponseEntity<?> generatePdfForCompanyApplication(@RequestParam("intentId") String intentId) {
+	public ResponseEntity<?> generatePdfForCompanyApplication(@RequestParam("intentId") String intentId,
+			@RequestParam(value = "formOnly", defaultValue = "false") boolean formOnly) {
 	    try {
 	        // Step 1: Fetch Intent Application Details
 	        Long intentAppId = Long.valueOf(intentId);
@@ -793,6 +794,9 @@ public class GovernmentAgencyFormController {
 
 	        // Step 4: Generate and Merge PDF
 	        byte[] pdfBytes = generatePdfFromHtml(htmlContent);
+	        if (formOnly) {
+	            return ResponseEntity.ok().contentType(MediaType.APPLICATION_PDF).body(pdfBytes);
+	        }
 	        ByteArrayOutputStream finalOutputStream = mergeWithExistingPdf(pdfBytes, fileNames);
 
 	        // Step 5: Create HTTP Response

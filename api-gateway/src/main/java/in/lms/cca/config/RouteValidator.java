@@ -58,6 +58,7 @@ public class RouteValidator {
 					"/admin-service/get-intent-by-unique-code",
 					"/admin-service/add-intent",
 					"/admin-service/get-role-by-name",
+					"/license-issuance-service/public/registered-cas",
 					"/esign-service/esignresponse",
 					"/esign-application-service/change-review-status/**"));
 

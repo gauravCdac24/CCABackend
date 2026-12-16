@@ -71,17 +71,16 @@ Optional<UserLogin> findUserByIdAuditAgencyAndRole(@Param("userId") String userI
 	Optional<UserLogin> findUserLoginByMobileNo(@Param("mobile") String mobile);
 
 	
-	@Query(value = "FROM UserLogin AS a " +
-            "JOIN UserRoles AS b " +
-            "ON a.loginId = b.loginId.loginId " +
-            "WHERE b.roleName = 'ROLE_APPLICANT'")
+	// Applicants only: the role becomes LICENSEE once licensed, and the login then leaves this list
+	@Query("SELECT a FROM UserLogin a " +
+            "WHERE EXISTS (SELECT 1 FROM UserRoles b WHERE b.loginId.loginId = a.loginId " +
+            "AND b.roleName = 'ROLE_APPLICANT')")
 	List<UserLogin> findAllIntentLogins();
 
-	@Query(value = "FROM UserLogin AS a " +
-            "JOIN UserRoles AS b " +
-            "ON a.loginId = b.loginId.loginId " +
-            "WHERE a.userId =:userId AND b.roleName = 'ROLE_APPLICANT'")
-	UserLogin findIntentLoginByUserId(String userId);
+	@Query("SELECT a FROM UserLogin a " +
+            "WHERE a.userId = :userId AND EXISTS (SELECT 1 FROM UserRoles b WHERE b.loginId.loginId = a.loginId " +
+            "AND b.roleName = 'ROLE_APPLICANT')")
+	UserLogin findIntentLoginByUserId(@Param("userId") String userId);
 
 	@Query("SELECT a.loginId FROM UserLogin AS a WHERE a.userId = :userId")
 	List<Long> getRolebyUserId(@Param("userId")String userId);

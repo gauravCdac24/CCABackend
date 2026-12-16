@@ -9,6 +9,8 @@ public class AuthServiceAPIs {
 	
 	public static final String ADD_NEW_USER_LOGIN_DETAILS = "/add-new-user-login-intent";
 	public static final String ADD_NEW_USER_CREATE_BY_AUDIT_AGENCY = "/add-new-user-login-audit-agency";
+	public static final String SET_AUDIT_AGENCY_LOGIN_STATUS = "/set-audit-agency-login-status";
+	public static final String CHECK_AUDIT_AGENCY_LOGIN = "/check-audit-agency-login";
 	public static final String LOGIN_STATUS_CHANGE_BY_ID = "/login-status-change-by-id";
 	public static final String REFRESH = "/refresh";
 	public static final String AUTHENTICATE = "/authenticate";
@@ -20,6 +22,7 @@ public class AuthServiceAPIs {
 	public static final String GET_NEW_LOGIN_OTP = "/get-new-login-otp";
 	public static final String VALIDATE_FORGOT_PASSWORD_EMAIL = "/validate-forgot-password-email";
 	public static final String LOGOUT = "/logout";
+	public static final String CHECK_ADMIN = "/check-admin";
 	
 	//Roles APIs
 	public static final String ASSIGN_NEW_ROLE = "/assign-new-role";

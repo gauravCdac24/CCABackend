@@ -883,7 +883,7 @@ public class ApplicationAuditController {
 
 			notificationServ.sendNotification(notification);
 
-			return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+			return ResponseEntity.ok("Remarks Updated.");
 
 		} catch (Exception ex) {
 			// Log and handle the error
@@ -963,42 +963,41 @@ public class ApplicationAuditController {
 				actionTakenService.saveData(actionTakenEntity);
 			}
 
-			AuditAgencySelectionEntity agencySelectionEntity = selectionServ
-					.findbyAuditId(reportCriteriaEntity.getAppAuditId());
-			if (agencySelectionEntity == null) {
-				return ResponseEntity.status(HttpStatus.NOT_FOUND)
-						.body("Audit agency selection entity not found for audit ID: "
-								+ reportCriteriaEntity.getAppAuditId());
-			}
-
-			UserLoginDTO userLoginDTO = auditReportCriteriaService
-					.findbyAgencyId(agencySelectionEntity.getAuditAgencyId());
-			if (userLoginDTO == null) {
-				return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
-						"User login details not found for agency ID: " + agencySelectionEntity.getAuditAgencyId());
-			}
-
-			NotificationsRequest notification = new NotificationsRequest();
-			notification.setUsername(userLoginDTO.getUserName());
-			notification.setMessage(
-					"Dear Sir, We have attached the document and written our remarks. Please check and review it: "
-							+ remarks);
-			notification.setSubject("NC Action Taken By Applicant");
-			notification.setNotificationType("Email & Dashboard");
-			notification.setNotificationDescription("NC Action Taken By Applicant");
-			notification.setRole("ROLE_AUDIT_AGENCY");
-
-			// notificationServ.sendNotification(notification);
-
-//	       if(isRejected==true)
-//	       {
-//	        auditReportCriteriaService.changedTheApplicantUserName(applicantUserName);
-//	       }
-			return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+			return ResponseEntity.ok("Remarks Updated.");
 		} catch (Exception ex) {
 			ex.printStackTrace();
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
 					.body("An error occurred while processing the request: " + ex.getMessage());
+		}
+	}
+
+	/** Tells the audit agency, once per final submit, that NC responses are ready. Never fails the submit. */
+	private void notifyAgencyOfNcSubmission(String applicantUserName) {
+		try {
+			ApplicationAuditEntity applicationAuditEntity = applicationAuditServ
+					.getByApplicantUserName(applicantUserName);
+			AuditAgencySelectionEntity agencySelectionEntity = applicationAuditEntity != null
+					? selectionServ.findbyAuditId(applicationAuditEntity)
+					: null;
+			UserLoginDTO agencyLogin = agencySelectionEntity != null && agencySelectionEntity.getAuditAgencyId() != null
+					? auditReportCriteriaService.findbyAgencyId(agencySelectionEntity.getAuditAgencyId())
+					: null;
+			if (agencyLogin == null || agencyLogin.getUserName() == null) {
+				System.err.println("NC submission notification skipped: audit agency not found for " + applicantUserName);
+				return;
+			}
+
+			NotificationsRequest notification = new NotificationsRequest();
+			notification.setUsername(agencyLogin.getUserName());
+			notification.setSubject("NC Action Taken By Applicant");
+			notification.setMessage("Dear Sir/Madam, the applicant (" + applicantUserName
+					+ ") has submitted responses to the NCs raised. Please login to the portal and review them.");
+			notification.setNotificationType("Email & Dashboard");
+			notification.setNotificationDescription("NC Action Taken By Applicant");
+			notification.setRole("ROLE_AUDIT_AGENCY");
+			notificationServ.sendNotification(notification);
+		} catch (Exception ex) {
+			System.err.println("NC submission notification failed for " + applicantUserName + ": " + ex.getMessage());
 		}
 	}
 
@@ -1010,8 +1009,9 @@ public class ApplicationAuditController {
 			System.out.println(applicantUserName);
 
 			auditReportCriteriaService.changedTheApplicantUserName(applicantUserName);
+			notifyAgencyOfNcSubmission(applicantUserName);
 
-			return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+			return ResponseEntity.ok("Remarks Updated.");
 		} catch (Exception ex) {
 			ex.printStackTrace();
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -1202,7 +1202,7 @@ public class ApplicationAuditController {
 			auditReportCriteriaService.changedTheStatus(applicantUserName);
 
 			System.out.println("=== SUCCESS ===");
-			return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+			return ResponseEntity.ok("Remarks Updated.");
 
 		} catch (Exception ex) {
 			System.out.println("=== EXCEPTION ===");
@@ -1342,7 +1342,7 @@ public class ApplicationAuditController {
 			} else {
 				auditReportCriteriaService.sendTheApplicantUserName(applicantUserName);
 			}
-			return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+			return ResponseEntity.ok("Remarks Updated.");
 
 		} catch (Exception ex) {
 			ex.printStackTrace();
@@ -1402,7 +1402,7 @@ public class ApplicationAuditController {
 			notificationServ.sendNotification(notification);
 			auditReportCriteriaService.changedTheStatusApprove(applicantUserName);
 
-			return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+			return ResponseEntity.ok("Remarks Updated.");
 
 		} catch (Exception ex) {
 			ex.printStackTrace();
@@ -1509,7 +1509,7 @@ public class ApplicationAuditController {
 			notificationServ.sendNotification(notification);
 			applicationAuditServ.changedApplicantStatus(applicantUserName);
 
-			return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+			return ResponseEntity.ok("Remarks Updated.");
 
 		} catch (Exception ex) {
 			ex.printStackTrace();
@@ -1584,7 +1584,7 @@ public class ApplicationAuditController {
 //			notificationServ.sendNotification(notification);
 //			auditReportCriteriaService.changedTheStatus(applicantUserName);
 
-			return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+			return ResponseEntity.ok("Remarks Updated.");
 
 		} catch (Exception ex) {
 			ex.printStackTrace();
@@ -1816,7 +1816,7 @@ public class ApplicationAuditController {
 			notificationServ.sendNotification(notification);
 			auditReportCriteriaService.changedTheApplicantRejection(applicantUserName);
 
-			return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+			return ResponseEntity.ok("Remarks Updated.");
 
 		} catch (Exception ex) {
 			ex.printStackTrace();
@@ -2097,7 +2097,7 @@ public class ApplicationAuditController {
 			existingActionEntity.setUpdated(new Date());
 			actionTakenService.updateData(existingActionEntity);
 
-			return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+			return ResponseEntity.ok("Remarks Updated.");
 		} catch (Exception ex) {
 			ex.printStackTrace();
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -2137,7 +2137,7 @@ public class ApplicationAuditController {
 
 			actionTakenService.updateData(existingActionEntity);
 
-			return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+			return ResponseEntity.ok("Remarks Updated.");
 		} catch (Exception ex) {
 			ex.printStackTrace();
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -3474,6 +3474,42 @@ contentBuilder.append("<h3 style='color: red;'>15. CA Self-assessment for audit 
 		}
 	}
 
+	private static final String REPORT_HEAD = "<html><head><style>"
+			+ "@page { size: A4 landscape; margin: 28pt 16pt 32pt 16pt; }"
+			+ "body { font-size: 9pt; font-family: 'Times New Roman', serif; }"
+			+ "table { border-collapse: collapse; width: 100%; table-layout: fixed; }"
+			+ "th, td { border: 1px solid black; padding: 3px; vertical-align: top; "
+			+ "word-wrap: break-word; overflow-wrap: anywhere; word-break: break-word; }"
+			+ ".section-title { font-size: 16pt; font-style: italic; font-weight: bold; color: #2f4f6f; }"
+			+ ".summary-title { font-size: 13pt; font-style: italic; font-weight: bold; color: #2f4f6f; }"
+			+ ".subsection-title { font-size: 14pt; font-style: italic; font-weight: bold; color: #6f2020; margin-top: 10px; }"
+			+ ".minor-title { font-size: 12pt; font-style: italic; font-weight: bold; color: #6f2020; margin-top: 10px; }"
+			+ "th { background-color: #d9534f; color: white; font-size: 8pt; }"
+			+ "td { font-size: 8pt; }"
+			+ "</style></head><body>";
+
+	/**
+	 * The filled-in Annexure A-2 on its own. Which audit it belongs to is chosen by
+	 * the request headers (see AnnualAuditScheduleFilter).
+	 */
+	@GetMapping("/annexure-a2-report")
+	public ResponseEntity<?> downloadAnnexureA2(@RequestParam("userName") String userName) {
+		try {
+			String annexure = annexureA2Html(normalizeReportUsername(userName));
+			if (annexure.isEmpty()) {
+				return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No verified Annexure A-2 found.");
+			}
+			ByteArrayOutputStream pdf = new ByteArrayOutputStream();
+			HtmlConverter.convertToPdf(REPORT_HEAD + annexure + "</body></html>", pdf, new ConverterProperties());
+			return ResponseEntity.ok().contentType(MediaType.APPLICATION_PDF)
+					.header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"Annexure-A2.pdf\"")
+					.body(pdf.toByteArray());
+		} catch (Exception e) {
+			e.printStackTrace();
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Failed to create the Annexure A-2.");
+		}
+	}
+
 	@PostMapping(value = "/download-auditor-report")
 	public ResponseEntity<?> downloadAuditorReport(
 	        @RequestParam("applicantUserName") String userName,
@@ -3657,19 +3693,7 @@ contentBuilder.append("<h3 style='color: red;'>15. CA Self-assessment for audit 
 		Map<Long, ApplicantActionTakenEntity> applicantActionLookup = buildApplicantActionLookup(userName);
 		String normalizedUserName = normalizeReportUsername(userName);
 
-		contentBuilder.append("<html><head><style>")
-				.append("@page { size: A4 landscape; margin: 28pt 16pt 32pt 16pt; }")
-				.append("body { font-size: 9pt; font-family: 'Times New Roman', serif; }")
-				.append("table { border-collapse: collapse; width: 100%; table-layout: fixed; }")
-				.append("th, td { border: 1px solid black; padding: 3px; vertical-align: top; ")
-				.append("word-wrap: break-word; overflow-wrap: anywhere; word-break: break-word; }")
-				.append(".section-title { font-size: 16pt; font-style: italic; font-weight: bold; color: #2f4f6f; }")
-				.append(".summary-title { font-size: 13pt; font-style: italic; font-weight: bold; color: #2f4f6f; }")
-				.append(".subsection-title { font-size: 14pt; font-style: italic; font-weight: bold; color: #6f2020; margin-top: 10px; }")
-				.append(".minor-title { font-size: 12pt; font-style: italic; font-weight: bold; color: #6f2020; margin-top: 10px; }")
-				.append("th { background-color: #d9534f; color: white; font-size: 8pt; }")
-				.append("td { font-size: 8pt; }")
-				.append("</style></head><body>");
+		contentBuilder.append(REPORT_HEAD);
 
 		List<AuditCriteriaPayload> criteriaPayloads = applicationAuditorsService.getAllData(normalizedUserName);
 		StringBuilder summaryRows = new StringBuilder();
@@ -3829,7 +3853,15 @@ contentBuilder.append("<h3 style='color: red;'>15. CA Self-assessment for audit 
 		// After detailed controls, before Annexure A2 CA details
 		contentBuilder.append(summarySection);
 
-		// Annexure A2: only sections filled by applicant and reviewed by auditor
+		contentBuilder.append(annexureA2Html(userName));
+
+		contentBuilder.append("</body></html>");
+		
+		return contentBuilder.toString();
+	}
+
+	/** Only the sections filled by the applicant and reviewed by the auditor; empty when there are none. */
+	private String annexureA2Html(String userName) {
 		StringBuilder annexureA2Builder = new StringBuilder();
 		annexureA2Builder.append("<div>").append(AnnualAuditPeriod(userName)).append("</div>")
 				.append("<div>").append(InternalAuditDetailes(userName)).append("</div>")
@@ -3852,13 +3884,10 @@ contentBuilder.append("<h3 style='color: red;'>15. CA Self-assessment for audit 
 
 		String annexureA2Html = annexureA2Builder.toString().replaceAll("(?i)<div>\\s*</div>", "").trim();
 		if (!annexureA2Html.isEmpty()) {
-			contentBuilder.append("<p class='subsection-title'>Details of CA (To be filled by CA &amp; Verified by the Auditor)</p>")
-					.append(annexureA2Html);
+			return "<p class='subsection-title'>Details of CA (To be filled by CA &amp; Verified by the Auditor)</p>"
+					+ annexureA2Html;
 		}
-
-		contentBuilder.append("</body></html>");
-		
-		return contentBuilder.toString();
+		return "";
 	}
 
 	private Optional<AuditReportCriteriaEntity> findMatchingEntity(Map<String, AuditReportCriteriaEntity> lookup,
@@ -4259,9 +4288,9 @@ contentBuilder.append("<h3 style='color: red;'>15. CA Self-assessment for audit 
 			response.put("acceptanceLetterStatus",
 					status == null || status.isBlank() ? "NONE" : status);
 			response.put("acceptanceLetterFile", audit.getAcceptanceLetterFile());
-			ESignedDocumentsEntity acceptancePending = findLatestPendingEsignRecord(normalized, "ACCEPTANCE_REPORT");
+			ESignedDocumentsEntity acceptancePending = findLatestPendingEsignRecord(normalized, "ACCEPTANCE");
 			if (acceptancePending == null) {
-				acceptancePending = findLatestPendingEsignRecord(normalized, "ACCEPTANCE");
+				acceptancePending = findLatestPendingEsignRecord(normalized, "ACCEPTANCE_REPORT");
 			}
 			ESignedDocumentsEntity acceptanceAny = acceptancePending;
 			if (acceptanceAny == null) {
@@ -4292,22 +4321,20 @@ contentBuilder.append("<h3 style='color: red;'>15. CA Self-assessment for audit 
 				return ResponseEntity.badRequest()
 						.body("Minimum 2 auditors must eSign the audit report before the applicant can eSign the acceptance form.");
 			}
-			// Applicant eSigns the already auditor-signed full NC report (not the cover letter alone)
-			String signerKey = "ACCEPTANCE_REPORT";
+			// The applicant eSigns only the uploaded acceptance letter, never the auditor-signed report.
+			byte[] uploadedLetter = readUploadedAcceptanceLetterBytes(normalized);
+			if (uploadedLetter == null || uploadedLetter.length == 0) {
+				return ResponseEntity.badRequest().body("Please upload the Audit acceptance letter before eSigning it.");
+			}
+			String signerKey = "ACCEPTANCE";
 			Optional<ESignedDocumentsEntity> pending = resolveOrCreatePendingEsignRecord(normalized, signerKey);
 			if (!pending.isPresent()) {
 				return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
 						.body("Failed to prepare acceptance eSign");
 			}
-			ESignedDocumentsEntity latestAuditorSigned = findLatestCompletedAuditorEsignRecord(normalized);
 			Map<String, Object> response = new HashMap<>();
 			response.put("eSignedId", pending.get().geteSignedId());
 			response.put("signerKey", signerKey);
-			response.put("previousSignedDocId",
-					latestAuditorSigned != null ? latestAuditorSigned.getSignedDocId() : null);
-			response.put("needsFullReport", latestAuditorSigned != null
-					&& latestAuditorSigned.getSignedDocId() != null
-					&& !latestAuditorSigned.getSignedDocId().isBlank());
 			return ResponseEntity.ok(response);
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -4359,7 +4386,7 @@ contentBuilder.append("<h3 style='color: red;'>15. CA Self-assessment for audit 
 			audit.setUpdated(new Date());
 			applicationAuditServ.updateData(audit);
 
-			Optional<ESignedDocumentsEntity> pending = resolveOrCreatePendingEsignRecord(normalized, "ACCEPTANCE_REPORT");
+			Optional<ESignedDocumentsEntity> pending = resolveOrCreatePendingEsignRecord(normalized, "ACCEPTANCE");
 			Map<String, Object> response = new HashMap<>();
 			response.put("acceptanceLetterStatus", "UPLOADED");
 			response.put("acceptanceLetterFile", filename);
@@ -4512,8 +4539,8 @@ contentBuilder.append("<h3 style='color: red;'>15. CA Self-assessment for audit 
 	}
 
 	/**
-	 * Review Committee Final eSigned Report = auditor-signed NC report
-	 * + applicant eSigned acceptance letter (when signed separately).
+	 * Review Committee Final eSigned Report = auditor-signed NC report.
+	 * The applicant's acceptance letter is viewed separately.
 	 */
 	@GetMapping("/download-final-review-report")
 	public ResponseEntity<?> downloadFinalReviewReport(@RequestParam("userName") String userName) {
@@ -4787,26 +4814,24 @@ contentBuilder.append("<h3 style='color: red;'>15. CA Self-assessment for audit 
 	}
 
 	/**
-	 * Prefer applicant eSign of the full auditor-signed report, else the latest auditor-signed
-	 * full report. Never prefer legacy ACCEPTANCE cover-letter-only over the audit report.
+	 * Latest signed copy of the full audit report: the auditor-signed report, or (older
+	 * applications) the copy the applicant also signed. Never the acceptance letter.
 	 */
 	private ESignedDocumentsEntity findFinalAuditReportEsignRecord(String userName) {
 		List<ESignedDocumentsEntity> docs = documentsService.getEsignDocumentByUserName(userName);
 		if (docs == null || docs.isEmpty()) {
 			return null;
 		}
-		ESignedDocumentsEntity acceptanceReport = docs.stream()
+		ESignedDocumentsEntity signedReport = docs.stream()
 				.filter(doc -> doc.getSignedDocId() != null && !doc.getSignedDocId().isBlank())
-				.filter(doc -> "ACCEPTANCE_REPORT".equalsIgnoreCase(
-						doc.getSignerKey() == null ? "" : doc.getSignerKey().trim()))
+				.filter(doc -> {
+					String key = doc.getSignerKey() == null ? "" : doc.getSignerKey().trim();
+					return key.startsWith("AUDITOR:") || "ACCEPTANCE_REPORT".equalsIgnoreCase(key);
+				})
 				.max(java.util.Comparator.comparing(ESignedDocumentsEntity::geteSignedId))
 				.orElse(null);
-		if (acceptanceReport != null) {
-			return acceptanceReport;
-		}
-		ESignedDocumentsEntity auditorReport = findLatestCompletedAuditorEsignRecord(userName);
-		if (auditorReport != null) {
-			return auditorReport;
+		if (signedReport != null) {
+			return signedReport;
 		}
 		return docs.stream()
 				.filter(doc -> doc.getSignedDocId() != null && !doc.getSignedDocId().isBlank())
@@ -4818,7 +4843,7 @@ contentBuilder.append("<h3 style='color: red;'>15. CA Self-assessment for audit 
 				.orElse(null);
 	}
 
-	/** Legacy/separate applicant acceptance-letter eSign (cover letter only). */
+	/** Applicant eSign of the acceptance letter. */
 	private ESignedDocumentsEntity findLatestCompletedAcceptanceLetterEsignRecord(String userName) {
 		List<ESignedDocumentsEntity> docs = documentsService.getEsignDocumentByUserName(userName);
 		if (docs == null || docs.isEmpty()) {
@@ -4837,61 +4862,8 @@ contentBuilder.append("<h3 style='color: red;'>15. CA Self-assessment for audit 
 		if (finalReport == null || finalReport.getSignedDocId() == null || finalReport.getSignedDocId().isBlank()) {
 			return null;
 		}
-		byte[] auditPdf = fetchDigitallySignedPdfBytes(finalReport.getSignedDocId());
-		if (auditPdf == null || auditPdf.length < 100) {
-			return null;
-		}
-
-		String signerKey = finalReport.getSignerKey() == null ? "" : finalReport.getSignerKey().trim();
-		// ACCEPTANCE_REPORT already includes applicant eSign on the full packet.
-		if ("ACCEPTANCE_REPORT".equalsIgnoreCase(signerKey)) {
-			return auditPdf;
-		}
-
-		List<byte[]> parts = new ArrayList<>();
-		parts.add(auditPdf);
-
-		ESignedDocumentsEntity acceptanceLetter = findLatestCompletedAcceptanceLetterEsignRecord(userName);
-		if (acceptanceLetter != null && acceptanceLetter.getSignedDocId() != null
-				&& !acceptanceLetter.getSignedDocId().isBlank()) {
-			byte[] letterPdf = fetchDigitallySignedPdfBytes(acceptanceLetter.getSignedDocId());
-			if (letterPdf != null && letterPdf.length >= 100) {
-				parts.add(letterPdf);
-			}
-		} else {
-			byte[] uploadedLetter = readUploadedAcceptanceLetterBytes(userName);
-			if (uploadedLetter != null && uploadedLetter.length >= 100) {
-				parts.add(uploadedLetter);
-			}
-		}
-
-		if (parts.size() == 1) {
-			return parts.get(0);
-		}
-		return mergePdfByteArrays(parts);
-	}
-
-	private byte[] buildAcceptanceEsignPdfBytes(String userName) throws Exception {
-		ESignedDocumentsEntity auditorReport = findLatestCompletedAuditorEsignRecord(userName);
-		List<byte[]> parts = new ArrayList<>();
-		if (auditorReport != null && auditorReport.getSignedDocId() != null
-				&& !auditorReport.getSignedDocId().isBlank()) {
-			byte[] auditPdf = fetchDigitallySignedPdfBytes(auditorReport.getSignedDocId());
-			if (auditPdf != null && auditPdf.length >= 100) {
-				parts.add(auditPdf);
-			}
-		}
-		byte[] uploadedLetter = readUploadedAcceptanceLetterBytes(userName);
-		if (uploadedLetter != null && uploadedLetter.length >= 100) {
-			parts.add(uploadedLetter);
-		}
-		if (parts.isEmpty()) {
-			return null;
-		}
-		if (parts.size() == 1) {
-			return parts.get(0);
-		}
-		return mergePdfByteArrays(parts);
+		// Served exactly as signed: merging the letter in would invalidate the signatures.
+		return fetchDigitallySignedPdfBytes(finalReport.getSignedDocId());
 	}
 
 	private byte[] readUploadedAcceptanceLetterBytes(String userName) {

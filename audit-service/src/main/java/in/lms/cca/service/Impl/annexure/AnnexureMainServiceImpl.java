@@ -10,6 +10,7 @@ import in.lms.cca.entity.annexure.AnnexureMain;
 import in.lms.cca.repository.annexure.AnnexureMainRepository;
 import in.lms.cca.service.annexure.IAnnexureMainService;
 import in.lms.cca.util.global.AnnualAuditContext;
+import in.lms.cca.util.global.AuditApplicationContext;
 import in.lms.cca.util.global.RenewalAnnexureContext;
 
 @Service
@@ -68,6 +69,10 @@ public class AnnexureMainServiceImpl implements IAnnexureMainService{
 
 	private AnnexureMain activeRenewalAnnexure(String username) {
 		if (username == null || username.isBlank()) {
+			return null;
+		}
+		if (AuditApplicationContext.getIntentAppId() != null) {
+			// Asked for one application: never answer with the annexure of another one.
 			return null;
 		}
 		List<AnnexureMain> renewalRows = repo.findActiveRenewalByUsername(username);

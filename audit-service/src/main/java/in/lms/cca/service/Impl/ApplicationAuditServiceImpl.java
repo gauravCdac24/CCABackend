@@ -1,5 +1,6 @@
 package in.lms.cca.service.Impl;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
@@ -14,6 +15,7 @@ import in.lms.cca.entity.ApplicationAuditEntity;
 import in.lms.cca.payload.AuditAgencyFormDto;
 import in.lms.cca.repository.ApplicationAuditRepository;
 import in.lms.cca.service.ApplicationAuditService;
+import in.lms.cca.util.global.AuditApplicationContext;
 
 @Service
 @Transactional
@@ -87,6 +89,13 @@ public class ApplicationAuditServiceImpl implements ApplicationAuditService {
 	@Override
 	public ApplicationAuditEntity getByApplicantUserName(String ApplicantUserName) {
 		// TODO Auto-generated method stub
+		if (AuditApplicationContext.getIntentAppId() != null) {
+			// The audit of an earlier application is no longer active once a renewal is audited.
+			return applicationAuditRepository.getByApplicantUserNames(ApplicantUserName).stream()
+					.filter(audit -> AuditApplicationContext.matches(audit.getIntentAppId()))
+					.max(Comparator.comparing(ApplicationAuditEntity::getAppAuditId))
+					.orElse(null);
+		}
 		return applicationAuditRepository.getByApplicantUserName(ApplicantUserName);
 	}
 

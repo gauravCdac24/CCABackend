@@ -969,7 +969,7 @@ public class ApplicationAuditController {
 
 			notificationServ.sendNotification(notification);
 
-			return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+			return ResponseEntity.ok("Remarks Updated.");
 
 		} catch (Exception ex) {
 			// Log and handle the error
@@ -1047,36 +1047,39 @@ public class ApplicationAuditController {
 				actionTakenService.saveData(actionTakenEntity);
 			}
 
-			LicenseeAuditEntity applicationAuditEntity = reportCriteriaEntity.getLicenseeAuditId();
-			if (applicationAuditEntity == null) {
-				applicationAuditEntity = applicationAuditServ.getByApplicantUserName(applicantUserName);
-			}
-
-			AuditAgencySelectionEntity agencySelectionEntity = applicationAuditEntity != null
-					? selectionServ.findbyAuditId(applicationAuditEntity)
-					: null;
-			if (agencySelectionEntity != null && agencySelectionEntity.getAuditAgencyId() != null) {
-				UserLoginDTO userLoginDTO = auditReportCriteriaService
-						.findbyAgencyId(agencySelectionEntity.getAuditAgencyId());
-				if (userLoginDTO != null && userLoginDTO.getUserName() != null) {
-					NotificationsRequest notification = new NotificationsRequest();
-					notification.setUsername(userLoginDTO.getUserName());
-					notification.setMessage(
-							"Dear Sir, We have attached the document and written our remarks. Please check and review it: "
-									+ remarks);
-					notification.setSubject("NC Action Taken By Applicant");
-					notification.setNotificationType("Email & Dashboard");
-					notification.setNotificationDescription("NC Action Taken By Applicant");
-					notification.setRole("ROLE_AUDIT_AGENCY");
-					notificationServ.sendNotification(notification);
-				}
-			}
-
-			return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+			return ResponseEntity.ok("Remarks Updated.");
 		} catch (Exception ex) {
 			ex.printStackTrace();
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
 					.body("An error occurred while processing the request: " + ex.getMessage());
+		}
+	}
+
+	/** Tells the audit agency, once per final submit, that NC responses are ready. Never fails the submit. */
+	private void notifyAgencyOfNcSubmission(LicenseeAuditEntity applicationAuditEntity, String applicantUserName) {
+		try {
+			AuditAgencySelectionEntity agencySelectionEntity = applicationAuditEntity != null
+					? selectionServ.findbyAuditId(applicationAuditEntity)
+					: null;
+			UserLoginDTO agencyLogin = agencySelectionEntity != null && agencySelectionEntity.getAuditAgencyId() != null
+					? auditReportCriteriaService.findbyAgencyId(agencySelectionEntity.getAuditAgencyId())
+					: null;
+			if (agencyLogin == null || agencyLogin.getUserName() == null) {
+				System.err.println("NC submission notification skipped: audit agency not found for " + applicantUserName);
+				return;
+			}
+
+			NotificationsRequest notification = new NotificationsRequest();
+			notification.setUsername(agencyLogin.getUserName());
+			notification.setSubject("NC Action Taken By Applicant");
+			notification.setMessage("Dear Sir/Madam, the applicant (" + applicantUserName
+					+ ") has submitted responses to the NCs raised. Please login to the portal and review them.");
+			notification.setNotificationType("Email & Dashboard");
+			notification.setNotificationDescription("NC Action Taken By Applicant");
+			notification.setRole("ROLE_AUDIT_AGENCY");
+			notificationServ.sendNotification(notification);
+		} catch (Exception ex) {
+			System.err.println("NC submission notification failed for " + applicantUserName + ": " + ex.getMessage());
 		}
 	}
 
@@ -1094,7 +1097,8 @@ public class ApplicationAuditController {
 					applicationAuditEntity,
 					applicantUserName,
 					Constant.STATUS_NC_ACTION_TAKEN);
-			return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+			notifyAgencyOfNcSubmission(applicationAuditEntity, applicantUserName);
+			return ResponseEntity.ok("Remarks Updated.");
 		} catch (Exception ex) {
 			ex.printStackTrace();
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -1194,7 +1198,7 @@ public class ApplicationAuditController {
 			}
 			actionTakenService.updateData(existingActionEntity);
 
-			return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+			return ResponseEntity.ok("Remarks Updated.");
 		} catch (Exception ex) {
 			ex.printStackTrace();
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -1361,20 +1365,20 @@ public class ApplicationAuditController {
 	        updateAnnualScheduleStatus(
 	                applicationAuditEntity, applicantUserName, Constant.STATUS_PENDING_LICENSEE_ESIGN);
 
-	        String title = "eSign Annual Audit Report";
-	        String message = "The audit agency has verified the action-taken report. Please login and digitally sign the annual audit report.";
+	        String title = "eSign Acceptance Letter";
+	        String message = "The audit agency has verified the action-taken report. Please login, upload the acceptance letter and digitally sign it.";
 
 	        NotificationsRequest notification = new NotificationsRequest();
 	        notification.setUsername(applicantUserName);
 	        notification.setMessage(message);
 	        notification.setSubject(title);
 	        notification.setNotificationType("Email & Dashboard");
-	        notification.setNotificationDescription("eSign Annual Audit Report");
+	        notification.setNotificationDescription("eSign Acceptance Letter");
 	        notification.setRole("ROLE_LICENSEE");
 
 	        notificationServ.sendNotification(notification);
 
-	        return ResponseEntity.ok("NC verification submitted. The licensee can now eSign the audit report.");
+	        return ResponseEntity.ok("NC verification submitted. The licensee can now eSign the acceptance letter.");
 
 	    } catch (Exception ex) {
 	        ex.printStackTrace();
@@ -1383,33 +1387,122 @@ public class ApplicationAuditController {
 	    }
 	}
 
-	@GetMapping("/licensee-esign-audit-report")
-	public ResponseEntity<?> licenseeEsignAuditReport(
+	/** Schedule named by the request's schedule header, otherwise the licensee's active audit. */
+	private AnnualAuditScheduleEntity resolveLetterSchedule(String userName) {
+		Long scheduleId = AnnualAuditContext.getAuditScheduleId();
+		AnnualAuditScheduleEntity schedule = null;
+		if (scheduleId != null) {
+			schedule = licenseeAuditservice.getAnnualAuditScheduleById(scheduleId).orElse(null);
+		} else {
+			LicenseeAuditEntity audit = applicationAuditServ.getByApplicantUserName(userName);
+			schedule = audit != null ? audit.getAuditScheduleId() : null;
+		}
+		return schedule != null && userName.equals(schedule.getUserName()) ? schedule : null;
+	}
+
+	private boolean hasAcceptanceLetter(AnnualAuditScheduleEntity schedule) {
+		return schedule != null && schedule.getAcceptanceLetterFile() != null
+				&& !schedule.getAcceptanceLetterFile().isBlank();
+	}
+
+	@GetMapping("/acceptance-letter-status")
+	public ResponseEntity<?> getAcceptanceLetterStatus(@RequestParam("userName") String userName) {
+		try {
+			AnnualAuditScheduleEntity schedule = resolveLetterSchedule(userName.trim());
+			boolean uploaded = hasAcceptanceLetter(schedule);
+			java.util.Map<String, Object> response = new java.util.HashMap<>();
+			response.put("auditScheduleId", schedule != null ? schedule.getAuditScheduleId() : null);
+			response.put("uploaded", uploaded);
+			// Without a letter, esignDocumentId is an older signature on the audit report itself.
+			response.put("signedDocId", uploaded ? schedule.getEsignDocumentId() : null);
+			response.put("signedReportDocId", !uploaded && schedule != null ? schedule.getEsignDocumentId() : null);
+			return ResponseEntity.ok(response);
+		} catch (Exception ex) {
+			ex.printStackTrace();
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					.body("Failed to load the acceptance letter status.");
+		}
+	}
+
+	@PostMapping("/upload-acceptance-letter")
+	public ResponseEntity<?> uploadAcceptanceLetter(@RequestParam("userName") String userName,
+			@RequestParam("file") MultipartFile file) {
+		try {
+			String name = file.getOriginalFilename();
+			byte[] head = file.isEmpty() ? new byte[0] : Arrays.copyOf(file.getBytes(), 5);
+			if (name == null || !name.toLowerCase().endsWith(".pdf")
+					|| !"%PDF-".equals(new String(head, java.nio.charset.StandardCharsets.US_ASCII))) {
+				return ResponseEntity.badRequest().body("Please upload the acceptance letter as a PDF.");
+			}
+			AnnualAuditScheduleEntity schedule = resolveLetterSchedule(userName.trim());
+			if (schedule == null) {
+				return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Annual audit schedule not found");
+			}
+			if (!Constant.STATUS_PENDING_LICENSEE_ESIGN.equalsIgnoreCase(schedule.getStatus())) {
+				return ResponseEntity.badRequest()
+						.body("The acceptance letter can only be uploaded while the licensee eSign is pending.");
+			}
+			String filename = DocumentFileUtil.saveFile(file, "AuditAcceptanceLetter", null, "AuditAcceptanceLetter");
+			licenseeAuditservice.saveAcceptanceLetter(schedule.getAuditScheduleId(), filename);
+			return ResponseEntity.ok("Acceptance letter uploaded. You can now eSign the letter.");
+		} catch (Exception ex) {
+			ex.printStackTrace();
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					.body("Failed to upload the acceptance letter.");
+		}
+	}
+
+	@GetMapping("/download-uploaded-acceptance-letter")
+	public ResponseEntity<?> downloadUploadedAcceptanceLetter(@RequestParam("userName") String userName) {
+		try {
+			AnnualAuditScheduleEntity schedule = resolveLetterSchedule(userName.trim());
+			if (!hasAcceptanceLetter(schedule)) {
+				return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+			}
+			Path filePath = Paths.get(Constant.REAL_PATH, "AuditAcceptanceLetter")
+					.resolve(schedule.getAcceptanceLetterFile()).normalize();
+			Resource resource = new UrlResource(filePath.toUri());
+			if (!resource.exists()) {
+				return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+			}
+			return ResponseEntity.ok()
+					.contentType(MediaType.APPLICATION_PDF)
+					.header("Content-Disposition", "attachment; filename=\"AcceptanceLetter.pdf\"")
+					.body(resource);
+		} catch (Exception ex) {
+			ex.printStackTrace();
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+		}
+	}
+
+	/** Called by esign-service once the acceptance letter is signed; id is "userName,auditScheduleId". */
+	@GetMapping("/licensee-esign-acceptance-letter")
+	public ResponseEntity<?> licenseeEsignAcceptanceLetter(
 	        @RequestParam("id") String id,
 	        @RequestParam("did") String did) {
-	    String applicantUserName = id;
-	    try {
-	        String decrypted = EncryptionUtil.decrypt(id);
-	        if (decrypted != null && !decrypted.isBlank()) {
-	            applicantUserName = decrypted;
-	        }
-	    } catch (Exception ignored) {
-	        applicantUserName = id;
+	    String decryptedId = EncryptionUtil.decrypt(id);
+	    String[] parts = (decryptedId != null ? decryptedId : id).split(",");
+	    if (parts.length != 2 || !parts[1].trim().matches("\\d+")) {
+	        return ResponseEntity.badRequest().body("Licensee username and audit schedule are required");
 	    }
-	    if (applicantUserName == null || applicantUserName.isBlank()) {
-	        return ResponseEntity.badRequest().body("Licensee username is required");
-	    }
-
-	    Optional<AnnualAuditScheduleEntity> saved =
-	            licenseeAuditservice.recordLicenseeEsign(applicantUserName.trim(), did);
-	    if (saved.isEmpty()) {
+	    String applicantUserName = parts[0].trim();
+	    AnnualAuditScheduleEntity schedule = licenseeAuditservice
+	            .getAnnualAuditScheduleById(Long.parseLong(parts[1].trim())).orElse(null);
+	    if (schedule == null || !applicantUserName.equals(schedule.getUserName())) {
 	        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Annual audit schedule not found");
 	    }
+	    if (!hasAcceptanceLetter(schedule)
+	            || !Constant.STATUS_PENDING_LICENSEE_ESIGN.equalsIgnoreCase(schedule.getStatus())) {
+	        return ResponseEntity.badRequest().body("No acceptance letter is awaiting eSign for this audit.");
+	    }
+	    String decryptedDid = EncryptionUtil.decrypt(did);
+	    licenseeAuditservice.recordLicenseeEsign(schedule.getAuditScheduleId(),
+	            EncryptionUtil.encrypt(decryptedDid != null ? decryptedDid : did));
 
 	    NotificationsRequest notification = new NotificationsRequest();
 	    notification.setUsername(applicantUserName.trim());
 	    notification.setMessage(
-	            "The licensee has digitally signed the annual audit report. Please review the report, the non-conformities, and the action-taken report.");
+	            "The licensee has digitally signed the acceptance letter. Please review the letter, the annual audit report, the non-conformities, and the action-taken report.");
 	    notification.setSubject("Review Annual Audit Report");
 	    notification.setNotificationType("Email & Dashboard");
 	    notification.setNotificationDescription("Review Annual Audit Report");
@@ -1557,7 +1650,7 @@ public class ApplicationAuditController {
 	        }else {
 	        	  auditReportCriteriaService.changedTheStatus(applicantUserName);
 	        }
-	        return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+	        return ResponseEntity.ok("Remarks Updated.");
 
 	    } catch (Exception ex) {
 	        ex.printStackTrace();
@@ -1617,7 +1710,7 @@ public class ApplicationAuditController {
 	        notificationServ.sendNotification(notification);
 	        auditReportCriteriaService.changedTheStatusApprove(applicantUserName);
 
-	        return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+	        return ResponseEntity.ok("Remarks Updated.");
 
 	    } catch (Exception ex) {
 	        ex.printStackTrace();
@@ -1710,7 +1803,7 @@ public class ApplicationAuditController {
 	        notificationServ.sendNotification(notification);
 	        auditReportCriteriaService.changedTheStatus(applicantUserName);
 
-	        return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+	        return ResponseEntity.ok("Remarks Updated.");
 
 	    } catch (Exception ex) {
 	        ex.printStackTrace();
@@ -1793,7 +1886,7 @@ public class ApplicationAuditController {
 	        notificationServ.sendNotification(notification);
 	        auditReportCriteriaService.changedTheApplicantRejection(applicantUserName);
 
-	        return ResponseEntity.ok("Remarks updated and notification sent successfully.");
+	        return ResponseEntity.ok("Remarks Updated.");
 
 	    } catch (Exception ex) {
 	        ex.printStackTrace();
@@ -1822,7 +1915,8 @@ public class ApplicationAuditController {
 	}
 
 	@GetMapping("/download-auditor-report")
-	public ResponseEntity<?> downloadAuditorReport(@RequestParam("applicantUserName") String userName) {
+	public ResponseEntity<?> downloadAuditorReport(@RequestParam("applicantUserName") String userName,
+			@RequestParam(value = "thisScheduleOnly", defaultValue = "false") boolean thisScheduleOnly) {
 	    if (userName == null || userName.trim().isEmpty()) {
 	        return ResponseEntity.badRequest().body("Username is required");
 	    }
@@ -1835,6 +1929,13 @@ public class ApplicationAuditController {
 	        List<AuditCriteriaPayload> criteriaPayload = applicationAuditorsService.getAllDatas(sanitizedUserName);
 	        LicenseeAuditEntity applicationAuditEntity = applicationAuditServ.getByApplicantUserName(sanitizedUserName);
 	        List<LicenseeAuditEntity> licenseeAudits = applicationAuditServ.getByApplicantUserNames(sanitizedUserName);
+	        Long requestedScheduleId = AnnualAuditContext.getAuditScheduleId();
+	        if (thisScheduleOnly && requestedScheduleId != null && licenseeAudits != null) {
+	            licenseeAudits = licenseeAudits.stream()
+	                    .filter(audit -> audit.getAuditScheduleId() != null
+	                            && requestedScheduleId.equals(audit.getAuditScheduleId().getAuditScheduleId()))
+	                    .toList();
+	        }
 	        if (applicationAuditEntity == null && licenseeAudits != null && !licenseeAudits.isEmpty()) {
 	            applicationAuditEntity = licenseeAudits.get(0);
 	        }

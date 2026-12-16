@@ -58,6 +58,24 @@ public class LicenseCertificateDataService {
 		return content;
 	}
 
+	/**
+	 * Real name of the CA from its application, or an empty string.
+	 * Never returns the username, so it is safe for public pages.
+	 */
+	public String loadAuthorityName(LicenseDetails license) {
+		LicenseCertificateContent content = new LicenseCertificateContent();
+		content.setPublicKey("");
+		Long intentId = resolveIntentId(license);
+		if (intentId != null) {
+			fillOrganisation(content, intentId);
+		}
+		String name = clean(content.getAuthorityName());
+		if (name.isBlank()) {
+			name = clean(license.getLicenseName());
+		}
+		return name.equalsIgnoreCase(clean(license.getUserName())) ? "" : name;
+	}
+
 	private void fillOrganisation(LicenseCertificateContent content, Long intentId) {
 		List<Map<String, Object>> govt = query(
 				"SELECT org_name, public_key FROM new_license_management.govt_organization_application "

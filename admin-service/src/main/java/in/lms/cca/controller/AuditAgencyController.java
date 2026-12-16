@@ -16,6 +16,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -267,6 +268,22 @@ public class AuditAgencyController {
 	        return new ResponseEntity<>("Effective to date must be in the format YYYY-MM-DD.", HttpStatus.BAD_REQUEST);
 	    }
 
+	    // The agency logs in with these, so they must be free before anything is saved
+	    // The first email is saved as the primary one
+	    String loginEmail = auditAgencyObj.getEmailId() == null || auditAgencyObj.getEmailId().isEmpty()
+	            ? null : auditAgencyObj.getEmailId().get(0).getEmail();
+	    String loginMobile = submittedLoginMobile(auditAgencyObj);
+	    if (loginEmail == null) {
+	        return new ResponseEntity<>("Please enter email ID.", HttpStatus.BAD_REQUEST);
+	    }
+	    if (loginMobile == null) {
+	        return new ResponseEntity<>("Please add at least one mobile number. It is required for the audit agency login.", HttpStatus.BAD_REQUEST);
+	    }
+	    String loginConflict = findLoginConflict(loginEmail, loginMobile, null);
+	    if (loginConflict != null) {
+	        return new ResponseEntity<>(loginConflict, HttpStatus.BAD_REQUEST);
+	    }
+
 	    try {
 	        // Address
 	        Address newAddress = new Address();
@@ -347,7 +364,14 @@ public class AuditAgencyController {
 	            AuditorServ.addAuditAuditors(newAuditors);
 	        }
 
-	        return new ResponseEntity<>("Audit Agency Successfully Added", HttpStatus.OK);
+	        Long newAgencyId = auditAgency.get().getAuditAgencyId();
+	        String loginResult = createAgencyLogin(auditAgency.get(), auditAgencyEmailServ.findByAuditAgencyId(newAgencyId),
+	                auditAgencyMobileServ.findByAuditAgencyId(newAgencyId), null);
+	        if (loginResult.startsWith(LOGIN_CREATED)) {
+	            // Active agency = working login, Inactive = blocked login
+	            auditAgencyServ.updateAuditAgencyStatus(newAgencyId, "Active");
+	        }
+	        return new ResponseEntity<>("Audit Agency Successfully Added. " + loginResult, HttpStatus.OK);
 
 	    } catch (IllegalArgumentException e) {
 	        return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
@@ -389,6 +413,9 @@ public class AuditAgencyController {
 	        auditAgencyDTO.setEffectiveTo(effectiveToStr);
 	        auditAgencyDTO.setStatus(auditAgency.getStatus());
 	        auditAgencyDTO.setCreatedBy(auditAgency.getCreatedBy());
+	        // Full timestamps, because the list shows the time as well
+	        auditAgencyDTO.setCreated(auditAgency.getCreated() != null ? auditAgency.getCreated().toInstant().toString() : null);
+	        auditAgencyDTO.setUpdated(auditAgency.getUpdated() != null ? auditAgency.getUpdated().toInstant().toString() : null);
 
 	        // Fetch auditors for the current audit agency
 	        List<Auditors> auditorsList = auditorsServ.findByAuditAgencyId(auditAgency.getAuditAgencyId());
@@ -756,6 +783,22 @@ public class AuditAgencyController {
 	        if (existingAgency == null) {
 	            return new ResponseEntity<>("Audit Agency not found", HttpStatus.NOT_FOUND);
 	        }
+	        // Check only what changed, so older agencies can still be edited
+	        String newEmail = submittedLoginEmail(auditAgencyObj);
+	        String newMobile = submittedLoginMobile(auditAgencyObj);
+	        if (newEmail != null && newEmail.equalsIgnoreCase(resolveLoginEmail(auditAgencyEmailServ.findByAuditAgencyId(auditAgencyId)))) {
+	            newEmail = null;
+	        }
+	        if (newMobile != null && newMobile.equals(resolveLoginMobile(auditAgencyMobileServ.findByAuditAgencyId(auditAgencyId)))) {
+	            newMobile = null;
+	        }
+	        if (newEmail != null || newMobile != null) {
+	            String loginConflict = findLoginConflict(newEmail, newMobile, auditAgencyId);
+	            if (loginConflict != null) {
+	                return new ResponseEntity<>(loginConflict, HttpStatus.BAD_REQUEST);
+	            }
+	        }
+
 	        Address newAddress = addressServ.getAddressById(resolveAddressId(auditAgencyObj.getAddressId(), existingAgency));
 	        if (newAddress == null) {
 	            return new ResponseEntity<>("Address not found", HttpStatus.NOT_FOUND);
@@ -966,7 +1009,14 @@ public class AuditAgencyController {
 	        }
 
 
-	        return new ResponseEntity<>("Audit Agency Successfully Updated", HttpStatus.OK);
+	        // Older agencies may be Active without ever having received a login
+	        String loginResult = HAS_LOGIN;
+	        if ("Active".equals(auditAgency.get().getStatus())) {
+	            loginResult = createAgencyLogin(auditAgency.get(), auditAgencyEmailServ.findByAuditAgencyId(auditAgencyId),
+	                    auditAgencyMobileServ.findByAuditAgencyId(auditAgencyId), null);
+	        }
+	        return new ResponseEntity<>("Audit Agency Successfully Updated."
+	                + (HAS_LOGIN.equals(loginResult) ? "" : " " + loginResult), HttpStatus.OK);
 
 	    } catch (IllegalArgumentException e) {
 	        return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
@@ -1305,10 +1355,29 @@ public class AuditAgencyController {
 	
 	//Verify audit agency account
 	@GetMapping(AuditAgencyServiceAPIs.CHANGE_AUDIT_AGENCY_STATUS)
-	public ResponseEntity<String> changeIntentStatus(@RequestParam("id") String intentId, @RequestParam("qid") String username) {
+	public ResponseEntity<String> changeIntentStatus(@RequestParam("id") String intentId, @RequestParam("qid") String username,
+	        @RequestParam(value = "status", required = false) String status) {
 	    Long agencyId = resolveAuditAgencyId(intentId);
 	    if (agencyId == null) {
 	        return new ResponseEntity<>("Invalid audit agency id.", HttpStatus.BAD_REQUEST);
+	    }
+
+	    // The status switch on the agency list sends the status it wants. Off also blocks the agency's login.
+	    // Without it this is the Verify action, which also creates a missing login.
+	    if (status != null) {
+	        if (!"Active".equals(status) && !"Inactive".equals(status)) {
+	            return new ResponseEntity<>("Invalid status.", HttpStatus.BAD_REQUEST);
+	        }
+	        try {
+	            // Login first: if this fails the agency keeps its old status, so the two stay in step
+	            userLoginServ.setAuditAgencyLoginStatus(EncryptionUtil.encrypt(agencyId.toString()), status);
+	        } catch (Exception ex) {
+	            System.out.println("Audit agency login status was not changed: " + ex.getMessage());
+	            return new ResponseEntity<>("Unable to change the status. Please try again.", HttpStatus.BAD_GATEWAY);
+	        }
+	        return auditAgencyServ.updateAuditAgencyStatus(agencyId, status)
+	                ? new ResponseEntity<>("Status updated.", HttpStatus.OK)
+	                : new ResponseEntity<>("Audit Agency not found.", HttpStatus.NOT_FOUND);
 	    }
 
 	    try {
@@ -1326,34 +1395,88 @@ public class AuditAgencyController {
 	        List<AuditAgencyEmail> auditAgencyEmailList = auditAgencyEmailServ.findByAuditAgencyId(agencyId);
 	        List<AuditAgencyMobile> auditAgencyMobileList = auditAgencyMobileServ.findByAuditAgencyId(agencyId);
 
-	        UserLoginDTO u = new UserLoginDTO();
-	        u.setCreatedBy(username);
-	        u.setUpdatedBy(username);
-	        u.setEmailId(resolveLoginEmail(auditAgencyEmailList));
-	        u.setMobile(resolveLoginMobile(auditAgencyMobileList));
-	        u.setFirstName(existing.getAgencyName());
-	        u.setStatus("Active");
-	        u.setUserId(EncryptionUtil.encrypt(agencyId.toString()));
-
-	        if (u.getEmailId() == null || u.getEmailId().isBlank() || u.getMobile() == null || u.getMobile().isBlank()) {
-	            return new ResponseEntity<>("Audit agency is verified, but email or mobile is missing so the login was not created.", HttpStatus.OK);
-	        }
-
-	        try {
-	            userLoginServ.addUserAuditAgency(u);
-	        } catch (Exception ex) {
-	            String message = ex.getMessage() == null ? "" : ex.getMessage().toLowerCase();
-	            if (!message.contains("already exists")) {
-	                System.out.println("Audit agency login was not created: " + ex.getMessage());
-	                return new ResponseEntity<>("Audit agency is verified, but the login could not be created. Please try again.", HttpStatus.OK);
-	            }
-	        }
-
-	        return new ResponseEntity<>("Audit Agency is verified.", HttpStatus.OK);
+	        return new ResponseEntity<>("Audit Agency is verified. "
+	                + createAgencyLogin(existing, auditAgencyEmailList, auditAgencyMobileList, username), HttpStatus.OK);
 	    } catch (Exception e) {
 	        e.printStackTrace();
 	        return new ResponseEntity<>("Unable to verify the audit agency.", HttpStatus.INTERNAL_SERVER_ERROR);
 	    }
+	}
+
+	private static final String HAS_LOGIN = "It already has a login.";
+	private static final String LOGIN_CREATED = "Its login has been created and the credentials are being sent to ";
+
+	/** Creates the login; auth-service then emails the credentials and sends the SMS. Returns the outcome for the admin. */
+	private String createAgencyLogin(AuditAgency agency, List<AuditAgencyEmail> emails, List<AuditAgencyMobile> mobiles, String username) {
+	    UserLoginDTO u = new UserLoginDTO();
+	    u.setCreatedBy(username);
+	    u.setUpdatedBy(username);
+	    u.setEmailId(resolveLoginEmail(emails));
+	    u.setMobile(resolveLoginMobile(mobiles));
+	    u.setFirstName(agency.getAgencyName());
+	    u.setStatus("Active");
+	    u.setUserId(EncryptionUtil.encrypt(agency.getAuditAgencyId().toString()));
+
+	    if (u.getEmailId() == null || u.getMobile() == null) {
+	        return "Its login was not created because the email or mobile number is missing.";
+	    }
+
+	    try {
+	        String result = userLoginServ.addUserAuditAgency(u);
+	        if (result != null && result.contains("already has a login")) {
+	            // It may have been blocked while the agency was switched off
+	            userLoginServ.setAuditAgencyLoginStatus(u.getUserId(), agency.getStatus());
+	            return HAS_LOGIN;
+	        }
+	        return LOGIN_CREATED + u.getEmailId() + ".";
+	    } catch (Exception ex) {
+	        System.out.println("Audit agency login was not created: " + ex.getMessage());
+	        return "Its login was not created. " + loginFailureReason(ex);
+	    }
+	}
+
+	/** Null when the email and mobile are free; otherwise the message to show on the form. */
+	private String findLoginConflict(String email, String mobile, Long agencyId) {
+	    try {
+	        userLoginServ.checkAuditAgencyLogin(email, mobile, agencyId == null ? null : EncryptionUtil.encrypt(agencyId.toString()));
+	        return null;
+	    } catch (Exception ex) {
+	        System.out.println("Audit agency login check failed: " + ex.getMessage());
+	        return loginFailureReason(ex);
+	    }
+	}
+
+	// Turns the auth-service reply into something the admin can act on
+	private String loginFailureReason(Exception ex) {
+	    String reply = ex instanceof HttpClientErrorException
+	            ? ((HttpClientErrorException) ex).getResponseBodyAsString().toLowerCase() : "";
+	    if (reply.contains("email id already exists")) {
+	        return "The primary email id is already used by another login. Please use a different email id.";
+	    }
+	    if (reply.contains("mobile number already exists")) {
+	        return "The mobile number is already used by another login. Please use a different mobile number.";
+	    }
+	    return "The login details could not be processed. Please try again.";
+	}
+
+	// On the edit form the primary email is marked; otherwise use the first one
+	private String submittedLoginEmail(AuditAgencyDTO agency) {
+	    if (agency.getEmailId() == null) {
+	        return null;
+	    }
+	    return agency.getEmailId().stream()
+	            .filter(e -> e.getEmail() != null && !e.getEmail().isBlank())
+	            .sorted(java.util.Comparator.comparing(e -> !"Primary".equalsIgnoreCase(e.getEmailType())))
+	            .map(AuditAgencyEmailDTO::getEmail).findFirst().orElse(null);
+	}
+
+	private String submittedLoginMobile(AuditAgencyDTO agency) {
+	    if (agency.getPhoneRecord() == null) {
+	        return null;
+	    }
+	    return agency.getPhoneRecord().stream()
+	            .filter(m -> "mobile".equalsIgnoreCase(m.getContactType()) && m.getMobile() != null)
+	            .map(AuditAgencyMobileDTO::getMobile).findFirst().orElse(null);
 	}
 
 	private String resolveLoginEmail(List<AuditAgencyEmail> emails) {
@@ -1361,12 +1484,18 @@ public class AuditAgencyController {
 	        return null;
 	    }
 	    for (AuditAgencyEmail email : emails) {
+	        if ("Inactive".equalsIgnoreCase(email.getStatus())) {
+	            continue;
+	        }
 	        if (email.getEmail() != null && !email.getEmail().isBlank()
 	                && "Primary".equalsIgnoreCase(email.getEmailType())) {
 	            return email.getEmail();
 	        }
 	    }
 	    for (AuditAgencyEmail email : emails) {
+	        if ("Inactive".equalsIgnoreCase(email.getStatus())) {
+	            continue;
+	        }
 	        if (email.getEmail() != null && !email.getEmail().isBlank()) {
 	            return email.getEmail();
 	        }
@@ -1379,12 +1508,18 @@ public class AuditAgencyController {
 	        return null;
 	    }
 	    for (AuditAgencyMobile mobile : mobiles) {
+	        if ("Inactive".equalsIgnoreCase(mobile.getStatus())) {
+	            continue;
+	        }
 	        if (mobile.getContactNo() != null && "mobile".equalsIgnoreCase(mobile.getContactType())
 	                && mobile.getContactNo().matches("^[6-9][0-9]{9}$")) {
 	            return mobile.getContactNo();
 	        }
 	    }
 	    for (AuditAgencyMobile mobile : mobiles) {
+	        if ("Inactive".equalsIgnoreCase(mobile.getStatus())) {
+	            continue;
+	        }
 	        if (mobile.getContactNo() != null && !mobile.getContactNo().isBlank()
 	                && mobile.getContactNo().length() <= 10) {
 	            return mobile.getContactNo();

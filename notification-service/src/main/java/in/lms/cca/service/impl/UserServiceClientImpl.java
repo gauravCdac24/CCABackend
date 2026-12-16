@@ -6,6 +6,9 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -21,6 +24,9 @@ public class UserServiceClientImpl implements IUserServiceClient{
 	
 	@Value("${apigateway.service.url}")
 	private String apigatewayServiceUrl;
+
+	@Value("${internal.service.key:}")
+	private String internalServiceKey;
 	
 	
 	@Override
@@ -34,7 +40,11 @@ public class UserServiceClientImpl implements IUserServiceClient{
 		UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(uriTemplate);
 		URI uri = builder.buildAndExpand(uriVariables).toUri();
 		
-		return restTemplate.getForObject(uri, UserResponse.class);
+		// Reminders run without a logged-in user, so identify this service instead
+		HttpHeaders headers = new HttpHeaders();
+		headers.set("X-Internal-Key", internalServiceKey);
+
+		return restTemplate.exchange(uri, HttpMethod.GET, new HttpEntity<>(headers), UserResponse.class).getBody();
 	}
 	
 	

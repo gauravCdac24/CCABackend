@@ -132,17 +132,24 @@ public class LicenseeAuditServiceImpl implements LicenseeAuditservice {
 	}
 
 	@Override
-	public Optional<AnnualAuditScheduleEntity> recordLicenseeEsign(String userName, String signedDocumentId) {
-		Optional<AnnualAuditScheduleEntity> scheduleOpt =
-				updateScheduleStatusByUserName(userName, Constant.STATUS_REVIEW_NC_REPORT);
-		if (scheduleOpt.isEmpty()) {
-			return Optional.empty();
-		}
-		AnnualAuditScheduleEntity schedule = scheduleOpt.get();
-		schedule.setStatus(Constant.STATUS_REVIEW_NC_REPORT);
-		schedule.setEsignDocumentId(signedDocumentId);
-		schedule.setUpdated(new Date());
-		return Optional.of(licenseeAuditRepository.save(schedule));
+	public Optional<AnnualAuditScheduleEntity> recordLicenseeEsign(Long auditScheduleId, String signedDocumentId) {
+		return licenseeAuditRepository.findById(auditScheduleId).map(schedule -> {
+			schedule.setStatus(Constant.STATUS_REVIEW_NC_REPORT);
+			schedule.setEsignDocumentId(signedDocumentId);
+			schedule.setUpdated(new Date());
+			return licenseeAuditRepository.save(schedule);
+		});
+	}
+
+	@Override
+	public Optional<AnnualAuditScheduleEntity> saveAcceptanceLetter(Long auditScheduleId, String fileName) {
+		return licenseeAuditRepository.findById(auditScheduleId).map(schedule -> {
+			schedule.setAcceptanceLetterFile(fileName);
+			// A newly uploaded letter has not been signed yet.
+			schedule.setEsignDocumentId(null);
+			schedule.setUpdated(new Date());
+			return licenseeAuditRepository.save(schedule);
+		});
 	}
 
 }

@@ -25,6 +25,9 @@ public class LicenseIssuanceServiceAPIs {
 	public static final String VIEW_LICENSE_DOCUMENT = "/view-license-document";
 
 	public static final String GET_ALL_ACTIVE_LICENSE_DETAILS = "/get-all-active-license-details";
+
+	// Public (no login): allowed in api-gateway RouteValidator
+	public static final String GET_PUBLIC_REGISTERED_CAS = "/public/registered-cas";
 	
 	public static final String GET_ALL_LICENSE_DETAILS = "/get-all-license-details";
 	

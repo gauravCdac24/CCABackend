@@ -18,6 +18,12 @@ public class SmsTemplateResolver {
 	@Autowired
 	private SmsProperties smsProperties;
 
+	/** False when the template is listed but its DLT id has not been filled in yet. */
+	public boolean isConfigured(String templateKey) {
+		Template template = smsProperties.getTemplates().get(templateKey);
+		return template == null || (template.getId() != null && !template.getId().isBlank());
+	}
+
 	public ResolvedSms resolve(String templateKey, List<String> vars) {
 		if (templateKey == null || templateKey.isBlank()) {
 			throw new IllegalArgumentException("SMS template key is required.");

@@ -10,6 +10,8 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
@@ -27,13 +29,19 @@ public class UserLoginServiceImpl implements IUserLoginService {
 	 @Value("${apigateway.service.url}")
 		private String apigatewayServiceUrl;
 
+	 @Value("${internal.service.key:}")
+	 private String internalServiceKey;
+
 
 	 @Override
 		public void addUser(UserLoginDTO newUser) throws Exception {
 		 
 		
 	    	String uriTemplate = apigatewayServiceUrl + "/api/auth-service/add-new-user-login-intent";
-	        restTemplate.postForObject(uriTemplate, newUser, String.class);
+	        // Intent registration is public, so there is no user token to forward
+	        HttpHeaders headers = new HttpHeaders();
+	        headers.set("X-Internal-Key", internalServiceKey);
+	        restTemplate.postForObject(uriTemplate, new HttpEntity<>(newUser, headers), String.class);
 		
 		 
 	    }
@@ -56,9 +64,28 @@ public class UserLoginServiceImpl implements IUserLoginService {
 
 
 	@Override
-	public void addUserAuditAgency(UserLoginDTO newUser) throws Exception {
+	public void setAuditAgencyLoginStatus(String userId, String status) {
+		UserLoginDTO login = new UserLoginDTO();
+		login.setUserId(userId);
+		login.setStatus(status);
+		restTemplate.postForObject(apigatewayServiceUrl + "/api/auth-service/set-audit-agency-login-status", login, String.class);
+	}
+
+
+	@Override
+	public void checkAuditAgencyLogin(String email, String mobile, String userId) {
+		UserLoginDTO login = new UserLoginDTO();
+		login.setEmailId(email);
+		login.setMobile(mobile);
+		login.setUserId(userId);
+		restTemplate.postForObject(apigatewayServiceUrl + "/api/auth-service/check-audit-agency-login", login, String.class);
+	}
+
+
+	@Override
+	public String addUserAuditAgency(UserLoginDTO newUser) throws Exception {
 		String uriTemplate = apigatewayServiceUrl + "/api/auth-service/add-new-user-login-audit-agency";
-        restTemplate.postForObject(uriTemplate, newUser, String.class);
+        return restTemplate.postForObject(uriTemplate, newUser, String.class);
 		
 	}
 
@@ -111,11 +138,13 @@ catch (RestClientException e) {
 	
 	    String uriTemplate = apigatewayServiceUrl + "/api/auth-service/change-intent-account-status";
 	    
-	    UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(uriTemplate)
-	                                    .queryParam("userId", userId)
-	                                    .queryParam("updatedBy", updatedBy);
-
-	    URI uri = builder.build().toUri();
+	    // Encrypted ids can contain '+', which must be sent as %2B or it is read as a space
+	    URI uri = UriComponentsBuilder.fromUriString(uriTemplate)
+	                                    .queryParam("userId", "{userId}")
+	                                    .queryParam("updatedBy", "{updatedBy}")
+	                                    .encode()
+	                                    .buildAndExpand(userId, updatedBy)
+	                                    .toUri();
 
 	    
 	    restTemplate.getForObject(uri, String.class);

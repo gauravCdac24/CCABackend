@@ -30,6 +30,7 @@ import in.lms.cca.dto.LicenseFormDefaultsDTO;
 import in.lms.cca.dto.LicenseReviewDecisionRequest;
 import in.lms.cca.certificate.LicenseCertificatePdfGenerator;
 import in.lms.cca.certificate.LicenseCertificateDataService;
+import in.lms.cca.dto.RegisteredCADTO;
 import in.lms.cca.dto.StatusChangedOfLicense;
 import in.lms.cca.entity.BankGuaranteeProof;
 import in.lms.cca.entity.LicenseDetails;
@@ -607,6 +608,22 @@ public class LicenseIssuanceController {
 	}
 	
 	
+	// Public list of registered CAs. Returns only what visitors may see.
+	@GetMapping(LicenseIssuanceServiceAPIs.GET_PUBLIC_REGISTERED_CAS)
+	public ResponseEntity<?> getPublicRegisteredCAs(){
+
+		try {
+			List<RegisteredCADTO> list = licenseDetailsServ.getAllActiveLicenseDetails().stream()
+					.map(l -> new RegisteredCADTO(licenseCertificateData.loadAuthorityName(l), l.getExpiryDate()))
+					.toList();
+			return new ResponseEntity<>(list, HttpStatus.OK);
+		}catch(Exception e) {
+			return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+		}
+
+	}
+
+
 	@GetMapping(LicenseIssuanceServiceAPIs.GET_ALL_INACTIVE_LICENSE_DETAILS)
 	public ResponseEntity<?> getAllInactiveLicenseDetails(){
 	

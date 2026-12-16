@@ -53,6 +53,10 @@ public class AnnualAuditScheduleEntity extends AbstractTimestampEntity{
 	    @Column(name = "esign_document_id", length = 50)
 	    private String esignDocumentId;
 
+	    /** Acceptance letter uploaded by the licensee; when set, esignDocumentId is its signed copy. */
+	    @Column(name = "acceptance_letter_file", length = 150)
+	    private String acceptanceLetterFile;
+
 	    @Column(name = "created_by",length = 74)
 	    private String createdBy;
 
@@ -132,6 +136,14 @@ public class AnnualAuditScheduleEntity extends AbstractTimestampEntity{
 
 		public void setDateOfCompletion(Date dateOfCompletion) {
 			this.dateOfCompletion = dateOfCompletion;
+		}
+
+		public String getAcceptanceLetterFile() {
+			return acceptanceLetterFile;
+		}
+
+		public void setAcceptanceLetterFile(String acceptanceLetterFile) {
+			this.acceptanceLetterFile = acceptanceLetterFile;
 		}
 
 		public String getEsignDocumentId() {

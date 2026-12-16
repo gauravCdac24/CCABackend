@@ -1,5 +1,7 @@
 package in.lms.cca.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import in.lms.cca.util.global.AbstractTimestampEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,9 +22,11 @@ public class UserLogin extends AbstractTimestampEntity{
 	@Column(name = "user_id",  length = 74)
 	private String userId;
 	
+	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
 	@Column(name = "password", length = 74)
 	private String password;
 	
+	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
 	@Column(name = "previous_password", length = 74)
 	private String previousPassword;
 	

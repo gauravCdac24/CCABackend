@@ -7,6 +7,8 @@ public final class SmsTemplateKey {
 
 	public static final String OTP = "otp";
 	public static final String INTENT_REGISTRATION = "intent-registration";
+	public static final String STAFF_REGISTRATION = "staff-registration";
+	public static final String AUDIT_AGENCY_REGISTRATION = "audit-agency-registration";
 	public static final String LICENSE_APPLICATION = "license-application";
 	public static final String APPLICATION_REVIEW = "application-review";
 	public static final String APPLICATION_ACCEPTANCE = "application-acceptance";

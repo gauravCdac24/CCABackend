@@ -13,6 +13,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+import jakarta.persistence.Transient;
 
 @Entity
 @Table(name = "review_application", schema = "new_license_management")
@@ -51,6 +52,18 @@ public class ReviewApplication extends AbstractTimestampEntity {
 
     @Column(name = "updated_by", length = 74)
     private String updatedBy;
+
+    /** Filled in for lists only; not a column. */
+    @Transient
+    private String applicantName;
+
+	public String getApplicantName() {
+		return applicantName;
+	}
+
+	public void setApplicantName(String applicantName) {
+		this.applicantName = applicantName;
+	}
 
 	public Long getReviewId() {
 		return reviewId;

@@ -12,7 +12,9 @@ public interface IUserLoginService {
 	UserLoginDTO changeLoginStatusById(String userId);
 
 
-	void addUserAuditAgency(UserLoginDTO newUser)throws Exception;
+	void setAuditAgencyLoginStatus(String userId, String status);
+	void checkAuditAgencyLogin(String email, String mobile, String userId);
+	String addUserAuditAgency(UserLoginDTO newUser)throws Exception;
 
 
 	UserLoginDTO changeAuditAgencyRoleStatusById(String userId);

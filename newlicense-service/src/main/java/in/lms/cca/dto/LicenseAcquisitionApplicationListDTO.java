@@ -8,6 +8,7 @@ public class LicenseAcquisitionApplicationListDTO {
 
 	private Long intentAppId;
 	private String userName;
+	private String applicantName;
 	private String applicationStatus;
 	private Date created;
 	private String currentStep;
@@ -28,6 +29,14 @@ public class LicenseAcquisitionApplicationListDTO {
 
 	public void setUserName(String userName) {
 		this.userName = userName;
+	}
+
+	public String getApplicantName() {
+		return applicantName;
+	}
+
+	public void setApplicantName(String applicantName) {
+		this.applicantName = applicantName;
 	}
 
 	public String getApplicationStatus() {

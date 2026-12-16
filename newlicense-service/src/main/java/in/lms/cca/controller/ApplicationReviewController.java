@@ -78,6 +78,7 @@ import in.lms.cca.service.IIndividualApplicationFormService;
 import in.lms.cca.service.IIndividualEmailsService;
 import in.lms.cca.service.IIntentApplicationService;
 import in.lms.cca.service.LicenseAcquisitionWorkflowService;
+import in.lms.cca.service.impl.ApplicantNameResolver;
 import in.lms.cca.service.IPaymentProof;
 import in.lms.cca.service.IPaymentVerficationService;
 import in.lms.cca.service.IndivAdditionalDetailsService;
@@ -106,6 +107,9 @@ public class ApplicationReviewController {
 
 	@Autowired
 	private LicenseAcquisitionWorkflowService licenseAcquisitionWorkflowService;
+
+	@Autowired
+	private ApplicantNameResolver applicantNameResolver;
 	
 	@Autowired
 	private IIndividualEmailsService indEmailServ;
@@ -1130,6 +1134,7 @@ public class ApplicationReviewController {
 	    if (reviewApplications.isEmpty()) {
 	        return ResponseEntity.ok("No review applications found for IntentApplication ID ");
 	    } else {
+	        reviewApplications.forEach(review -> review.setApplicantName(applicantNameResolver.resolve(review.getIntentAppId())));
 	        return ResponseEntity.ok(reviewApplications); // Return the list of review applications
 	    }
 	}

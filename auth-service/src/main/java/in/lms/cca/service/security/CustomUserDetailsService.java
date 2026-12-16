@@ -44,7 +44,7 @@ public class CustomUserDetailsService implements UserDetailsService {
 	
 	private Collection<GrantedAuthority> getGrantedAuthority(Integer loginId) {
 		
-		List<UserRoles> uroles = userRoleService.findByLoginId(loginId);
+		List<UserRoles> uroles = userRoleService.findAllActiveRoleByLoginId(loginId);
 		
 		Collection<GrantedAuthority> authorities = new ArrayList<>();
 		

@@ -22,6 +22,8 @@ import in.lms.cca.dto.GetRoles;
 import in.lms.cca.dto.RoleMasterDTO;
 import in.lms.cca.dto.StaffLoginDTO;
 import in.lms.cca.entity.RoleMaster;
+import in.lms.cca.entity.CCAStaff;
+import in.lms.cca.service.ICCAStaffService;
 import in.lms.cca.service.IRoleMasterService;
 import in.lms.cca.util.api.AdminServiceAPIs;
 import in.lms.cca.util.api.RoleMasterServiceAPIs;
@@ -34,6 +36,9 @@ public class RoleMasterController {
 	
 	@Autowired
 	private IRoleMasterService roleServ;
+	
+	@Autowired
+	private ICCAStaffService ccaStaffServ;
 	
 	
 	@PostMapping(RoleMasterServiceAPIs.ADD_NEW_ROLE)
@@ -331,6 +336,16 @@ public class RoleMasterController {
 	    }
 	}
 
+	// Employees are registered as Inactive; they become Active once they have a role and a login.
+	private void activateStaff(StaffLoginDTO staffLoginDTO) {
+		CCAStaff staff = ccaStaffServ.getCCAStaffByEmailId(staffLoginDTO.getEmailId());
+		if (staff != null && !"Active".equals(staff.getStatus())) {
+			staff.setStatus("Active");
+			staff.setUpdatedBy(staffLoginDTO.getUpdatedBy());
+			ccaStaffServ.updateCCAStaff(staff);
+		}
+	}
+
 	@PostMapping(RoleMasterServiceAPIs.ADD_ASSIGN_ROLE)
 	public ResponseEntity<?> addAssignedRole(@RequestBody StaffLoginDTO staffLoginDTO) {
 	
@@ -338,6 +353,7 @@ public class RoleMasterController {
 	    try {
 	       
 	            roleServ.addAssignRole(staffLoginDTO);
+	            activateStaff(staffLoginDTO);
 	        
 	            return new ResponseEntity<>("Assigned Role Successfull", HttpStatus.OK); 
 	    } catch(Exception e) {
