@@ -7,6 +7,7 @@ public class DashboardAPIs {
 	public static final String ADD_DSC_ESIGN_ISSUED = "/add-dsc-esign-issued";
 	public static final String UPDATE_DSC_ESIGN_ISSUED = "/update-dsc-esign-issued";
 	public static final String GET_ALL_DSC_ESIGN_ISSUED = "/get-all-dsc-esign-issued";
+	public static final String GET_LICENSEE_DSC_ESIGN_ISSUED = "/get-licensee-dsc-esign-issued";
 	public static final String GET_DSC_ESIGN_ISSUED_BY_ID = "/get-dsc-esign-issued-by-id";
 	
 	public static final String ADD_ASP_DETAILS = "/add-asp-details";

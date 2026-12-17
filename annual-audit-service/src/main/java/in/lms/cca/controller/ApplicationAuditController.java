@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
@@ -33,6 +34,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.itextpdf.html2pdf.ConverterProperties;
 import com.itextpdf.html2pdf.HtmlConverter;
@@ -84,6 +86,8 @@ import in.lms.cca.service.AuditReportDocumentService;
 import in.lms.cca.service.AuditScheduleService;
 import in.lms.cca.service.AuditShortComingsService;
 import in.lms.cca.service.LicenseeAuditservice;
+import in.lms.cca.service.Impl.AnnualAuditDecisionService;
+import in.lms.cca.service.Impl.CcaOfficerClient;
 import in.lms.cca.service.Impl.NotificationClientServiceImpl;
 import in.lms.cca.util.api.AuditServiceAPIs;
 import in.lms.cca.util.global.Constant;
@@ -140,6 +144,12 @@ public class ApplicationAuditController {
 
 	@Autowired
 	private AnnualAuditScheduleListService annualAuditScheduleListService;
+
+	@Autowired
+	private AnnualAuditDecisionService annualAuditDecisionService;
+
+	@Autowired
+	private CcaOfficerClient ccaOfficerClient;
 	
 	
 	
@@ -1589,137 +1599,67 @@ public class ApplicationAuditController {
 	
 	@PostMapping("/review-by-committee")
 	public ResponseEntity<?> getapplicationRejection(
-	        @RequestParam("applicantUserName") String applicantUserName, 
+	        @RequestParam("applicantUserName") String applicantUserName,
 	        @RequestParam("remarks") String remarks,
 	        @RequestParam("isreject") boolean isreject) {
-
-	    try {
-	        Random rand = new Random();
-	        Integer rnum = rand.nextInt(1000);
-
-	        // Fetch the application audit entity
-	        LicenseeAuditEntity applicationAuditEntity = applicationAuditServ
-	                .getByApplicantUserName(applicantUserName);
-	        if (applicationAuditEntity == null) {
-	            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-	                    .body("Application audit entity not found for username: " + applicantUserName);
-	        }
-
-	        // Check if document entity exists
-	        AuditShortComingsEntity documentEntity = auditShortComingsService.getByAuditId(applicationAuditEntity);
-
-	        if (documentEntity != null) {
-	            // Set status to Inactive for the existing record
-	            documentEntity.setStatus("Inactive");
-	            documentEntity.setUpdated(new Date());
-	            auditShortComingsService.updateData(documentEntity);
-	        }
-
-	        // Create a new document entity
-	        AuditShortComingsEntity auditShortComingsEntity = new AuditShortComingsEntity();
-	        auditShortComingsEntity.setRemarks(remarks);
-	        auditShortComingsEntity.setStatus("Active");
-	        auditShortComingsEntity.setLicenseeAuditId(applicationAuditEntity);
-	        auditShortComingsService.saveData(auditShortComingsEntity);
-
-	        String title = "NC Report Rejection";
-	        String message = isreject
-	        		? "Dear Applicant, your application has been rejected. Please check your email for more details and review it: " + remarks
-	        		: "Dear Applicant, NCs observed in your Audit Report, please login and submit the clarifications at the earliest. CCA-MeitY";
-
-	        NotificationsRequest notification = new NotificationsRequest();
-	        notification.setUsername(applicantUserName);
-	        notification.setMessage(message);
-	        notification.setSubject(title);
-	        notification.setNotificationType("Email & SMS");
-	        notification.setNotificationDescription("NC Report Rejection");
-	        notification.setRole("ROLE_APPLICANT");
-	        if (isreject) {
-	        	notification.setSmsTemplateKey(SmsTemplateKey.APPLICATION_REJECTION);
-	        	notification.setSmsVars(List.of("Applicant", applicantUserName));
-	        } else {
-	        	notification.setSmsTemplateKey(SmsTemplateKey.AUDIT_REPORT_REVIEW);
-	        	notification.setSmsVars(List.of("Applicant"));
-	        }
-
-	        notificationServ.sendNotification(notification);
-	        
-	        if(isreject)
-	        {
-	        auditReportCriteriaService.changedTheAproveOfRejection(applicantUserName);
-	        }else {
-	        	  auditReportCriteriaService.changedTheStatus(applicantUserName);
-	        }
-	        return ResponseEntity.ok("Remarks Updated.");
-
-	    } catch (Exception ex) {
-	        ex.printStackTrace();
-	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-	                .body("An error occurred while processing the request: " + ex.getMessage());
-	    }
+		return decide(() -> {
+			annualAuditDecisionService.rejectByCommittee(applicantUserName, remarks, isreject);
+			// A recommended rejection is announced only after CCA has approved it
+			if (!isreject) {
+				notifyLicenseeOfDecision(applicantUserName, "Annual Audit NC Report Sent Back",
+						"Dear Licensee, NCs observed in your Annual Audit Report, please login and submit the clarifications at the earliest. CCA-MeitY",
+						true);
+			}
+		}, isreject ? "Annual audit recommended for rejection." : "Annual audit sent back to the licensee.");
 	}
-
 
 	@PostMapping("/review-by-committees")
 	public ResponseEntity<?> getapplicationApprove(
-	        @RequestParam("applicantUserName") String applicantUserName, 
+	        @RequestParam("applicantUserName") String applicantUserName,
 	        @RequestParam("remarks") String remarks) {
-
-	    try {
-	        Random rand = new Random();
-	        Integer rnum = rand.nextInt(1000);
-
-	        // Fetch the application audit entity
-	        LicenseeAuditEntity applicationAuditEntity = applicationAuditServ
-	                .getByApplicantUserName(applicantUserName);
-	        if (applicationAuditEntity == null) {
-	            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-	                    .body("Application audit entity not found for username: " + applicantUserName);
-	        }
-
-	        // Check if document entity exists
-	        AuditShortComingsEntity documentEntity = auditShortComingsService.getByAuditId(applicationAuditEntity);
-
-	        if (documentEntity != null) {
-	            // Set status to Inactive for the existing record
-	            documentEntity.setStatus("Inactive");
-	            documentEntity.setUpdated(new Date());
-	            auditShortComingsService.updateData(documentEntity);
-	        }
-
-	        // Create a new document entity
-	        AuditShortComingsEntity auditShortComingsEntity = new AuditShortComingsEntity();
-	        auditShortComingsEntity.setRemarks(remarks);
-	        auditShortComingsEntity.setStatus("Active");
-	        auditShortComingsEntity.setLicenseeAuditId(applicationAuditEntity);
-	        auditShortComingsService.saveData(auditShortComingsEntity);
-
-	        String title = "NC Report Approve";
-	        String message = "Dear Applicant, your application has been approved. Please check your email for more details and review it: " + remarks;
-
-	        NotificationsRequest notification = new NotificationsRequest();
-	        notification.setUsername(applicantUserName);
-	        notification.setMessage(message);
-	        notification.setSubject(title);
-	        notification.setNotificationType("Email & SMS");
-	        notification.setNotificationDescription("NC Report Approve");
-	        notification.setRole("ROLE_APPLICANT");
-	        notification.setSmsTemplateKey(SmsTemplateKey.AUDIT_REPORT_REVIEW);
-	        notification.setSmsVars(List.of("Applicant"));
-
-	        notificationServ.sendNotification(notification);
-	        auditReportCriteriaService.changedTheStatusApprove(applicantUserName);
-
-	        return ResponseEntity.ok("Remarks Updated.");
-
-	    } catch (Exception ex) {
-	        ex.printStackTrace();
-	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-	                .body("An error occurred while processing the request: " + ex.getMessage());
-	    }
+		return decide(() -> {
+			annualAuditDecisionService.approveByCommittee(applicantUserName, remarks);
+			notifyLicenseeOfDecision(applicantUserName, "Annual Audit Approved",
+					"Dear Licensee, your annual audit report and acceptance letter have been approved. The annual audit is now completed. CCA-MeitY",
+					false);
+		}, "Annual audit approved.");
 	}
 
-	
+	private ResponseEntity<?> decide(Runnable decision, String successMessage) {
+		try {
+			decision.run();
+			return ResponseEntity.ok(successMessage);
+		} catch (ResponseStatusException ex) {
+			return ResponseEntity.status(ex.getStatusCode()).body(Map.of("message", ex.getReason()));
+		} catch (Exception ex) {
+			ex.printStackTrace();
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					.body(Map.of("message", "The decision could not be saved. Please try again later."));
+		}
+	}
+
+	/** Never fails the decision, which is already saved. */
+	private void notifyLicenseeOfDecision(String userName, String title, String message, boolean sendReviewSms) {
+		try {
+			NotificationsRequest notification = new NotificationsRequest();
+			notification.setUsername(userName);
+			notification.setSubject(title);
+			notification.setMessage(message);
+			notification.setNotificationDescription(title);
+			notification.setRole("ROLE_LICENSEE");
+			if (sendReviewSms) {
+				notification.setNotificationType("Email & SMS");
+				notification.setSmsTemplateKey(SmsTemplateKey.AUDIT_REPORT_REVIEW);
+				notification.setSmsVars(List.of("Applicant"));
+			} else {
+				notification.setNotificationType("Email & Dashboard");
+			}
+			notificationServ.sendNotification(notification);
+		} catch (Exception ex) {
+			System.err.println("Annual audit decision notification failed for " + userName + ": " + ex.getMessage());
+		}
+	}
+
 	@GetMapping("/get-All-ShortComming")
 	public ResponseEntity<?> getByAllShortCommingApplicantUserName(@RequestParam("applicantUserName") String applicantUserName) {
 
@@ -1840,62 +1780,32 @@ public class ApplicationAuditController {
 	}
 	
 	
+	/** CCA approves the rejection recommended by the committee. */
 	@PostMapping("/review-by-cca")
 	public ResponseEntity<?> getapplicationRejection(
 	        @RequestParam("applicantUserName") String applicantUserName) {
-
-	    try {
-	        Random rand = new Random();
-	        Integer rnum = rand.nextInt(1000);
-
-	        // Fetch the application audit entity
-	        LicenseeAuditEntity applicationAuditEntity = applicationAuditServ
-	                .getByApplicantUserName(applicantUserName);
-	        if (applicationAuditEntity == null) {
-	            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-	                    .body("Application audit entity not found for username: " + applicantUserName);
-	        }
-
-	        // Check if document entity exists
-	        AuditShortComingsEntity documentEntity = auditShortComingsService.getByAuditId(applicationAuditEntity);
-
-	        if (documentEntity != null) {
-	            // Set status to Inactive for the existing record
-	            documentEntity.setStatus("Inactive");
-	            documentEntity.setUpdated(new Date());
-	            auditShortComingsService.updateData(documentEntity);
-	        }
-
-	    
-
-	        // Handle agency selection and notification
-	        AuditAgencySelectionEntity agencySelectionEntity = selectionServ.findbyAuditId(applicationAuditEntity);
-	        UserLoginDTO userLoginDTO = auditReportCriteriaService.findbyAgencyId(agencySelectionEntity.getAuditAgencyId());
-
-	        String title = "Application Rejected";
-	        String message = "Dear Applicant, your application has been rejected. Please check your email for more details and review it: " ;
-
-	        NotificationsRequest notification = new NotificationsRequest();
-	        notification.setUsername(applicantUserName);
-	        notification.setMessage(message);
-	        notification.setSubject(title);
-	        notification.setNotificationType("Email & Dashboard");
-	        notification.setNotificationDescription("NC Report Approve");
-	        notification.setRole("ROLE_APPLICANT");
-
-	        notificationServ.sendNotification(notification);
-	        auditReportCriteriaService.changedTheApplicantRejection(applicantUserName);
-
-	        return ResponseEntity.ok("Remarks Updated.");
-
-	    } catch (Exception ex) {
-	        ex.printStackTrace();
-	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-	                .body("An error occurred while processing the request: " + ex.getMessage());
-	    }
+		return decide(() -> {
+			ccaOfficerClient.requireOfficer();
+			annualAuditDecisionService.approveRejectionByCca(applicantUserName);
+			notifyLicenseeOfDecision(applicantUserName, "Annual Audit Rejected",
+					"Dear Licensee, your annual audit has been rejected by CCA. Please login to the portal to check the details. CCA-MeitY",
+					false);
+		}, "Annual audit rejected.");
 	}
 
-	
+	/** CCA does not accept the recommended rejection and gives the licensee another chance. */
+	@PostMapping("/cca-send-back-to-applicant")
+	public ResponseEntity<?> ccaSendBackToApplicant(
+	        @RequestParam("applicantUserName") String applicantUserName) {
+		return decide(() -> {
+			ccaOfficerClient.requireOfficer();
+			annualAuditDecisionService.sendBackByCca(applicantUserName);
+			notifyLicenseeOfDecision(applicantUserName, "Annual Audit NC Report Sent Back",
+					"Dear Licensee, CCA has returned your annual audit for NC report revision. Please login, re-fill the NC report and submit it again. CCA-MeitY",
+					false);
+		}, "Annual audit sent back to the licensee.");
+	}
+
 	@GetMapping("/get-all-active-auditors")
 	public ResponseEntity<?> getAllActiveAuditors() {
 	    try {

@@ -32,6 +32,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.itextpdf.html2pdf.ConverterProperties;
 import com.itextpdf.html2pdf.HtmlConverter;
@@ -82,6 +83,8 @@ import in.lms.cca.service.INotificationClientService;
 import in.lms.cca.service.IReviewESPApplicationService;
 import in.lms.cca.service.IReviewedApplicationService;
 import in.lms.cca.service.IeKYCModeClientService;
+import in.lms.cca.service.impl.CcaOfficerClient;
+import in.lms.cca.service.impl.EspGoLiveRejectionService;
 import in.lms.cca.util.api.EsignApplicationServiceAPIs;
 import in.lms.cca.util.global.SmsTemplateKey;
 import in.lms.cca.util.golbal.DocumentFileUtil;
@@ -128,6 +131,12 @@ public class ESPApplicationController {
 
 	@Autowired
 	private INotificationClientService notificationServ;
+
+	@Autowired
+	private CcaOfficerClient ccaOfficerClient;
+
+	@Autowired
+	private EspGoLiveRejectionService goLiveRejectionServ;
 	
 	
 	
@@ -920,6 +929,12 @@ public class ESPApplicationController {
 
 						String ekycModeFileName = DocumentFileUtil.saveFile(e.getFile(), "eKYCApproval", rnums.toString(), "eKYCApproval");
 						ekycModeObj.setFileName(ekycModeFileName);
+					} else if(ekycModeObj.getFileName() == null || ekycModeObj.getFileName().isEmpty()) {
+						// Sent back, but this approval was not replaced: keep the reviewed file
+						EkycMode reviewedMode = findEkycModeByEncryptedId(rekycobj, e.getId());
+						if(reviewedMode != null && reviewedMode.getFileName() != null && reviewedMode.getFileName().equals(e.getFileName())) {
+							ekycModeObj.setFileName(reviewedMode.getFileName());
+						}
 					}
 
 					ekycModeObj.setServiceProviderName(trimToNull(e.getServiceProviderName()));
@@ -2284,6 +2299,9 @@ public class ESPApplicationController {
 			}
 			
 			EsignLicenseeApplication objApp = applicationServ.getApplicationById(Long.parseLong(EncryptionUtil.decrypt(licenseAppId)));
+			if(objApp == null || !EspGoLiveRejectionService.RECOMMENDED.equals(objApp.getApplicationStatus())) {
+				return new ResponseEntity<>(EspGoLiveRejectionService.NOT_WAITING, HttpStatus.CONFLICT);
+			}
 			List<ReviewESPApplication> respObj = espAppServ.getReviewESPApplicationByStatusAndId(objApp.getEsignLicenseeAppId(), "Active");
 			List<ReviewESPApplication> recommendedReviews = espAppServ.getReviewESPApplicationByStatusAndId(objApp.getEsignLicenseeAppId(), "Inactive");
 			
@@ -2328,6 +2346,23 @@ public class ESPApplicationController {
 		}catch(Exception e) {
 			e.printStackTrace();
 			return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+		}
+	}
+	
+	
+	/** CCA does not agree with the go-live recommendation: the licensee corrects the marked items and submits again. */
+	@PostMapping(EsignApplicationServiceAPIs.REJECT_ESIGN_GO_LIVE)
+	public ResponseEntity<?> rejectForEsignGoLive(@RequestBody ReviewApplicationDTO reviewObj){
+		try {
+			String officer = ccaOfficerClient.requireOfficer();
+			EsignLicenseeApplication objApp = goLiveRejectionServ.sendBackToLicensee(reviewObj, officer);
+			sendEspApplicationReviewSms(objApp);
+			return new ResponseEntity<>(HttpStatus.OK);
+		}catch(ResponseStatusException e) {
+			return new ResponseEntity<>(e.getReason(), e.getStatusCode());
+		}catch(Exception e) {
+			e.printStackTrace();
+			return new ResponseEntity<>("Unable to reject the application, please try again later.", HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
 	

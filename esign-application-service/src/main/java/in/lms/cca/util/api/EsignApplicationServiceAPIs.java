@@ -28,6 +28,7 @@ public class EsignApplicationServiceAPIs {
 	public static final String UNDER_REVIEW_DATA_BY_USERNAME = "/under-review-data-by-username";
 	public static final String RECOMMEND_FOR_ESIGN_GO_LIVE = "/recommend-for-esign-go-live";
 	public static final String APPROVE_ESIGN_GO_LIVE = "/approve-esign-go-live";
+	public static final String REJECT_ESIGN_GO_LIVE = "/reject-esign-go-live";
 	public static final String GET_ESP_APPLICATION_RECOMMANDED_FOR_ESIGN_GO_LIVE = "/get-esp-application-recommanded-for-esign-go-live";
 	public static final String GET_ESP_APPLICATION_APPROVED_FOR_ESIGN_GO_LIVE = "/get-esp-application-approved-for-esign-go-live";
 	public static final String GET_ESP_APPLICATION_REJECTED = "/get-esp-application-rejected";

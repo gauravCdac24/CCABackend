@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import in.lms.cca.dto.IntentDTO;
 import in.lms.cca.dto.IntentLoginDTO;
+import in.lms.cca.dto.IntentProfile;
 import in.lms.cca.dto.LoginDTO;
 import in.lms.cca.dto.UserLoginDTO;
 import in.lms.cca.entity.Address;
@@ -395,7 +396,7 @@ public class IntentController {
 	            // Fetch details from IntentUniqueCode if necessary
 	            if (uniqueCodeObj != null) {
 	                IntentUniqueCode intentUniqueCodeDTO = uniqueCodeServ.getUniqueCodeById(uniqueCodeObj.getUniqueCodeId());
-	                return new ResponseEntity<>(intentUniqueCodeDTO, HttpStatus.OK);
+	                return new ResponseEntity<>(IntentProfile.of(intentObj, intentUniqueCodeDTO), HttpStatus.OK);
 	            } else {
 	                return new ResponseEntity<>("Unique Code not found.", HttpStatus.NOT_FOUND);
 	            }

@@ -27,6 +27,7 @@ public class AdminTemplateMenuSeeder implements ApplicationRunner {
 	public void run(ApplicationArguments args) {
 		runScript("db/admin_template_submenu.sql", "Admin template");
 		runScript("db/admin_history_submenu.sql", "Admin history");
+		runScript("db/portal_page_submenu.sql", "Portal");
 	}
 
 	private void runScript(String script, String label) {

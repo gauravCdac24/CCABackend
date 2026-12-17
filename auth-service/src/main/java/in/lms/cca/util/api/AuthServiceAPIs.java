@@ -24,6 +24,7 @@ public class AuthServiceAPIs {
 	public static final String LOGOUT = "/logout";
 	public static final String CHECK_ADMIN = "/check-admin";
 	public static final String CHECK_CCA_OFFICER = "/check-cca-officer";
+	public static final String CURRENT_USER = "/current-user";
 	
 	//Roles APIs
 	public static final String ASSIGN_NEW_ROLE = "/assign-new-role";

@@ -37,6 +37,7 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 	public static final String STATE_NOT_STARTED = "NOT_STARTED";
 	public static final String STATE_ACTIVE = "ACTIVE";
 	public static final String STATE_COMPLETED = "COMPLETED";
+	public static final String STATE_REJECTED = "REJECTED";
 
 	public static final String STEP_AGENCY_SELECTION = "AGENCY_SELECTION";
 	public static final String STEP_AUDIT_FORM = "AUDIT_FORM_AND_ANNEXURE";
@@ -46,7 +47,9 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 	public static final String STEP_NC_VERIFICATION = "NC_VERIFICATION";
 	public static final String STEP_LICENSEE_ESIGN = "LICENSEE_ESIGN";
 	public static final String STEP_REVIEW = "REVIEW_COMMITTEE";
+	public static final String STEP_CCA_REJECTION = "CCA_REJECTION";
 	public static final String STEP_COMPLETED = "COMPLETED";
+	public static final String STEP_REJECTED = "REJECTED";
 
 	public static final String CCA_REVIEW_NOT_SUBMITTED = "NOT_SUBMITTED";
 	public static final String CCA_REVIEW_PENDING = "PENDING";
@@ -89,7 +92,7 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 				Comparator.nullsLast(Comparator.naturalOrder())));
 		Date today = stripTime(new Date());
 		for (AnnualAuditScheduleEntity schedule : schedules) {
-			if (!isScheduleCompleted(schedule)
+			if (!isScheduleCompleted(schedule) && !isScheduleRejected(schedule)
 					&& schedule.getScheduleStartDate() != null
 					&& !stripTime(schedule.getScheduleStartDate()).after(today)) {
 				return schedule.getAuditScheduleId();
@@ -109,6 +112,14 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 			workflow.setReadOnly(true);
 			workflow.setAllowedActions(List.of("VIEW"));
 			syncScheduleStatus(schedule, Constant.STATUS_COMPLETED);
+			return workflow;
+		}
+
+		if (isScheduleRejected(schedule)) {
+			workflow.setScheduleState(STATE_REJECTED);
+			workflow.setCurrentStep(STEP_REJECTED);
+			workflow.setReadOnly(true);
+			workflow.setAllowedActions(List.of("VIEW"));
 			return workflow;
 		}
 
@@ -142,7 +153,7 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 		workflow.setCurrentStep(currentStep);
 		boolean reviewCompleted = CCA_REVIEW_APPROVED.equals(ccaReviewStatus)
 				|| CCA_REVIEW_REJECTED.equals(ccaReviewStatus);
-		workflow.setReadOnly(reviewCompleted && isCcaRole(role));
+		workflow.setReadOnly(reviewCompleted && isCcaRole(role) && !STEP_CCA_REJECTION.equals(currentStep));
 		workflow.setAllowedActions(
 				resolveAllowedActions(role, currentStep, schedule.getAuditScheduleId(), ccaReviewStatus));
 		syncScheduleStatus(schedule, resolveDisplayStatus(currentStep, ccaReviewStatus));
@@ -212,8 +223,16 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 		if (scheduleStatus.isReviewCommittee()) {
 			return STEP_REVIEW;
 		}
+		if (scheduleStatus.isSentForRejection()) {
+			return STEP_CCA_REJECTION;
+		}
 		if (scheduleStatus.isNcActionTaken()) {
 			return STEP_NC_VERIFICATION;
+		}
+		// Waiting for the licensee until the final submit, even when responses were saved before:
+		// an audit sent back by the committee or CCA still has the responses of the earlier round.
+		if (scheduleStatus.isNcIssued()) {
+			return STEP_NC_ACTION;
 		}
 
 		AuditNCSEntity ncs = auditNCSRepository.findByAuditId(activeAudit.getLicenseeAuditId());
@@ -226,7 +245,7 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 		}
 
 		// NC already issued to licensee — agency waits / views until applicant responds.
-		if (scheduleStatus.isNcIssued() || hasAuditorNcCriteria(activeAudit)) {
+		if (hasAuditorNcCriteria(activeAudit)) {
 			return STEP_NC_ACTION;
 		}
 
@@ -326,6 +345,10 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 			return Constant.STATUS_REVIEW_NC_REPORT.equalsIgnoreCase(status);
 		}
 
+		boolean isSentForRejection() {
+			return Constant.STATUS_SEND_TO_REJECTION.equalsIgnoreCase(status);
+		}
+
 		boolean isNcIssued() {
 			return Constant.STATUS_NC_ISSUED.equalsIgnoreCase(status);
 		}
@@ -353,6 +376,8 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 			return Constant.STATUS_PENDING_LICENSEE_ESIGN;
 		case STEP_REVIEW:
 			return Constant.STATUS_REVIEW_NC_REPORT;
+		case STEP_CCA_REJECTION:
+			return Constant.STATUS_SEND_TO_REJECTION;
 		case STEP_COMPLETED:
 			return Constant.STATUS_COMPLETED;
 		default:
@@ -405,10 +430,14 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 		if (Constant.STATUS_REVIEW_NC_REPORT.equalsIgnoreCase(status)) {
 			return 8;
 		}
+		if (Constant.STATUS_SEND_TO_REJECTION.equalsIgnoreCase(status)) {
+			return 9;
+		}
 		if (Constant.STATUS_COMPLETED.equalsIgnoreCase(status)
+				|| Constant.STATUS_REJECTED.equalsIgnoreCase(status)
 				|| "Closed".equalsIgnoreCase(status)
 				|| "Complete".equalsIgnoreCase(status)) {
-			return 9;
+			return 10;
 		}
 		return 0;
 	}
@@ -509,6 +538,11 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 	}
 
 	private void addCcaActions(List<String> actions, String currentStep, Long auditScheduleId) {
+		if (STEP_CCA_REJECTION.equals(currentStep)) {
+			actions.add("REVIEW_REJECTION");
+			actions.add("VIEW");
+			return;
+		}
 		String reviewStatus = resolveCcaUndertakingReviewStatus(auditScheduleId);
 		if (CCA_REVIEW_APPROVED.equals(reviewStatus) || CCA_REVIEW_REJECTED.equals(reviewStatus)) {
 			actions.add("VIEW");
@@ -570,6 +604,10 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 		AuditAgencySelectionEntity selection =
 				auditAgencySelectionService.findbyAuditId(activeAudit);
 		return selection != null && "Active".equalsIgnoreCase(selection.getStatus());
+	}
+
+	private boolean isScheduleRejected(AnnualAuditScheduleEntity schedule) {
+		return Constant.STATUS_REJECTED.equalsIgnoreCase(schedule.getStatus());
 	}
 
 	private boolean isScheduleCompleted(AnnualAuditScheduleEntity schedule) {

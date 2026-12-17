@@ -57,6 +57,7 @@ import in.lms.cca.dto.CASiteLocationsDTO;
 import in.lms.cca.dto.CAWithYearOfLicensing;
 import in.lms.cca.dto.CCADashboardResponse;
 import in.lms.cca.dto.CCAGraphDataRequest;
+import in.lms.cca.config.CurrentUser;
 import in.lms.cca.dto.CCAGraphDataResponse;
 import in.lms.cca.dto.CityDTO;
 import in.lms.cca.dto.ClientLicenseDetailsDTO;
@@ -93,6 +94,7 @@ import in.lms.cca.util.api.DashboardAPIs;
 import in.lms.cca.util.global.AspAuditReportFiles;
 import in.lms.cca.util.global.DocumentFileUtil;
 import in.lms.cca.util.global.EncryptionUtil;
+import jakarta.servlet.http.HttpServletRequest;
 
 @RestController
 @RequestMapping(DashboardAPIs.DASHBOARD_SERVICE_BASE_URL)
@@ -110,10 +112,15 @@ public class DashoboardController {
 	
 	@Autowired
 	private ILdifDocumentService ldifServ;
+
+	/** The logged-in user (AccessInterceptor). Usernames sent by the browser are not trusted. */
+	@Autowired
+	private HttpServletRequest request;
 	
 	@PostMapping(DashboardAPIs.ADD_DSC_ESIGN_ISSUED)
     public ResponseEntity<?> addDSCeSignIssued(@ModelAttribute DSCeSignIssuedDTO obj) {
 	
+		obj.setCaUsername(EncryptionUtil.encrypt(CurrentUser.of(request).username()));
 		try {
 			
 				if (obj.getMonth().isEmpty() || obj.getMonth().isBlank()) {
@@ -234,6 +241,7 @@ public class DashoboardController {
 	@PostMapping(DashboardAPIs.UPDATE_DSC_ESIGN_ISSUED)
     public ResponseEntity<?> updateDSCeSignIssued(@RequestBody DSCeSignIssuedDTO obj) {
 	
+		obj.setCaUsername(EncryptionUtil.encrypt(CurrentUser.of(request).username()));
 		try {
 			
 				if (obj.getMonth().isEmpty() || obj.getMonth().isBlank()) {
@@ -290,6 +298,16 @@ public class DashoboardController {
 				
 				
 				for(DataIssuedDTO d: obj.getDscesignList()) {
+					String id = EncryptionUtil.decrypt(d.getDscesignIssuedId());
+					if(id != null) {
+						DSCeSignIssued saved = dscServ.getDSCeSignIssuedById(Long.parseLong(id));
+						if(saved == null || !CurrentUser.of(request).mayAccess(saved.getCaUsername())) {
+							return new ResponseEntity<>("You can update only your own data.", HttpStatus.FORBIDDEN);
+						}
+					}
+				}
+				
+				for(DataIssuedDTO d: obj.getDscesignList()) {
 					
 					String id = EncryptionUtil.decrypt(d.getDscesignIssuedId());
 					
@@ -323,7 +341,7 @@ public class DashoboardController {
 																		@RequestParam("pid") String month,
 																		@RequestParam("qid") String year){
 		
-		String uname = EncryptionUtil.decrypt(username).trim();
+		String uname = CurrentUser.of(request).username();
 		String mname = EncryptionUtil.decrypt(month).trim();
 		String year1 = EncryptionUtil.decrypt(year).trim();
 		
@@ -341,7 +359,7 @@ public class DashoboardController {
 	@GetMapping(DashboardAPIs.VIEW_ALL_DSC_ESIGN_ISSUED)
 	public ResponseEntity<?> viewAllDSCeSignIssued(@RequestParam("id") String username){
 		try {
-		    String uname = EncryptionUtil.decrypt(username);
+		    String uname = CurrentUser.of(request).username();
 
 		    String[] monthList = {
 		        "January", "February", "March", "April", "May", "June", 
@@ -418,6 +436,17 @@ public class DashoboardController {
 		
 	}
 	
+	/** Every DSC and eSign entry of one licensee, newest first. */
+	@GetMapping(DashboardAPIs.GET_LICENSEE_DSC_ESIGN_ISSUED)
+	public ResponseEntity<?> getLicenseeDSCeSignIssued(@RequestParam("id") String username){
+		try {
+			String uname = CurrentUser.of(request).username();
+			return new ResponseEntity<>(dscServ.getDSCeSignIssuedByUsername(uname), HttpStatus.OK);
+		}catch(Exception e) {
+			return new ResponseEntity<>("Error in fetching data, try after some time.", HttpStatus.BAD_REQUEST);
+		}
+	}
+	
 	@GetMapping(DashboardAPIs.GET_DSC_ESIGN_ISSUED_BY_ID)
 	public ResponseEntity<?> getEKYCModeByID(@RequestParam("id") String id)
 	{
@@ -426,6 +455,9 @@ public class DashoboardController {
 		try {
 			String  issueId = EncryptionUtil.decrypt(id);
 			DSCeSignIssued obj = dscServ.getDSCeSignIssuedById(Long.parseLong(issueId));
+			if (obj == null || !CurrentUser.of(request).mayAccess(obj.getCaUsername())) {
+				return new ResponseEntity<>("Invalid Id.", HttpStatus.BAD_REQUEST);
+			}
 			return new ResponseEntity<>(obj, HttpStatus.OK); 
 		}catch(Exception e) {
 			return new ResponseEntity<>("Invalid Id.", HttpStatus.BAD_REQUEST);
@@ -437,6 +469,7 @@ public class DashoboardController {
 	@PostMapping(DashboardAPIs.ADD_ASP_DETAILS)
     public ResponseEntity<?> addASPDetails(@RequestBody ASPDetailsDTO obj) {
 	
+		obj.setCaUsername(EncryptionUtil.encrypt(CurrentUser.of(request).username()));
 		try {
 			
 			
@@ -581,6 +614,9 @@ public class DashoboardController {
 					
 					
 					ASPDetails updateObj = aspServ.getASPDetailsById(Long.parseLong(EncryptionUtil.decrypt(obj.getAspId())));
+					if(updateObj == null || !CurrentUser.of(request).mayAccess(updateObj.getCaUsername())) {
+						return new ResponseEntity<>("You can update only your own ASP.", HttpStatus.FORBIDDEN);
+					}
 					newObj = updateObj;
 					
 					newObj.setCountryId(obj.getCountryId());
@@ -645,11 +681,8 @@ public class DashoboardController {
 	public ResponseEntity<?> getAllASP(@RequestParam("id") String username){
 		
 		try {
-			String uname = EncryptionUtil.decrypt(username);
-			if (uname == null || uname.isBlank()) {
-				return new ResponseEntity<>("Licensee details not found, try after some time.", HttpStatus.BAD_REQUEST);
-			}
-			List<ASPDetails> list = aspServ.getASPDetailsByUsername(uname.trim());
+			String uname = CurrentUser.of(request).username();
+			List<ASPDetails> list = aspServ.getASPDetailsByUsername(uname);
 			return new ResponseEntity<>(list, HttpStatus.OK);
 		}catch(Exception e) {
 			return new ResponseEntity<>("Error in fetching data, try after some time.", HttpStatus.BAD_REQUEST);
@@ -663,6 +696,9 @@ public class DashoboardController {
 		try {
 			String  issueId = EncryptionUtil.decrypt(id);
 			ASPDetails obj = aspServ.getASPDetailsById(Long.parseLong(issueId));
+			if (obj == null || !CurrentUser.of(request).mayAccess(obj.getCaUsername())) {
+				return new ResponseEntity<>("Invalid Id.", HttpStatus.BAD_REQUEST);
+			}
 			return new ResponseEntity<>(obj, HttpStatus.OK); 
 		}catch(Exception e) {
 			return new ResponseEntity<>("Invalid Id.", HttpStatus.BAD_REQUEST);
@@ -675,14 +711,12 @@ public class DashoboardController {
 			@RequestParam("pid") String username) {
 		try {
 			String aspIdText = EncryptionUtil.decrypt(id);
-			String caUsername = EncryptionUtil.decrypt(username);
-			if (aspIdText == null || caUsername == null || caUsername.isBlank()) {
+			if (aspIdText == null) {
 				return new ResponseEntity<>("Invalid ASP.", HttpStatus.BAD_REQUEST);
 			}
 			Long aspId = Long.parseLong(aspIdText.trim());
 			ASPDetails asp = aspServ.getASPDetailsById(aspId);
-			if (asp == null || asp.getCaUsername() == null
-					|| !asp.getCaUsername().trim().equals(caUsername.trim())) {
+			if (asp == null || !CurrentUser.of(request).mayAccess(asp.getCaUsername())) {
 				return new ResponseEntity<>("ASP audit report was not found.", HttpStatus.BAD_REQUEST);
 			}
 			List<AspAuditReport> reports = aspServ.getAuditReportsByAspId(aspId);
@@ -856,7 +890,8 @@ public class DashoboardController {
 		    String decodedSelectedYear = new String(Base64.getDecoder().decode(obj.getSelectedYear()));
 		
 		    
-		    List<String> ca = Arrays.asList(decodedSelectedCA.split(",\\s*"));
+		    CurrentUser caller = CurrentUser.of(request);
+		    List<String> ca = caller.seesOverview() ? Arrays.asList(decodedSelectedCA.split(",\\s*")) : List.of(caller.username());
 		    List<String> month = Arrays.asList(decodedSelectedMonth.split(",\\s*"));
 		    List<String> state = Arrays.asList(decodedSelectedState.split(",\\s*"));
 		    List<String> year = Arrays.asList(decodedSelectedYear.split(",\\s*"));
@@ -1227,13 +1262,14 @@ public class DashoboardController {
 	{
 		try {
 			
-			String userName = EncryptionUtil.decrypt(id);
+			String userName = CurrentUser.of(request).username();
 
-			boolean providesDsc = clientServ.getAllLicenseDetailsByUsername(userName).stream()
+			boolean former = CurrentUser.of(request).isFormerLicensee();
+			boolean providesDsc = former || clientServ.getAllLicenseDetailsByUsername(userName).stream()
 					.anyMatch(license -> license.getStatus() != null && license.getStatus().equalsIgnoreCase("Active"));
 
-			boolean providesEsign = false;
-			try {
+			boolean providesEsign = former;
+			if (!former) try {
 				String espFlag = clientServ.isESP(userName);
 				String decryptedEspFlag = EncryptionUtil.decrypt(espFlag);
 				providesEsign = decryptedEspFlag != null && decryptedEspFlag.equalsIgnoreCase("true");

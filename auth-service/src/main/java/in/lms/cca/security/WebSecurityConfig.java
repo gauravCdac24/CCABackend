@@ -79,6 +79,7 @@ public class WebSecurityConfig {
 					// Any logged-in user
 					.requestMatchers(
 							"/auth-service/change-password",
+							"/auth-service/current-user",
 							"/auth-service/get-userlogin-by-username",
 							"/auth-service/getrolebyusername/**",
 							"/auth-service/get-all-detail-by-userId/**",

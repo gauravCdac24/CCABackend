@@ -8,6 +8,8 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -131,9 +133,9 @@ public class UserLoginController {
 			nlogin.setCreatedBy(ulogin.getCreatedBy());
 			nlogin.setUserId(ulogin.getUserId());	
 			nlogin.setSalutation(ulogin.getSalutation());
-			nlogin.setFirstName(nlogin.getFirstName());
-			nlogin.setMiddleName(nlogin.getMiddleName());
-			nlogin.setLastName(nlogin.getLastName());
+			nlogin.setFirstName(ulogin.getFirstName());
+			nlogin.setMiddleName(ulogin.getMiddleName());
+			nlogin.setLastName(ulogin.getLastName());
 			
 			
 			nlogin = userLoginService.saveNewUserLogin(nlogin);
@@ -612,6 +614,17 @@ public class UserLoginController {
 	@GetMapping(AuthServiceAPIs.CHECK_CCA_OFFICER)
 	public ResponseEntity<String> checkCcaOfficer() {
 		return ResponseEntity.ok(SecurityContextHolder.getContext().getAuthentication().getName());
+	}
+
+	/** Username and active roles of the caller, taken from the login token. */
+	@GetMapping(AuthServiceAPIs.CURRENT_USER)
+	public ResponseEntity<CurrentUser> currentUser() {
+		Authentication caller = SecurityContextHolder.getContext().getAuthentication();
+		return ResponseEntity.ok(new CurrentUser(caller.getName(),
+				caller.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList()));
+	}
+
+	public record CurrentUser(String username, List<String> roles) {
 	}
 
 	@PostMapping(AuthServiceAPIs.LOGOUT)
