@@ -23,6 +23,7 @@ public class AuthServiceAPIs {
 	public static final String VALIDATE_FORGOT_PASSWORD_EMAIL = "/validate-forgot-password-email";
 	public static final String LOGOUT = "/logout";
 	public static final String CHECK_ADMIN = "/check-admin";
+	public static final String CHECK_CCA_OFFICER = "/check-cca-officer";
 	
 	//Roles APIs
 	public static final String ASSIGN_NEW_ROLE = "/assign-new-role";

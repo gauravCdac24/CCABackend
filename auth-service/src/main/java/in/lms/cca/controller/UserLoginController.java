@@ -608,6 +608,12 @@ public class UserLoginController {
 		return ResponseEntity.noContent().build();
 	}
 
+	/** Username of the calling CCA officer: WebSecurityConfig refuses everyone else. */
+	@GetMapping(AuthServiceAPIs.CHECK_CCA_OFFICER)
+	public ResponseEntity<String> checkCcaOfficer() {
+		return ResponseEntity.ok(SecurityContextHolder.getContext().getAuthentication().getName());
+	}
+
 	@PostMapping(AuthServiceAPIs.LOGOUT)
 	public ResponseEntity<?> logout(jakarta.servlet.http.HttpServletRequest request) {
 		try {

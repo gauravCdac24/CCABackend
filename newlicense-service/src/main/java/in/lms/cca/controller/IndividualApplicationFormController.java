@@ -102,6 +102,7 @@ import in.lms.cca.service.LicenseAcquisitionWorkflowService;
 import in.lms.cca.service.impl.ApplicantNameResolver;
 import in.lms.cca.service.IndivAdditionalDetailsService;
 import in.lms.cca.service.impl.NotificationClientServiceImpl;
+import in.lms.cca.service.impl.RenewalWindowGuard;
 import in.lms.cca.util.api.IndividualApplicationFormAPIs;
 import in.lms.cca.util.api.NewLicenseServiceAPIs;
 import in.lms.cca.util.global.ApplicationStatusUtil;
@@ -120,6 +121,9 @@ import in.lms.cca.util.global.SmsTemplateKey;
 public class IndividualApplicationFormController {
 
 	@Autowired
+	private in.lms.cca.service.impl.CcaOfficerClient ccaOfficerClient;
+
+	@Autowired
 	private IIndividualApplicationFormService indAppFormServ;
 
 	@Autowired
@@ -130,6 +134,9 @@ public class IndividualApplicationFormController {
 
 	@Autowired
 	private LicenseAcquisitionWorkflowService licenseAcquisitionWorkflowService;
+
+	@Autowired
+	private RenewalWindowGuard renewalWindowGuard;
 
 	@Autowired
 	private ApplicantNameResolver applicantNameResolver;
@@ -2331,9 +2338,11 @@ List<ApplicationDocument> sortedActiveDocuments = applicationDocument.stream()
 	 	        // Handle capital proof document
 	 	        ApplicationDocument capitalDocument = new ApplicationDocument();
 	 	        capitalDocument.setDocumentTitle(capitalDocuments);
-	 	        if (file3 != null && !file4.isEmpty()) {
+	 	        if (file4 != null && !file4.isEmpty()) {
 	 	            String capitalFileName = saveFile(file4, capitalDocuments, currentDate);
 	 	            capitalDocument.setFileName(capitalFileName);  // e.g., capitalName_20230908_153012
+	 	        } else {
+	 	            capitalDocument.setFileName(fileName4); // unchanged file
 	 	        }
 	 	        capitalDocument.setIntentAppId(intentApp); 
 	 	        capitalDocument.setStatus("ACTIVE");
@@ -2407,7 +2416,11 @@ List<ApplicationDocument> sortedActiveDocuments = applicationDocument.stream()
 		
 	    ApplicationDocument document = new ApplicationDocument();
 	    document.setDocumentTitle(documentTitle);
-	    document.setAppDocId(Long.valueOf(appDocId));
+	    // No id yet when this document is uploaded for the first time, e.g. after changing the ID card type
+	    boolean isNewDocument = appDocId == null || appDocId.isBlank();
+	    if (!isNewDocument) {
+	        document.setAppDocId(Long.valueOf(appDocId));
+	    }
 	    Date date = new Date();
 	    document.setCreated(date);
 	    document.setUpdated(date);
@@ -2421,7 +2434,11 @@ List<ApplicationDocument> sortedActiveDocuments = applicationDocument.stream()
 	        document.setFileName(fileName);
 	    }
 
-	    applicationDocumentServiceServ.updateApplicationDocument(document);
+	    if (isNewDocument) {
+	        applicationDocumentServiceServ.addApplicationDocument(document);
+	    } else {
+	        applicationDocumentServiceServ.updateApplicationDocument(document);
+	    }
 	    
 	}
 
@@ -2800,6 +2817,10 @@ List<ApplicationDocument> sortedActiveDocuments = applicationDocument.stream()
 	    // 3️⃣ any leftover docs in existingDocs were NOT in the request → mark Inactive
 	    System.out.println("\nMarking absent documents as Inactive:");
 	    existingDocs.values().forEach(d -> {
+	        // Uploaded on the last step of a renewal, so it is never part of this request
+	        if (RenewalWindowGuard.isActiveDelayDocument(d)) {
+	            return;
+	        }
 	        System.out.println("Marking doc ID " + d.getAppDocId() + " inactive.");
 	        d.setStatus("Inactive");
 	        d.setUpdated(new Date());
@@ -2981,6 +3002,14 @@ List<ApplicationDocument> sortedActiveDocuments = applicationDocument.stream()
 	        for (AppUndertakingDTO appUndertakingDTO : appUndertakingDTOList) {
 	            IntentApplication requestedApp = appUndertakingDTO.getUserName() == null ? null
 	                    : intentAppServ.findIntentAppById(appUndertakingDTO.getUserName());
+	            // An issued license means this is a renewal: the renewal window decides, not the workflow step
+	            if (requestedApp != null && ApplicationStatusUtil.isLicenseIssued(requestedApp.getApplicationStatus())) {
+	                ResponseEntity<String> blocked = renewalWindowGuard.blockIfCannotSubmit(requestedApp);
+	                if (blocked != null) {
+	                    return blocked;
+	                }
+	                continue;
+	            }
 	            if (requestedApp != null && !licenseAcquisitionWorkflowService
 	                    .buildWorkflow(requestedApp, "APPLICANT").getAllowedActions().contains("EDIT_FORM")) {
 	                return new ResponseEntity<>("This application has already been submitted and cannot be edited now.",
@@ -3851,6 +3880,7 @@ List<ApplicationDocument> sortedActiveDocuments = applicationDocument.stream()
 		@PostMapping(IndividualApplicationFormAPIs.GET_PAYMENT_VERIFICATION_FORM)
 		public ResponseEntity<?> getPaymentVarificationApplicationForm(@ModelAttribute PaymentVerificationDTO paymentVerificationDTO) {
 		    try {
+		        String officer = ccaOfficerClient.requireOfficer();
 		      
 		    	System.out.println(paymentVerificationDTO);
 		        Long decryptedIntentId = Long.valueOf(paymentVerificationDTO.getIntentAppId());
@@ -3873,7 +3903,7 @@ List<ApplicationDocument> sortedActiveDocuments = applicationDocument.stream()
 		        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd"); 
 	            Date parsedDate = dateFormat.parse(paymentVerificationDTO.getSelectedDate());
 	            paymentVerification.setDateOfPayment(parsedDate);
-	            paymentVerification.setVerifiedBy(paymentVerificationDTO.getUserName());
+	            paymentVerification.setVerifiedBy(officer);
 	            paymentVerification.setStatus("Active");
 		        Optional<PaymentVerification>optional=iPaymentVerficationService.addPaymentProof(paymentVerification);
 		        // Officer approval hands the fresh application to the review committee.
@@ -3883,7 +3913,7 @@ List<ApplicationDocument> sortedActiveDocuments = applicationDocument.stream()
 		        
 		        ApplicationTimeLine obj1 = new ApplicationTimeLine();
 				obj1.setApplicationStatus(ApplicationStatusUtil.UNDER_REVIEW);
-				obj1.setInitiatedBy(EncryptionUtil.encrypt(paymentVerificationDTO.getUserName()));
+				obj1.setInitiatedBy(EncryptionUtil.encrypt(officer));
 				obj1.setIntentAppId(intentApplication);
 				
 				appTimeLineServ.addApplicationTimeLine(obj1);
@@ -3894,6 +3924,8 @@ List<ApplicationDocument> sortedActiveDocuments = applicationDocument.stream()
 
 		        return ResponseEntity.ok("Payment Verfication upload successfully.");
 		        
+		    } catch (org.springframework.web.server.ResponseStatusException e) {
+		        return ResponseEntity.status(e.getStatusCode()).body(e.getReason());
 		    } catch (NumberFormatException e) {
 		        return ResponseEntity.badRequest().body("Invalid Intent ID format.");
 		    } catch (Exception e) {

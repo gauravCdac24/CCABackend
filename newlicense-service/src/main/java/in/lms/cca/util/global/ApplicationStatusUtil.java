@@ -6,6 +6,8 @@ public final class ApplicationStatusUtil {
 	public static final String SUBMITTED = "Submitted";
 	public static final String FEE_PAYMENT = "Fee Payment";
 	public static final String PAYMENT_PROOF_RECEIVED = "PaymentProof Recieved";
+	/** Timeline entry only: the application itself goes back to FEE_PAYMENT. */
+	public static final String PAYMENT_PROOF_REJECTED = "Payment Proof Rejected";
 	public static final String EDIT_UPON_REVIEW = "Edit_Upon_Review";
 	public static final String EDIT_UPON_REVIEW_SPACED = "Edit Upon Review";
 	public static final String UNDER_REVIEW = "underReview";

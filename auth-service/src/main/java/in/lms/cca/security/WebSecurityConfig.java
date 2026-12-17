@@ -96,6 +96,9 @@ public class WebSecurityConfig {
 							"/auth-service/change-licensee-role-to-exlicensee"
 					).hasAnyRole("ADMIN", "CCA", "CCA_OFFICER")
 
+					// Approval and rejection of payment proofs
+					.requestMatchers("/auth-service/check-cca-officer").hasRole("CCA_OFFICER")
+
 					// Everything else (accounts, role assignment, user lists) is for the admin.
 					// New endpoints stay closed until they are listed above.
 					.anyRequest().hasRole("ADMIN")

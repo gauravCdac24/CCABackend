@@ -1944,7 +1944,7 @@ public class ApplicationReviewController {
 		        intentApp.setApplicationStatus("pending");
 		        intentAppServ.updateIntentApp(intentApp);
 
-		        return ResponseEntity.ok("CCA Data Saved Successfully");
+		        return ResponseEntity.ok("CCA Reviewed Application Successfully.");
 		    }
 			
 			@PostMapping(ApplicationReviewAPIs.CCA_APPROVED_DATA)
@@ -1982,7 +1982,7 @@ public class ApplicationReviewController {
 		        intentAppServ.updateIntentApp(intentApp);
 		        sendApplicationRejectionSmsIfNeeded(intentApp);
 
-		        return ResponseEntity.ok("CCA Data Saved Successfully");
+		        return ResponseEntity.ok("CCA Reviewed Application Successfully.");
 		    }
 	
 			
@@ -2086,7 +2086,7 @@ public class ApplicationReviewController {
 			        intentAppServ.updateIntentApp(intentApp);
 			        sendRecommendationForAuditSmsIfNeeded(intentApp);
 			        sendApplicationRejectionSmsIfNeeded(intentApp);
-			        return ResponseEntity.ok("CCA Data Saved Successfully");
+			        return ResponseEntity.ok("CCA Reviewed Application Successfully.");
 			    } catch (Exception e) {
 			        e.printStackTrace();
 			        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)

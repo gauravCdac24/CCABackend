@@ -39,6 +39,10 @@ public class PaymentProof extends AbstractTimestampEntity {
     @Column(name = "status", length = 8)
     private String status;
 
+    /** Why the CCA officer rejected this proof. Only set when the status is "Rejected". */
+    @Column(name = "rejection_reason", length = 500)
+    private String rejectionReason;
+
     @Column(name = "created_by", length = 74)
     private String createdBy;
 
@@ -101,6 +105,14 @@ public class PaymentProof extends AbstractTimestampEntity {
 
 	public void setStatus(String status) {
 		this.status = status;
+	}
+
+	public String getRejectionReason() {
+		return rejectionReason;
+	}
+
+	public void setRejectionReason(String rejectionReason) {
+		this.rejectionReason = rejectionReason;
 	}
 
 	public String getCreatedBy() {

@@ -4160,7 +4160,7 @@ public class AnnexureController {
 				amain.setUpdated(new Date());
 				annexServ.addAnnexureMain(amain);
 			}
-			return new ResponseEntity<>("Annexure Main was successful updated.", HttpStatus.OK);
+			return new ResponseEntity<>("Annexure A2 Auditor Verification Successful.", HttpStatus.OK);
 		} catch (Exception e) {
 			return new ResponseEntity<>("Annexure deactivation was unsuccessful. Please try again.",
 					HttpStatus.BAD_REQUEST);

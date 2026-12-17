@@ -26,6 +26,7 @@ public class IndividualApplicationFormAPIs {
 	public static final String VIEW_FILE = "view-the-file";
 	public static final String GET_APPLICATION_DETAILS_FORM_BY_USERNAME = "/get-application-details-by-username";
 	public static final String ADD_INDIVIDUAL_DECLARIZATION__FORM2 = "/add-individual-declarization-form";
+	public static final String UPLOAD_DELAY_OF_RENEWAL_DOCUMENT = "/upload-delay-of-renewal-document";
 	public static final String GET_ALL_INTENT_DETAILS = "/get-all-intent-details";
 	public static final String APPLICATION_FORM_GENERATE_FOR_INDIVIDUAL = "/generate-individual-application-form-pdf";
 	public static final String GET_ALL_ACTIVE_APPLOCATION = "/get-all-active-applocation";
@@ -35,6 +36,8 @@ public class IndividualApplicationFormAPIs {
 	public static final String GET_PAYMENT_PROOF_FORM = "/get-payment-proof-form";
 	public static final String GET_ALL_PAYMENT_PROOF = "/get-all-payment-proof";
 	public static final String GET_PAYMENT_VERIFICATION_FORM ="/get-all-payment-verification";
+	public static final String REJECT_PAYMENT_PROOF = "/reject-payment-proof";
+	public static final String GET_PAYMENT_REJECTION = "/get-payment-rejection";
 	public static final String GET_ALL_PAYMENT_PROOF_BY_INTENT_ID = "/get-payment-verification-by-intent-id";
 
 	

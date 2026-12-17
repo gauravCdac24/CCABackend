@@ -224,6 +224,12 @@ public class AuditAgencySelectionController {
 	        return new ResponseEntity<>(agencySelectionEntities, HttpStatus.OK);
 	    }
 
+	  // Encrypted usernames can contain "/", which breaks a path variable, so clients should send a query parameter
+	  @GetMapping(AuditAgencySelectionAPIs.GET_ALL_DATA_BY_USERNAME_PARAM)
+	  public ResponseEntity<?> getAllDetailsByUserNameParam(@RequestParam("userId") String userId) {
+	      return getAllDetailsByUserName(userId);
+	  }
+
 	  @GetMapping(AuditAgencySelectionAPIs.GET_ALL_DATA_BY_USERNAME)
 	  public ResponseEntity<?> getAllDetailsByUserName(@PathVariable String userId) {
 	      try {
