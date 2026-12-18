@@ -90,6 +90,11 @@ public class LicenseeAuditServiceImpl implements LicenseeAuditservice {
 		}
 		schedule.setStatus(status.trim());
 		schedule.setUpdated(new Date());
+		// The auditor's verified report going to the licensee is the audit submission.
+		if (Constant.STATUS_PENDING_LICENSEE_ESIGN.equalsIgnoreCase(status.trim())
+				&& schedule.getDateOfSubmission() == null) {
+			schedule.setDateOfSubmission(new Date());
+		}
 		return Optional.of(licenseeAuditRepository.save(schedule));
 	}
 
@@ -129,6 +134,15 @@ public class LicenseeAuditServiceImpl implements LicenseeAuditservice {
 					.orElse(schedules.get(0));
 		}
 		return updateScheduleStatus(schedule.getAuditScheduleId(), status);
+	}
+
+	@Override
+	public Optional<AnnualAuditScheduleEntity> recordAuditorReportEsign(Long auditScheduleId, String signedDocumentId) {
+		return licenseeAuditRepository.findById(auditScheduleId).map(schedule -> {
+			schedule.setAuditorReportSignedDocId(signedDocumentId);
+			schedule.setUpdated(new Date());
+			return licenseeAuditRepository.save(schedule);
+		});
 	}
 
 	@Override

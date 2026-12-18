@@ -42,6 +42,13 @@ public class AnnualAuditDecisionService {
 		LicenseeAuditEntity audit = requireAudit(userName);
 		AnnualAuditScheduleEntity schedule = requireSchedule(audit, Constant.STATUS_REVIEW_NC_REPORT);
 		saveCommitteeRemarks(audit, remarks, COMMITTEE_APPROVAL);
+		changeStatus(schedule, Constant.STATUS_PENDING_CCA_APPROVAL);
+	}
+
+	/** CCA's final approval after the Review Committee: the annual audit is granted. */
+	@Transactional
+	public void approveByCca(String userName) {
+		AnnualAuditScheduleEntity schedule = requireSchedule(requireAudit(userName), Constant.STATUS_PENDING_CCA_APPROVAL);
 		schedule.setDateOfCompletion(new Date());
 		changeStatus(schedule, Constant.STATUS_COMPLETED);
 	}
@@ -68,7 +75,10 @@ public class AnnualAuditDecisionService {
 	@Transactional
 	public void sendBackByCca(String userName) {
 		LicenseeAuditEntity audit = requireAudit(userName);
-		AnnualAuditScheduleEntity schedule = requireSchedule(audit, Constant.STATUS_SEND_TO_REJECTION);
+		AnnualAuditScheduleEntity schedule = audit.getAuditScheduleId() != null
+				&& Constant.STATUS_PENDING_CCA_APPROVAL.equalsIgnoreCase(audit.getAuditScheduleId().getStatus())
+						? requireSchedule(audit, Constant.STATUS_PENDING_CCA_APPROVAL)
+						: requireSchedule(audit, Constant.STATUS_SEND_TO_REJECTION);
 		for (AuditShortComingsEntity record : shortComingsRepository.findByAuditsId(audit.getLicenseeAuditId())) {
 			if (!COMMITTEE_APPROVAL.equals(record.getShortcomings())) {
 				record.setShortcomings(CCA_RESET);

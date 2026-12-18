@@ -48,6 +48,7 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 	public static final String STEP_LICENSEE_ESIGN = "LICENSEE_ESIGN";
 	public static final String STEP_REVIEW = "REVIEW_COMMITTEE";
 	public static final String STEP_CCA_REJECTION = "CCA_REJECTION";
+	public static final String STEP_CCA_APPROVAL = "CCA_APPROVAL";
 	public static final String STEP_COMPLETED = "COMPLETED";
 	public static final String STEP_REJECTED = "REJECTED";
 
@@ -87,9 +88,12 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 	public Long resolveActiveScheduleId(String userName) {
 		List<AnnualAuditScheduleEntity> schedules =
 				licenseeAuditservice.getStartedAnnualAuditDetailsByUsername(userName);
+		// Same start date: the schedule created first is worked on first.
 		schedules.sort(Comparator.comparing(
 				AnnualAuditScheduleEntity::getScheduleStartDate,
-				Comparator.nullsLast(Comparator.naturalOrder())));
+				Comparator.nullsLast(Comparator.naturalOrder()))
+				.thenComparing(AnnualAuditScheduleEntity::getAuditScheduleId,
+						Comparator.nullsLast(Comparator.naturalOrder())));
 		Date today = stripTime(new Date());
 		for (AnnualAuditScheduleEntity schedule : schedules) {
 			if (!isScheduleCompleted(schedule) && !isScheduleRejected(schedule)
@@ -226,6 +230,9 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 		if (scheduleStatus.isSentForRejection()) {
 			return STEP_CCA_REJECTION;
 		}
+		if (scheduleStatus.isPendingCcaApproval()) {
+			return STEP_CCA_APPROVAL;
+		}
 		if (scheduleStatus.isNcActionTaken()) {
 			return STEP_NC_VERIFICATION;
 		}
@@ -345,6 +352,10 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 			return Constant.STATUS_REVIEW_NC_REPORT.equalsIgnoreCase(status);
 		}
 
+		boolean isPendingCcaApproval() {
+			return Constant.STATUS_PENDING_CCA_APPROVAL.equalsIgnoreCase(status);
+		}
+
 		boolean isSentForRejection() {
 			return Constant.STATUS_SEND_TO_REJECTION.equalsIgnoreCase(status);
 		}
@@ -378,6 +389,8 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 			return Constant.STATUS_REVIEW_NC_REPORT;
 		case STEP_CCA_REJECTION:
 			return Constant.STATUS_SEND_TO_REJECTION;
+		case STEP_CCA_APPROVAL:
+			return Constant.STATUS_PENDING_CCA_APPROVAL;
 		case STEP_COMPLETED:
 			return Constant.STATUS_COMPLETED;
 		default:
@@ -430,7 +443,8 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 		if (Constant.STATUS_REVIEW_NC_REPORT.equalsIgnoreCase(status)) {
 			return 8;
 		}
-		if (Constant.STATUS_SEND_TO_REJECTION.equalsIgnoreCase(status)) {
+		if (Constant.STATUS_SEND_TO_REJECTION.equalsIgnoreCase(status)
+				|| Constant.STATUS_PENDING_CCA_APPROVAL.equalsIgnoreCase(status)) {
 			return 9;
 		}
 		if (Constant.STATUS_COMPLETED.equalsIgnoreCase(status)
@@ -540,6 +554,11 @@ public class AnnualAuditWorkflowServiceImpl implements AnnualAuditWorkflowServic
 	private void addCcaActions(List<String> actions, String currentStep, Long auditScheduleId) {
 		if (STEP_CCA_REJECTION.equals(currentStep)) {
 			actions.add("REVIEW_REJECTION");
+			actions.add("VIEW");
+			return;
+		}
+		if (STEP_CCA_APPROVAL.equals(currentStep)) {
+			actions.add("FINAL_APPROVAL");
 			actions.add("VIEW");
 			return;
 		}

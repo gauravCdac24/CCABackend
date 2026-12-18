@@ -57,6 +57,18 @@ public class AnnualAuditScheduleEntity extends AbstractTimestampEntity{
 	    @Column(name = "acceptance_letter_file", length = 150)
 	    private String acceptanceLetterFile;
 
+	    /** The audit report as most recently eSigned by an auditor; each next auditor signs this copy. */
+	    @Column(name = "auditor_report_signed_doc_id", length = 100)
+	    private String auditorReportSignedDocId;
+
+		public String getAuditorReportSignedDocId() {
+			return auditorReportSignedDocId;
+		}
+
+		public void setAuditorReportSignedDocId(String auditorReportSignedDocId) {
+			this.auditorReportSignedDocId = auditorReportSignedDocId;
+		}
+
 	    @Column(name = "created_by",length = 74)
 	    private String createdBy;
 

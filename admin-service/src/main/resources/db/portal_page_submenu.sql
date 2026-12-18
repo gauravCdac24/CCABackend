@@ -3,6 +3,7 @@
 --   /licensee/licenseedashboard/ldscissued, lesignissued, lasplist  (cards of the licensee dashboard)
 --   /exlicensee/dashboard/ldscissued, lesignissued, lasplist       (the same cards for an ex-licensee)
 --   /cca/uploadannualundertakings/annualauditrejection              (rejection of an annual audit)
+--   /cca/uploadannualundertakings/annualauditfinalapproval         (CCA's final approval of an annual audit)
 -- Safe to run more than once. Rows are added only when missing.
 
 INSERT INTO admin_user_management.sub_menu_internal_master (
@@ -37,7 +38,8 @@ JOIN (
         ('exlicensee', 'dashboard', 'Digital Signature Certificate Issued', 'ldscissued'),
         ('exlicensee', 'dashboard', 'eSign Issued', 'lesignissued'),
         ('exlicensee', 'dashboard', 'Application Service Provider', 'lasplist'),
-        ('cca', 'uploadannualundertakings', 'Annual Audit Rejection', 'annualauditrejection')
+        ('cca', 'uploadannualundertakings', 'Annual Audit Rejection', 'annualauditrejection'),
+        ('cca', 'uploadannualundertakings', 'Annual Audit Final Approval', 'annualauditfinalapproval')
 ) AS seed(role_path, submenu_path, internal_name, internal_path)
     ON LOWER(TRIM(COALESCE(r.path, ''))) = seed.role_path
    AND sm.submenu_path = seed.submenu_path

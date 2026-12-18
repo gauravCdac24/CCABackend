@@ -846,16 +846,16 @@ public class DashoboardController {
 			List<TotalDSCeSignIssuedResponse> response = new ArrayList<>();
 			
 			
-			for(ClientLicenseDetailsDTO e: ccalist) {
+			for(ClientLicenseDetailsDTO e: dscReportCAs(ccalist, dsceSignIssued)) {
 				
 				long totalDSCIssued  = dsceSignIssued.stream()
-										.filter(ca->ca.getCaUsername().equals(e.getUserName()))
-										.mapToLong(ca->Long.parseLong(ca.getDscIssued()))
+										.filter(ca->java.util.Objects.equals(ca.getCaUsername(), e.getUserName()))
+										.mapToLong(ca->parseIssuedCount(ca.getDscIssued()))
 										.sum();
 											
 				long totaleSignIssued = dsceSignIssued.stream()
-										.filter(ca->ca.getCaUsername().equals(e.getUserName()))
-										.mapToLong(ca->Long.parseLong(ca.geteSignIssued()))
+										.filter(ca->java.util.Objects.equals(ca.getCaUsername(), e.getUserName()))
+										.mapToLong(ca->parseIssuedCount(ca.geteSignIssued()))
 										.sum();
 				
 				
@@ -1327,16 +1327,16 @@ public class DashoboardController {
 			List<TotalDSCeSignIssuedResponse> response = new ArrayList<>();
 			
 			
-			for(ClientLicenseDetailsDTO e: ccalist) {
+			for(ClientLicenseDetailsDTO e: dscReportCAs(ccalist, dsceSignIssued)) {
 				
 				long totalDSCIssued  = dsceSignIssued.stream()
-										.filter(ca->ca.getCaUsername().equals(e.getUserName()))
-										.mapToLong(ca->Long.parseLong(ca.getDscIssued()))
+										.filter(ca->java.util.Objects.equals(ca.getCaUsername(), e.getUserName()))
+										.mapToLong(ca->parseIssuedCount(ca.getDscIssued()))
 										.sum();
 											
 				long totaleSignIssued = dsceSignIssued.stream()
-										.filter(ca->ca.getCaUsername().equals(e.getUserName()))
-										.mapToLong(ca->Long.parseLong(ca.geteSignIssued()))
+										.filter(ca->java.util.Objects.equals(ca.getCaUsername(), e.getUserName()))
+										.mapToLong(ca->parseIssuedCount(ca.geteSignIssued()))
 										.sum();
 				
 				
@@ -1371,15 +1371,15 @@ public class DashoboardController {
 
 	        List<TotalDSCeSignIssuedResponse> response = new ArrayList<>();
 
-	        for (ClientLicenseDetailsDTO e : ccalist) {
+	        for (ClientLicenseDetailsDTO e : dscReportCAs(ccalist, dsceSignIssued)) {
 	            long totalDSCIssued = dsceSignIssued.stream()
-	                .filter(ca -> ca.getCaUsername().equals(e.getUserName()))
-	                .mapToLong(ca -> Long.parseLong(ca.getDscIssued()))
+	                .filter(ca -> java.util.Objects.equals(ca.getCaUsername(), e.getUserName()))
+	                .mapToLong(ca -> parseIssuedCount(ca.getDscIssued()))
 	                .sum();
 
 	            long totaleSignIssued = dsceSignIssued.stream()
-	                .filter(ca -> ca.getCaUsername().equals(e.getUserName()))
-	                .mapToLong(ca -> Long.parseLong(ca.geteSignIssued()))
+	                .filter(ca -> java.util.Objects.equals(ca.getCaUsername(), e.getUserName()))
+	                .mapToLong(ca -> parseIssuedCount(ca.geteSignIssued()))
 	                .sum();
 
 	            TotalDSCeSignIssuedResponse r = new TotalDSCeSignIssuedResponse();
@@ -1472,16 +1472,16 @@ public class DashoboardController {
 			List<TotalDSCeSignIssuedResponse> response = new ArrayList<>();
 			
 			
-			for(ClientLicenseDetailsDTO e: ccalist) {
+			for(ClientLicenseDetailsDTO e: dscReportCAs(ccalist, dsceSignIssued)) {
 				
 				long totalDSCIssued  = dsceSignIssued.stream()
-										.filter(ca->ca.getCaUsername().equals(e.getUserName()))
-										.mapToLong(ca->Long.parseLong(ca.getDscIssued()))
+										.filter(ca->java.util.Objects.equals(ca.getCaUsername(), e.getUserName()))
+										.mapToLong(ca->parseIssuedCount(ca.getDscIssued()))
 										.sum();
 											
 				long totaleSignIssued = dsceSignIssued.stream()
-										.filter(ca->ca.getCaUsername().equals(e.getUserName()))
-										.mapToLong(ca->Long.parseLong(ca.geteSignIssued()))
+										.filter(ca->java.util.Objects.equals(ca.getCaUsername(), e.getUserName()))
+										.mapToLong(ca->parseIssuedCount(ca.geteSignIssued()))
 										.sum();
 				
 				
@@ -1516,15 +1516,15 @@ public class DashoboardController {
 
 	        List<TotalDSCeSignIssuedResponse> response = new ArrayList<>();
 
-	        for (ClientLicenseDetailsDTO e : ccalist) {
+	        for (ClientLicenseDetailsDTO e : dscReportCAs(ccalist, dsceSignIssued)) {
 	            long totalDSCIssued = dsceSignIssued.stream()
-	                .filter(ca -> ca.getCaUsername().equals(e.getUserName()))
-	                .mapToLong(ca -> Long.parseLong(ca.getDscIssued()))
+	                .filter(ca -> java.util.Objects.equals(ca.getCaUsername(), e.getUserName()))
+	                .mapToLong(ca -> parseIssuedCount(ca.getDscIssued()))
 	                .sum();
 
 	            long totaleSignIssued = dsceSignIssued.stream()
-	                .filter(ca -> ca.getCaUsername().equals(e.getUserName()))
-	                .mapToLong(ca -> Long.parseLong(ca.geteSignIssued()))
+	                .filter(ca -> java.util.Objects.equals(ca.getCaUsername(), e.getUserName()))
+	                .mapToLong(ca -> parseIssuedCount(ca.geteSignIssued()))
 	                .sum();
 
 	            TotalDSCeSignIssuedResponse r = new TotalDSCeSignIssuedResponse();
@@ -1642,16 +1642,16 @@ public class DashoboardController {
 			List<TotalDSCeSignIssuedResponse> response = new ArrayList<>();
 			
 			
-			for(ClientLicenseDetailsDTO e: ccalist) {
+			for(ClientLicenseDetailsDTO e: dscReportCAs(ccalist, dsceSignIssued)) {
 				
 				long totalDSCIssued  = dsceSignIssued.stream()
-										.filter(ca->ca.getCaUsername().equals(e.getUserName()))
-										.mapToLong(ca->Long.parseLong(ca.getDscIssued()))
+										.filter(ca->java.util.Objects.equals(ca.getCaUsername(), e.getUserName()))
+										.mapToLong(ca->parseIssuedCount(ca.getDscIssued()))
 										.sum();
 											
 				long totaleSignIssued = dsceSignIssued.stream()
-										.filter(ca->ca.getCaUsername().equals(e.getUserName()))
-										.mapToLong(ca->Long.parseLong(ca.geteSignIssued()))
+										.filter(ca->java.util.Objects.equals(ca.getCaUsername(), e.getUserName()))
+										.mapToLong(ca->parseIssuedCount(ca.geteSignIssued()))
 										.sum();
 				
 				
@@ -1716,15 +1716,15 @@ public class DashoboardController {
 
 	        List<TotalDSCeSignIssuedResponse> response = new ArrayList<>();
 
-	        for (ClientLicenseDetailsDTO e : ccalist) {
+	        for (ClientLicenseDetailsDTO e : dscReportCAs(ccalist, dsceSignIssued)) {
 	            long totalDSCIssued = dsceSignIssued.stream()
-	                .filter(ca -> ca.getCaUsername().equals(e.getUserName()))
-	                .mapToLong(ca -> Long.parseLong(ca.getDscIssued()))
+	                .filter(ca -> java.util.Objects.equals(ca.getCaUsername(), e.getUserName()))
+	                .mapToLong(ca -> parseIssuedCount(ca.getDscIssued()))
 	                .sum();
 
 	            long totaleSignIssued = dsceSignIssued.stream()
-	                .filter(ca -> ca.getCaUsername().equals(e.getUserName()))
-	                .mapToLong(ca -> Long.parseLong(ca.geteSignIssued()))
+	                .filter(ca -> java.util.Objects.equals(ca.getCaUsername(), e.getUserName()))
+	                .mapToLong(ca -> parseIssuedCount(ca.geteSignIssued()))
 	                .sum();
 
 	            TotalDSCeSignIssuedResponse r = new TotalDSCeSignIssuedResponse();
@@ -1846,13 +1846,13 @@ public class DashoboardController {
 	        for (StateDTO e : stateList) {
 	           
 	            long totalDSCIssued = dsceSignIssued.stream()
-	                    .filter(ca -> ca.getStateId().equals(EncryptionUtil.encrypt(e.getStateId().toString())))
-	                    .mapToLong(ca -> Long.parseLong(ca.getDscIssued()))
+	                    .filter(ca -> e.getStateId() != null && EncryptionUtil.encrypt(e.getStateId().toString()).equals(ca.getStateId()))
+	                    .mapToLong(ca -> parseIssuedCount(ca.getDscIssued()))
 	                    .sum();
 
 	            long totaleSignIssued = dsceSignIssued.stream()
-	                    .filter(ca -> ca.getStateId().equals(EncryptionUtil.encrypt(e.getStateId().toString())))
-	                    .mapToLong(ca -> Long.parseLong(ca.geteSignIssued()))
+	                    .filter(ca -> e.getStateId() != null && EncryptionUtil.encrypt(e.getStateId().toString()).equals(ca.getStateId()))
+	                    .mapToLong(ca -> parseIssuedCount(ca.geteSignIssued()))
 	                    .sum();
 
 	            
@@ -1920,13 +1920,13 @@ public class DashoboardController {
 		        for (StateDTO e : stateList) {
 		           
 		            long totalDSCIssued = dsceSignIssued.stream()
-		                    .filter(ca -> ca.getStateId().equals(EncryptionUtil.encrypt(e.getStateId().toString())))
-		                    .mapToLong(ca -> Long.parseLong(ca.getDscIssued()))
+		                    .filter(ca -> e.getStateId() != null && EncryptionUtil.encrypt(e.getStateId().toString()).equals(ca.getStateId()))
+		                    .mapToLong(ca -> parseIssuedCount(ca.getDscIssued()))
 		                    .sum();
 
 		            long totaleSignIssued = dsceSignIssued.stream()
-		                    .filter(ca -> ca.getStateId().equals(EncryptionUtil.encrypt(e.getStateId().toString())))
-		                    .mapToLong(ca -> Long.parseLong(ca.geteSignIssued()))
+		                    .filter(ca -> e.getStateId() != null && EncryptionUtil.encrypt(e.getStateId().toString()).equals(ca.getStateId()))
+		                    .mapToLong(ca -> parseIssuedCount(ca.geteSignIssued()))
 		                    .sum();
 
 		            
@@ -2049,13 +2049,13 @@ public class DashoboardController {
 	        for (StateDTO e : stateList) {
 	           
 	            long totalDSCIssued = dsceSignIssued.stream()
-	                    .filter(ca -> ca.getStateId().equals(EncryptionUtil.encrypt(e.getStateId().toString())))
-	                    .mapToLong(ca -> Long.parseLong(ca.getDscIssued()))
+	                    .filter(ca -> e.getStateId() != null && EncryptionUtil.encrypt(e.getStateId().toString()).equals(ca.getStateId()))
+	                    .mapToLong(ca -> parseIssuedCount(ca.getDscIssued()))
 	                    .sum();
 
 	            long totaleSignIssued = dsceSignIssued.stream()
-	                    .filter(ca -> ca.getStateId().equals(EncryptionUtil.encrypt(e.getStateId().toString())))
-	                    .mapToLong(ca -> Long.parseLong(ca.geteSignIssued()))
+	                    .filter(ca -> e.getStateId() != null && EncryptionUtil.encrypt(e.getStateId().toString()).equals(ca.getStateId()))
+	                    .mapToLong(ca -> parseIssuedCount(ca.geteSignIssued()))
 	                    .sum();
 
 	            
@@ -2122,13 +2122,13 @@ public class DashoboardController {
 	        for (StateDTO e : stateList) {
 	           
 	            long totalDSCIssued = dsceSignIssued.stream()
-	                    .filter(ca -> ca.getStateId().equals(EncryptionUtil.encrypt(e.getStateId().toString())))
-	                    .mapToLong(ca -> Long.parseLong(ca.getDscIssued()))
+	                    .filter(ca -> e.getStateId() != null && EncryptionUtil.encrypt(e.getStateId().toString()).equals(ca.getStateId()))
+	                    .mapToLong(ca -> parseIssuedCount(ca.getDscIssued()))
 	                    .sum();
 
 	            long totaleSignIssued = dsceSignIssued.stream()
-	                    .filter(ca -> ca.getStateId().equals(EncryptionUtil.encrypt(e.getStateId().toString())))
-	                    .mapToLong(ca -> Long.parseLong(ca.geteSignIssued()))
+	                    .filter(ca -> e.getStateId() != null && EncryptionUtil.encrypt(e.getStateId().toString()).equals(ca.getStateId()))
+	                    .mapToLong(ca -> parseIssuedCount(ca.geteSignIssued()))
 	                    .sum();
 
 	            
@@ -2218,8 +2218,8 @@ public class DashoboardController {
 		List<ClientLicenseDetailsDTO> ccalist = clientServ.getAllLicenseDetails();
 		
 		ccalist = ccalist.stream()
-			    .sorted(Comparator.comparing(ClientLicenseDetailsDTO::getUserName, Comparator.reverseOrder())
-			        .thenComparing(ClientLicenseDetailsDTO::getIssueDate, Comparator.reverseOrder()))
+			    .sorted(Comparator.comparing(ClientLicenseDetailsDTO::getUserName, Comparator.nullsLast(Comparator.<String>reverseOrder()))
+			        .thenComparing(ClientLicenseDetailsDTO::getIssueDate, Comparator.nullsLast(Comparator.<Date>reverseOrder())))
 			    .collect(Collectors.toList());
 
 		
@@ -2231,7 +2231,7 @@ public class DashoboardController {
 		for(ClientLicenseDetailsDTO e: ccalist) {
 			
 			ESPDTO d = esplist.stream()
-					   .filter(esp->esp.getUserName().equals(e.getUserName()))
+					   .filter(esp->esp != null && java.util.Objects.equals(esp.getUserName(), e.getUserName()))
 					   .findFirst()
 					   .orElse(null);
 			
@@ -2241,7 +2241,7 @@ public class DashoboardController {
 			report.setLicenseExpiryDate(e.getExpiryDate());
 			report.setLicenseIssueDate(e.getIssueDate());
 			report.setLicenseeType("CA");
-			if(d != null && e.getStatus().equals("Active")) {
+			if(d != null && "Active".equals(e.getStatus())) {
 				report.setLicenseeType("ESP");
 				report.setEmpanelmentDate(d.getEmpanelmentDate());
 			}
@@ -2265,8 +2265,8 @@ public class DashoboardController {
 	    	List<ClientLicenseDetailsDTO> ccalist = clientServ.getAllLicenseDetails();
 			
 			ccalist = ccalist.stream()
-				    .sorted(Comparator.comparing(ClientLicenseDetailsDTO::getUserName, Comparator.reverseOrder())
-				        .thenComparing(ClientLicenseDetailsDTO::getIssueDate, Comparator.reverseOrder()))
+				    .sorted(Comparator.comparing(ClientLicenseDetailsDTO::getUserName, Comparator.nullsLast(Comparator.<String>reverseOrder()))
+				        .thenComparing(ClientLicenseDetailsDTO::getIssueDate, Comparator.nullsLast(Comparator.<Date>reverseOrder())))
 				    .collect(Collectors.toList());
 
 			
@@ -2278,7 +2278,7 @@ public class DashoboardController {
 			for(ClientLicenseDetailsDTO e: ccalist) {
 				
 				ESPDTO d = esplist.stream()
-						   .filter(esp->esp.getUserName().equals(e.getUserName()))
+						   .filter(esp->esp != null && java.util.Objects.equals(esp.getUserName(), e.getUserName()))
 						   .findFirst()
 						   .orElse(null);
 				
@@ -2288,7 +2288,7 @@ public class DashoboardController {
 				report.setLicenseExpiryDate(e.getExpiryDate());
 				report.setLicenseIssueDate(e.getIssueDate());
 				report.setLicenseeType("CA");
-				if(d != null && e.getStatus().equals("Active")) {
+				if(d != null && "Active".equals(e.getStatus())) {
 					report.setLicenseeType("ESP");
 					report.setEmpanelmentDate(d.getEmpanelmentDate());
 				}
@@ -2327,8 +2327,8 @@ public class DashoboardController {
 	                .append("<td>").append(serialNumber++).append(".</td>")
 	                .append("<td>").append(r.getLicenseeName()).append("</td>")
 	                .append("<td>").append(r.getLicenseeType()).append("</td>")
-	                .append("<td>").append(convertToLocalDate(r.getLicenseIssueDate()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))).append("</td>")
-	                .append("<td>").append(convertToLocalDate(r.getLicenseExpiryDate()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))).append("</td>")
+	                .append("<td>").append(auditDayText(r.getLicenseIssueDate())).append("</td>")
+	                .append("<td>").append(auditDayText(r.getLicenseExpiryDate())).append("</td>")
 	                .append("<td>").append(r.getEmpanelmentDate() != null ? 
 	                                        convertToLocalDate(r.getEmpanelmentDate()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) : "-")
 	                                .append("</td>")
@@ -2523,8 +2523,8 @@ public class DashoboardController {
 	                .append("<td>").append(r.getLicenseeName()).append("</td>")
 	                .append("<td>").append(r.getLicenseeType()).append("</td>")
 	                .append("<td>").append(r.getLicenseType()).append("</td>")
-	                .append("<td>").append(convertToLocalDate(r.getLicenseIssueDate()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))).append("</td>")
-	                .append("<td>").append(convertToLocalDate(r.getLicenseExpiryDate()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))).append("</td>")
+	                .append("<td>").append(auditDayText(r.getLicenseIssueDate())).append("</td>")
+	                .append("<td>").append(auditDayText(r.getLicenseExpiryDate())).append("</td>")
 	                .append("<td>").append(r.getEmpanelmentDate() != null ? 
 	                                        convertToLocalDate(r.getEmpanelmentDate()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) : "-")
 	                                .append("</td>")
@@ -2568,8 +2568,8 @@ public class DashoboardController {
 			
 		List<AnnualAuditScheduleDTO> auditlist = clientServ.getAllAnnualAuditSchedule()
 												.stream()
-												.sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName)
-											            .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate))
+												.sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName, Comparator.nullsLast(Comparator.naturalOrder()))
+											            .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate, Comparator.nullsLast(Comparator.naturalOrder())))
 											        .collect(Collectors.toList());
 		
 		
@@ -2578,12 +2578,12 @@ public class DashoboardController {
 		
 		
 		Map<String, String> userNameToLicenseeName = ccalist.stream()
-		        .collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName));
+		        .filter(l -> l.getUserName() != null && l.getLicenseName() != null).collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName, (a, b) -> a));
 
 		    
 		    List<AnnualAuditScheduleDTO> alist = auditlist.stream()
 		    
-		        .filter(audit -> audit.getActualStartDate() != null && audit.getActualStartDate().equals(audit.getScheduleStartDate()))
+		        .filter(audit -> auditDayCompare(audit.getActualStartDate(), audit.getScheduleStartDate()) != null && auditDayCompare(audit.getActualStartDate(), audit.getScheduleStartDate()) <= 0)
 		        
 		        .peek(audit -> {
 		            String licenseeName = userNameToLicenseeName.get(audit.getUserName());
@@ -2612,8 +2612,8 @@ public class DashoboardController {
 			
 		List<AnnualAuditScheduleDTO> auditlist = clientServ.getAllAnnualAuditSchedule()
 												.stream()
-												.sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName)
-											            .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate))
+												.sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName, Comparator.nullsLast(Comparator.naturalOrder()))
+											            .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate, Comparator.nullsLast(Comparator.naturalOrder())))
 											        .collect(Collectors.toList());
 		
 		
@@ -2622,12 +2622,12 @@ public class DashoboardController {
 		
 		
 		Map<String, String> userNameToLicenseeName = ccalist.stream()
-		        .collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName));
+		        .filter(l -> l.getUserName() != null && l.getLicenseName() != null).collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName, (a, b) -> a));
 
 		    
 		    List<AnnualAuditScheduleDTO> alist = auditlist.stream()
 		    
-		        .filter(audit ->  audit.getActualStartDate() != null && audit.getActualStartDate().equals(audit.getScheduleStartDate()))
+		        .filter(audit ->  auditDayCompare(audit.getActualStartDate(), audit.getScheduleStartDate()) != null && auditDayCompare(audit.getActualStartDate(), audit.getScheduleStartDate()) <= 0)
 		        
 		        .peek(audit -> {
 		            String licenseeName = userNameToLicenseeName.get(audit.getUserName());
@@ -2667,8 +2667,8 @@ public class DashoboardController {
 	            contentBuilder.append("<tr>")
 	                .append("<td>").append(serialNumber++).append(".</td>")
 	                .append("<td>").append(r.getUserName()).append("</td>")
-	                .append("<td>").append(convertToLocalDate(r.getScheduleStartDate()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))).append("</td>")
-	                .append("<td>").append(convertToLocalDate(r.getActualStartDate()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))).append("</td>")
+	                .append("<td>").append(auditDayText(r.getScheduleStartDate())).append("</td>")
+	                .append("<td>").append(auditDayText(r.getActualStartDate())).append("</td>")
 	                .append("</tr>");
 	        }
 
@@ -2710,8 +2710,8 @@ public class DashoboardController {
 		
 			List<AnnualAuditScheduleDTO> auditlist = clientServ.getAllAnnualAuditSchedule()
 					.stream()
-					.sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName)
-				            .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate))
+					.sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName, Comparator.nullsLast(Comparator.naturalOrder()))
+				            .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate, Comparator.nullsLast(Comparator.naturalOrder())))
 				        .collect(Collectors.toList());
 
 
@@ -2720,12 +2720,12 @@ public class DashoboardController {
 					
 					
 					Map<String, String> userNameToLicenseeName = ccalist.stream()
-					.collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName));
+					.filter(l -> l.getUserName() != null && l.getLicenseName() != null).collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName, (a, b) -> a));
 					
 					
 					List<AnnualAuditScheduleDTO> alist = auditlist.stream()
 					
-					.filter(audit -> audit.getActualStartDate() == null || audit.getScheduleStartDate().before(audit.getActualStartDate()))
+					.filter(audit -> audit.getScheduleStartDate() != null && (audit.getActualStartDate() == null || auditDayCompare(audit.getActualStartDate(), audit.getScheduleStartDate()) > 0))
 					
 					.peek(audit -> {
 					String licenseeName = userNameToLicenseeName.get(audit.getUserName());
@@ -2751,8 +2751,8 @@ public class DashoboardController {
 		
 			List<AnnualAuditScheduleDTO> auditlist = clientServ.getAllAnnualAuditSchedule()
 					.stream()
-					.sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName)
-				            .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate))
+					.sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName, Comparator.nullsLast(Comparator.naturalOrder()))
+				            .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate, Comparator.nullsLast(Comparator.naturalOrder())))
 				        .collect(Collectors.toList());
 
 
@@ -2761,12 +2761,12 @@ public class DashoboardController {
 					
 					
 					Map<String, String> userNameToLicenseeName = ccalist.stream()
-					.collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName));
+					.filter(l -> l.getUserName() != null && l.getLicenseName() != null).collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName, (a, b) -> a));
 					
 					
 					List<AnnualAuditScheduleDTO> alist = auditlist.stream()
 					
-					.filter(audit -> audit.getActualStartDate() == null || audit.getScheduleStartDate().before(audit.getActualStartDate()))
+					.filter(audit -> audit.getScheduleStartDate() != null && (audit.getActualStartDate() == null || auditDayCompare(audit.getActualStartDate(), audit.getScheduleStartDate()) > 0))
 					
 					.peek(audit -> {
 					String licenseeName = userNameToLicenseeName.get(audit.getUserName());
@@ -2804,9 +2804,9 @@ public class DashoboardController {
 			            contentBuilder.append("<tr>")
 			                .append("<td>").append(serialNumber++).append(".</td>")
 			                .append("<td>").append(r.getUserName()).append("</td>")
-			                .append("<td>").append(convertToLocalDate(r.getScheduleStartDate()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))).append("</td>")
+			                .append("<td>").append(auditDayText(r.getScheduleStartDate())).append("</td>")
 			                .append("<td>").append(r.getActualStartDate() != null ? "Yes": "No").append("</td>")
-			                .append("<td>").append((r.getActualStartDate() != null? convertToLocalDate(r.getActualStartDate()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy")): "-")).append("</td>")
+			                .append("<td>").append((r.getActualStartDate() != null? auditDayText(r.getActualStartDate()): "-")).append("</td>")
 			                .append("</tr>");
 			        }
 
@@ -2849,8 +2849,8 @@ public class DashoboardController {
 			
 			List<AnnualAuditScheduleDTO> auditlist = clientServ.getAllAnnualAuditSchedule()
 					.stream()
-					.sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName)
-				            .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate))
+					.sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName, Comparator.nullsLast(Comparator.naturalOrder()))
+				            .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate, Comparator.nullsLast(Comparator.naturalOrder())))
 				        .collect(Collectors.toList());
 
 
@@ -2859,12 +2859,12 @@ public class DashoboardController {
 				
 				
 				Map<String, String> userNameToLicenseeName = ccalist.stream()
-				.collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName));
+				.filter(l -> l.getUserName() != null && l.getLicenseName() != null).collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName, (a, b) -> a));
 				
 				
 				List<AnnualAuditScheduleDTO> alist = auditlist.stream()
 				
-				.filter(audit -> audit.getScheduleSubmissionDate() != null && audit.getScheduleSubmissionDate().equals(audit.getDateOfSubmission()))
+				.filter(audit -> auditDayCompare(audit.getDateOfSubmission(), audit.getScheduleSubmissionDate()) != null && auditDayCompare(audit.getDateOfSubmission(), audit.getScheduleSubmissionDate()) <= 0)
 				
 				.peek(audit -> {
 				String licenseeName = userNameToLicenseeName.get(audit.getUserName());
@@ -2895,8 +2895,8 @@ public class DashoboardController {
 			
 			List<AnnualAuditScheduleDTO> auditlist = clientServ.getAllAnnualAuditSchedule()
 					.stream()
-					.sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName)
-				            .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate))
+					.sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName, Comparator.nullsLast(Comparator.naturalOrder()))
+				            .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate, Comparator.nullsLast(Comparator.naturalOrder())))
 				        .collect(Collectors.toList());
 
 
@@ -2905,12 +2905,12 @@ public class DashoboardController {
 				
 				
 				Map<String, String> userNameToLicenseeName = ccalist.stream()
-				.collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName));
+				.filter(l -> l.getUserName() != null && l.getLicenseName() != null).collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName, (a, b) -> a));
 				
 				
 				List<AnnualAuditScheduleDTO> alist = auditlist.stream()
 				
-				.filter(audit -> audit.getScheduleSubmissionDate() != null && audit.getScheduleSubmissionDate().equals(audit.getDateOfSubmission()))
+				.filter(audit -> auditDayCompare(audit.getDateOfSubmission(), audit.getScheduleSubmissionDate()) != null && auditDayCompare(audit.getDateOfSubmission(), audit.getScheduleSubmissionDate()) <= 0)
 				
 				.peek(audit -> {
 				String licenseeName = userNameToLicenseeName.get(audit.getUserName());
@@ -2948,8 +2948,8 @@ public class DashoboardController {
 		            contentBuilder.append("<tr>")
 		                .append("<td>").append(serialNumber++).append(".</td>")
 		                .append("<td>").append(r.getUserName()).append("</td>")
-		                .append("<td>").append(convertToLocalDate(r.getScheduleSubmissionDate()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))).append("</td>")
-		                .append("<td>").append(convertToLocalDate(r.getDateOfSubmission()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))).append("</td>")
+		                .append("<td>").append(auditDayText(r.getScheduleSubmissionDate())).append("</td>")
+		                .append("<td>").append(auditDayText(r.getDateOfSubmission())).append("</td>")
 		                .append("</tr>");
 		        }
 
@@ -2993,8 +2993,8 @@ public class DashoboardController {
 		
 			List<AnnualAuditScheduleDTO> auditlist = clientServ.getAllAnnualAuditSchedule()
 					.stream()
-					.sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName)
-				            .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate))
+					.sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName, Comparator.nullsLast(Comparator.naturalOrder()))
+				            .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate, Comparator.nullsLast(Comparator.naturalOrder())))
 				        .collect(Collectors.toList());
 
 
@@ -3003,12 +3003,12 @@ public class DashoboardController {
 					
 					
 					Map<String, String> userNameToLicenseeName = ccalist.stream()
-					.collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName));
+					.filter(l -> l.getUserName() != null && l.getLicenseName() != null).collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName, (a, b) -> a));
 					
 					
 					List<AnnualAuditScheduleDTO> alist = auditlist.stream()
 					
-					.filter(audit -> audit.getDateOfSubmission() != null && audit.getDateOfSubmission().after(audit.getScheduleSubmissionDate()))
+					.filter(audit -> auditDayCompare(audit.getDateOfSubmission(), audit.getScheduleSubmissionDate()) != null && auditDayCompare(audit.getDateOfSubmission(), audit.getScheduleSubmissionDate()) > 0)
 					
 					.peek(audit -> {
 					String licenseeName = userNameToLicenseeName.get(audit.getUserName());
@@ -3034,8 +3034,8 @@ public class DashoboardController {
 		
 			List<AnnualAuditScheduleDTO> auditlist = clientServ.getAllAnnualAuditSchedule()
 					.stream()
-					.sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName)
-				            .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate))
+					.sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName, Comparator.nullsLast(Comparator.naturalOrder()))
+				            .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate, Comparator.nullsLast(Comparator.naturalOrder())))
 				        .collect(Collectors.toList());
 
 
@@ -3044,12 +3044,12 @@ public class DashoboardController {
 					
 					
 					Map<String, String> userNameToLicenseeName = ccalist.stream()
-					.collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName));
+					.filter(l -> l.getUserName() != null && l.getLicenseName() != null).collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName, (a, b) -> a));
 					
 					
 					List<AnnualAuditScheduleDTO> alist = auditlist.stream()
 					
-					.filter(audit -> audit.getDateOfSubmission() != null && audit.getDateOfSubmission().after(audit.getScheduleSubmissionDate()))
+					.filter(audit -> auditDayCompare(audit.getDateOfSubmission(), audit.getScheduleSubmissionDate()) != null && auditDayCompare(audit.getDateOfSubmission(), audit.getScheduleSubmissionDate()) > 0)
 					
 					.peek(audit -> {
 					String licenseeName = userNameToLicenseeName.get(audit.getUserName());
@@ -3087,8 +3087,8 @@ public class DashoboardController {
 			            contentBuilder.append("<tr>")
 			                .append("<td>").append(serialNumber++).append(".</td>")
 			                .append("<td>").append(r.getUserName()).append("</td>")
-			                .append("<td>").append(convertToLocalDate(r.getScheduleSubmissionDate()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))).append("</td>")
-			                .append("<td>").append(convertToLocalDate(r.getDateOfSubmission()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))).append("</td>")
+			                .append("<td>").append(auditDayText(r.getScheduleSubmissionDate())).append("</td>")
+			                .append("<td>").append(auditDayText(r.getDateOfSubmission())).append("</td>")
 			                .append("</tr>");
 			        }
 
@@ -3129,14 +3129,14 @@ public class DashoboardController {
 			
 			List<AnnualAuditScheduleDTO> auditlist = clientServ.getAllAnnualAuditSchedule()
 				    .stream()
-				    .sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName)
-				        .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate))
+				    .sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName, Comparator.nullsLast(Comparator.naturalOrder()))
+				        .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate, Comparator.nullsLast(Comparator.naturalOrder())))
 				    .collect(Collectors.toList());
 
 				
 				List<ClientLicenseDetailsDTO> ccalist = clientServ.getAllActiveLicenseDetails();
 				Map<String, String> userNameToLicenseeName = ccalist.stream()
-				    .collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName));
+				    .filter(l -> l.getUserName() != null && l.getLicenseName() != null).collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName, (a, b) -> a));
 
 				
 				auditlist.forEach(audit -> {
@@ -3169,14 +3169,14 @@ public class DashoboardController {
 			
 			List<AnnualAuditScheduleDTO> auditlist = clientServ.getAllAnnualAuditSchedule()
 				    .stream()
-				    .sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName)
-				        .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate))
+				    .sorted(Comparator.comparing(AnnualAuditScheduleDTO::getUserName, Comparator.nullsLast(Comparator.naturalOrder()))
+				        .thenComparing(AnnualAuditScheduleDTO::getScheduleStartDate, Comparator.nullsLast(Comparator.naturalOrder())))
 				    .collect(Collectors.toList());
 
 				
 				List<ClientLicenseDetailsDTO> ccalist = clientServ.getAllActiveLicenseDetails();
 				Map<String, String> userNameToLicenseeName = ccalist.stream()
-				    .collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName));
+				    .filter(l -> l.getUserName() != null && l.getLicenseName() != null).collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName, (a, b) -> a));
 
 				
 				auditlist.forEach(audit -> {
@@ -3213,11 +3213,11 @@ public class DashoboardController {
 		            contentBuilder.append("<tr>")
 		                .append("<td>").append(serialNumber++).append(".</td>")
 		                .append("<td>").append(r.getUserName()).append("</td>")
-		                .append("<td>").append((r.getScheduleStartDate() != null? convertToLocalDate(r.getScheduleStartDate()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy")): "-")).append("</td>")
-		                .append("<td>").append((r.getActualStartDate() != null? convertToLocalDate(r.getActualStartDate()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy")): "-")).append("</td>")
-		                .append("<td>").append((r.getScheduleSubmissionDate() != null? convertToLocalDate(r.getScheduleSubmissionDate()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy")): "-")).append("</td>")
-		                .append("<td>").append((r.getDateOfSubmission() != null? convertToLocalDate(r.getDateOfSubmission()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy")): "-")).append("</td>")
-		                .append("<td>").append((r.getDateOfCompletion() != null? convertToLocalDate(r.getDateOfCompletion()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy")): "-")).append("</td>")
+		                .append("<td>").append((r.getScheduleStartDate() != null? auditDayText(r.getScheduleStartDate()): "-")).append("</td>")
+		                .append("<td>").append((r.getActualStartDate() != null? auditDayText(r.getActualStartDate()): "-")).append("</td>")
+		                .append("<td>").append((r.getScheduleSubmissionDate() != null? auditDayText(r.getScheduleSubmissionDate()): "-")).append("</td>")
+		                .append("<td>").append((r.getDateOfSubmission() != null? auditDayText(r.getDateOfSubmission()): "-")).append("</td>")
+		                .append("<td>").append((r.getDateOfCompletion() != null? auditDayText(r.getDateOfCompletion()): "-")).append("</td>")
 		                .append("</tr>");
 		        }
 
@@ -3293,7 +3293,7 @@ public class DashoboardController {
 		List<AuditAgencySelectionDTO> auditAgencySelected = clientServ.getAllSelectedAuditAgency();
 		
 		List<AuditAgencySelectionDTO> selectedAgency = auditAgencySelected.stream()
-			    .filter(agency -> agency.getAuditAgencyId() != null && agency.getStatus().equals("Active") && agency.getAuditAgencyId().equals(auditAgencyId))
+			    .filter(agency -> agency.getAuditAgencyId() != null && "Active".equals(agency.getStatus()) && agency.getAppAuditId() != null && agency.getAuditAgencyId().equals(auditAgencyId))
 			    .collect(Collectors.toList());
 			
 		
@@ -3308,14 +3308,14 @@ public class DashoboardController {
 				AuditByAuditAgencyDTO obj = new AuditByAuditAgencyDTO();
 				
 				List<ApplicationAuditorsDTO> sapplicationAuditors = applicationAuditors.stream()
-																	.filter((auditor)->auditor.getAppAuditId().getAppAuditId() == ele.getAppAuditId().getAppAuditId())
+																	.filter((auditor)->auditor.getAppAuditId() != null && java.util.Objects.equals(auditor.getAppAuditId().getAppAuditId(), ele.getAppAuditId().getAppAuditId()))
 																	.collect(Collectors.toList());
 				
 				String auditorsName = "";
 				
 				int i=0;
 				for(ApplicationAuditorsDTO a: sapplicationAuditors) {
-					if(a.getStatus().equals("Active")) {
+					if("Active".equals(a.getStatus())) {
 						if(i>0 && i<sapplicationAuditors.size())
 							auditorsName += ", ";
 						auditorsName += a.getFullName();
@@ -3375,14 +3375,14 @@ public class DashoboardController {
 		
 		
 		List<AnnualAuditScheduleDTO> auditlists = clientServ.getAllAnnualAuditSchedule().stream()
-												.filter(audit -> audit.getAuditAgencyId().equals(auditAgencyId))
+												.filter(audit -> auditAgencyId != null && auditAgencyId.equals(audit.getAuditAgencyId()))
 												.collect(Collectors.toList());
 		
 		List<LicenseeAuditorsDTO> annualAuditors = clientServ.getAllActiveAnnualApplicationAuditors();
 		
 		List<ClientLicenseDetailsDTO> ccalist = clientServ.getAllActiveLicenseDetails();
 		Map<String, String> userNameToLicenseeName = ccalist.stream()
-		    .collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName));
+		    .filter(l -> l.getUserName() != null && l.getLicenseName() != null).collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName, (a, b) -> a));
 
 		
 		for(AnnualAuditScheduleDTO a: auditlists) {
@@ -3391,14 +3391,14 @@ public class DashoboardController {
 			AuditByAuditAgencyDTO obj = new AuditByAuditAgencyDTO();
 			
 			List<LicenseeAuditorsDTO> sapplicationAuditors = annualAuditors.stream()
-																.filter((auditor)->auditor.getLicenseeAuditId().getAuditScheduleId().getAuditScheduleId() == a.getAuditScheduleId())
+																.filter((auditor)->auditor.getLicenseeAuditId() != null && auditor.getLicenseeAuditId().getAuditScheduleId() != null && java.util.Objects.equals(auditor.getLicenseeAuditId().getAuditScheduleId().getAuditScheduleId(), a.getAuditScheduleId()))
 																.collect(Collectors.toList());
 			
 			String auditorsName = "";
 			
 			int i=0;
 			for(LicenseeAuditorsDTO a11: sapplicationAuditors) {
-				if(a.getStatus().equals("Active")) {
+				if("Active".equals(a11.getStatus())) {
 					if(i>0 && i<sapplicationAuditors.size())
 						auditorsName += ", ";
 					auditorsName += a11.getFullName();
@@ -3501,7 +3501,7 @@ public class DashoboardController {
 		
 		
 		List<AuditAgencySelectionDTO> selectedAgency = auditAgencySelected.stream()
-			    .filter(agency -> agency.getAuditAgencyId() != null && agency.getStatus().equals("Active") && agency.getAuditAgencyId().equals(auditAgencyId))
+			    .filter(agency -> agency.getAuditAgencyId() != null && "Active".equals(agency.getStatus()) && agency.getAppAuditId() != null && agency.getAuditAgencyId().equals(auditAgencyId))
 			    .collect(Collectors.toList());
 		
 		
@@ -3516,14 +3516,14 @@ public class DashoboardController {
 				AuditByAuditAgencyDTO obj = new AuditByAuditAgencyDTO();
 				
 				List<ApplicationAuditorsDTO> sapplicationAuditors = applicationAuditors.stream()
-																	.filter((auditor)->auditor.getAppAuditId().getAppAuditId() == ele.getAppAuditId().getAppAuditId())
+																	.filter((auditor)->auditor.getAppAuditId() != null && java.util.Objects.equals(auditor.getAppAuditId().getAppAuditId(), ele.getAppAuditId().getAppAuditId()))
 																	.collect(Collectors.toList());
 				
 				String auditorsName = "";
 				
 				int i=0;
 				for(ApplicationAuditorsDTO a: sapplicationAuditors) {
-					if(a.getStatus().equals("Active")) {
+					if("Active".equals(a.getStatus())) {
 						if(i>0 && i<sapplicationAuditors.size())
 							auditorsName += ", ";
 						auditorsName += a.getFullName();
@@ -3583,14 +3583,14 @@ public class DashoboardController {
 		
 		
 		List<AnnualAuditScheduleDTO> auditlists = clientServ.getAllAnnualAuditSchedule().stream()
-												.filter(audit -> audit.getAuditAgencyId().equals(auditAgencyId))
+												.filter(audit -> auditAgencyId != null && auditAgencyId.equals(audit.getAuditAgencyId()))
 												.collect(Collectors.toList());
 		
 		List<LicenseeAuditorsDTO> annualAuditors = clientServ.getAllActiveAnnualApplicationAuditors();
 		
 		List<ClientLicenseDetailsDTO> ccalist = clientServ.getAllActiveLicenseDetails();
 		Map<String, String> userNameToLicenseeName = ccalist.stream()
-		    .collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName));
+		    .filter(l -> l.getUserName() != null && l.getLicenseName() != null).collect(Collectors.toMap(ClientLicenseDetailsDTO::getUserName, ClientLicenseDetailsDTO::getLicenseName, (a, b) -> a));
 
 		
 		for(AnnualAuditScheduleDTO a: auditlists) {
@@ -3599,14 +3599,14 @@ public class DashoboardController {
 			AuditByAuditAgencyDTO obj = new AuditByAuditAgencyDTO();
 			
 			List<LicenseeAuditorsDTO> sapplicationAuditors = annualAuditors.stream()
-																.filter((auditor)->auditor.getLicenseeAuditId().getAuditScheduleId().getAuditScheduleId() == a.getAuditScheduleId())
+																.filter((auditor)->auditor.getLicenseeAuditId() != null && auditor.getLicenseeAuditId().getAuditScheduleId() != null && java.util.Objects.equals(auditor.getLicenseeAuditId().getAuditScheduleId().getAuditScheduleId(), a.getAuditScheduleId()))
 																.collect(Collectors.toList());
 			
 			String auditorsName = "";
 			
 			int i=0;
 			for(LicenseeAuditorsDTO a11: sapplicationAuditors) {
-				if(a.getStatus().equals("Active")) {
+				if("Active".equals(a11.getStatus())) {
 					if(i>0 && i<sapplicationAuditors.size())
 						auditorsName += ", ";
 					auditorsName += a11.getFullName();
@@ -3884,7 +3884,7 @@ public class DashoboardController {
 							//
 							if(indivAddress != null) {
 								AddressDTO add = addressList.stream()
-												 .filter((f)->f.getAddressId() == indivAddress.getIndivAddressDTO().getResidential().getAddressId())
+												 .filter((f)->indivAddress.getIndivAddressDTO() != null && indivAddress.getIndivAddressDTO().getResidential() != null && java.util.Objects.equals(f.getAddressId(), indivAddress.getIndivAddressDTO().getResidential().getAddressId()))
 												 .findFirst()
 												 .orElse(null);
 								
@@ -3948,7 +3948,8 @@ public class DashoboardController {
 	    		String emails = "";
 	    		
 	    		int k=0;
-	    		for(AuditAgencyMobileDTO m: a.getPhoneRecord()) {
+	    		for(AuditAgencyMobileDTO m: a.getPhoneRecord() != null ? a.getPhoneRecord() : java.util.Collections.<AuditAgencyMobileDTO>emptyList()) {
+	    			if(m == null || m.getMobile() == null) { continue; }
 	    			
 	    			if(k>0 && k<a.getPhoneRecord().size())
 	    				mobiles += " / ";
@@ -3970,7 +3971,8 @@ public class DashoboardController {
 	    		}
 	    		
 	    		int r=0;
-	    		for(AuditAgencyEmailDTO m: a.getEmailId()) {
+	    		for(AuditAgencyEmailDTO m: a.getEmailId() != null ? a.getEmailId() : java.util.Collections.<AuditAgencyEmailDTO>emptyList()) {
+	    			if(m == null || m.getEmail() == null) { continue; }
 	    			
 	    			if(r>0 && r<a.getEmailId().size())
 	    				emails += ", ";
@@ -4004,14 +4006,14 @@ public class DashoboardController {
 
 	    	
 	    	Map<Long, AddressDTO> addressMap = addresslist.stream()
-	    	    .collect(Collectors.toMap(AddressDTO::getAddressId, Function.identity()));
+	    	    .filter(ad -> ad.getAddressId() != null).collect(Collectors.toMap(AddressDTO::getAddressId, Function.identity(), (x, y) -> x));
 
 	    	List<CASiteLocationsDTO> list = new ArrayList<>();
 	    	
 	    	for (ClientLicenseDetailsDTO license : licenseelist) {
 	    	    
 	    	    Map<String, AppLocationDTO> locationMap = applocationlist.stream()
-	    	        .filter(location -> location.getIntentAppId().getUserName().trim().equals(license.getUserName().trim()))
+	    	        .filter(location -> location.getIntentAppId() != null && location.getIntentAppId().getUserName() != null && license.getUserName() != null && location.getIntentAppId().getUserName().trim().equals(license.getUserName().trim()) && location.getLocationName() != null)
 	    	        .collect(Collectors.toMap(AppLocationDTO::getLocationName, Function.identity(), (a, b) -> a)); 
 
 	    	    Function<AppLocationDTO, String> decryptAddressId = location -> {
@@ -4176,7 +4178,7 @@ public class DashoboardController {
 							//
 							if(indivAddress != null) {
 								AddressDTO add = addressList.stream()
-												 .filter((f)->f.getAddressId() == indivAddress.getIndivAddressDTO().getResidential().getAddressId())
+												 .filter((f)->indivAddress.getIndivAddressDTO() != null && indivAddress.getIndivAddressDTO().getResidential() != null && java.util.Objects.equals(f.getAddressId(), indivAddress.getIndivAddressDTO().getResidential().getAddressId()))
 												 .findFirst()
 												 .orElse(null);
 								
@@ -4289,7 +4291,8 @@ public class DashoboardController {
 	    		String emails = "";
 	    		
 	    		int k=0;
-	    		for(AuditAgencyMobileDTO m: a.getPhoneRecord()) {
+	    		for(AuditAgencyMobileDTO m: a.getPhoneRecord() != null ? a.getPhoneRecord() : java.util.Collections.<AuditAgencyMobileDTO>emptyList()) {
+	    			if(m == null || m.getMobile() == null) { continue; }
 	    			
 	    			if(k>0 && k<a.getPhoneRecord().size())
 	    				mobiles += " / ";
@@ -4311,7 +4314,8 @@ public class DashoboardController {
 	    		}
 	    		
 	    		int r=0;
-	    		for(AuditAgencyEmailDTO m: a.getEmailId()) {
+	    		for(AuditAgencyEmailDTO m: a.getEmailId() != null ? a.getEmailId() : java.util.Collections.<AuditAgencyEmailDTO>emptyList()) {
+	    			if(m == null || m.getEmail() == null) { continue; }
 	    			
 	    			if(r>0 && r<a.getEmailId().size())
 	    				emails += ", ";
@@ -4395,14 +4399,14 @@ public class DashoboardController {
 
 	    	
 	    	Map<Long, AddressDTO> addressMap = addresslist.stream()
-	    	    .collect(Collectors.toMap(AddressDTO::getAddressId, Function.identity()));
+	    	    .filter(ad -> ad.getAddressId() != null).collect(Collectors.toMap(AddressDTO::getAddressId, Function.identity(), (x, y) -> x));
 
 	    	List<CASiteLocationsDTO> list = new ArrayList<>();
 	    	
 	    	for (ClientLicenseDetailsDTO license : licenseelist) {
 	    	    
 	    	    Map<String, AppLocationDTO> locationMap = applocationlist.stream()
-	    	        .filter(location -> location.getIntentAppId().getUserName().trim().equals(license.getUserName().trim()))
+	    	        .filter(location -> location.getIntentAppId() != null && location.getIntentAppId().getUserName() != null && license.getUserName() != null && location.getIntentAppId().getUserName().trim().equals(license.getUserName().trim()) && location.getLocationName() != null)
 	    	        .collect(Collectors.toMap(AppLocationDTO::getLocationName, Function.identity(), (a, b) -> a)); 
 
 	    	    Function<AppLocationDTO, String> decryptAddressId = location -> {
@@ -4622,4 +4626,68 @@ public class DashoboardController {
     }
 
 	
+
+	/** Compares two dates by calendar day; null when either is missing. */
+	private static Integer auditDayCompare(java.util.Date actual, java.util.Date planned) {
+		if (actual == null || planned == null) {
+			return null;
+		}
+		java.time.ZoneId zone = java.time.ZoneId.systemDefault();
+		return actual.toInstant().atZone(zone).toLocalDate()
+				.compareTo(planned.toInstant().atZone(zone).toLocalDate());
+	}
+
+	private String auditDayText(Date date) {
+		LocalDate day = convertToLocalDate(date);
+		return day == null ? "-" : day.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+	}
+
+	private static long parseIssuedCount(String value) {
+		if (value == null) {
+			return 0L;
+		}
+		String digits = value.replace(",", "").trim();
+		try {
+			return digits.isEmpty() ? 0L : Long.parseLong(digits);
+		} catch (NumberFormatException ex) {
+			return 0L;
+		}
+	}
+
+	/**
+	 * CAs to list in a per-CA eSign/DSC report: every active licensee, plus any CA with figures in the
+	 * period whose licence has since lapsed, so past issuance is not dropped from the report.
+	 */
+	private List<ClientLicenseDetailsDTO> dscReportCAs(List<ClientLicenseDetailsDTO> active, List<DSCeSignIssued> issued) {
+		Map<String, ClientLicenseDetailsDTO> byUser = new java.util.LinkedHashMap<>();
+		for (ClientLicenseDetailsDTO license : active) {
+			if (license != null && license.getUserName() != null) {
+				byUser.putIfAbsent(license.getUserName(), license);
+			}
+		}
+		java.util.Set<String> missing = issued.stream()
+				.map(DSCeSignIssued::getCaUsername)
+				.filter(u -> u != null && !byUser.containsKey(u))
+				.collect(Collectors.toCollection(java.util.LinkedHashSet::new));
+		if (!missing.isEmpty()) {
+			List<ClientLicenseDetailsDTO> all;
+			try {
+				all = clientServ.getAllLicenseDetails();
+			} catch (Exception ex) {
+				all = Collections.emptyList();
+			}
+			for (String userName : missing) {
+				ClientLicenseDetailsDTO license = all == null ? null : all.stream()
+						.filter(l -> l != null && userName.equals(l.getUserName()) && l.getLicenseName() != null)
+						.findFirst().orElse(null);
+				if (license == null) {
+					license = new ClientLicenseDetailsDTO();
+					license.setUserName(userName);
+					license.setLicenseName(userName);
+				}
+				byUser.put(userName, license);
+			}
+		}
+		return new ArrayList<>(byUser.values());
+	}
 }

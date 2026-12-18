@@ -27,6 +27,9 @@ public interface LicenseeAuditservice {
 
 	Optional<AnnualAuditScheduleEntity> recordLicenseeEsign(Long auditScheduleId, String signedDocumentId);
 
+	/** Stores the latest auditor-signed audit report; null starts the auditor eSign round afresh. */
+	Optional<AnnualAuditScheduleEntity> recordAuditorReportEsign(Long auditScheduleId, String signedDocumentId);
+
 	Optional<AnnualAuditScheduleEntity> saveAcceptanceLetter(Long auditScheduleId, String fileName);
 
 }

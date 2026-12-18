@@ -174,7 +174,18 @@ public class AuditAgencySelectionController {
 		AnnualAuditScheduleEntity schedule = scheduleOpt.get();
 		schedule.setAuditAgencyId(auditAgencyId.trim());
 		schedule.setStatus(Constant.STATUS_AGENCY_SELECTION);
-		schedule.setUpdated(new Date());
+		Date now = new Date();
+		// Choosing the agency starts the audit; the report is due three months after the scheduled start.
+		if (schedule.getActualStartDate() == null) {
+			schedule.setActualStartDate(now);
+		}
+		if (schedule.getScheduleSubmissionDate() == null) {
+			java.util.Calendar due = java.util.Calendar.getInstance();
+			due.setTime(schedule.getScheduleStartDate() != null ? schedule.getScheduleStartDate() : now);
+			due.add(java.util.Calendar.MONTH, 3);
+			schedule.setScheduleSubmissionDate(due.getTime());
+		}
+		schedule.setUpdated(now);
 		licenseeAuditservice.addAnnualAudit(schedule);
 	}
 

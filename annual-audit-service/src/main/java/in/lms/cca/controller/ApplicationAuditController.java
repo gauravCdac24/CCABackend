@@ -1197,6 +1197,7 @@ public class ApplicationAuditController {
 			}
 
 			existingActionEntity.setAuditorRemarks(remarks);
+			existingActionEntity.setAuditorDecision(reject ? "REJECTED" : "APPROVED");
 			existingActionEntity.setUpdated(new Date());
 			if (reject) {
 				existingActionEntity.setStatus("Inactive");
@@ -1372,21 +1373,7 @@ public class ApplicationAuditController {
 	            auditReportDocumentService.saveData(auditReportDocumentEntity);
 	        }
 
-	        updateAnnualScheduleStatus(
-	                applicationAuditEntity, applicantUserName, Constant.STATUS_PENDING_LICENSEE_ESIGN);
-
-	        String title = "eSign Acceptance Letter";
-	        String message = "The audit agency has verified the action-taken report. Please login, upload the acceptance letter and digitally sign it.";
-
-	        NotificationsRequest notification = new NotificationsRequest();
-	        notification.setUsername(applicantUserName);
-	        notification.setMessage(message);
-	        notification.setSubject(title);
-	        notification.setNotificationType("Email & Dashboard");
-	        notification.setNotificationDescription("eSign Acceptance Letter");
-	        notification.setRole("ROLE_LICENSEE");
-
-	        notificationServ.sendNotification(notification);
+	        sendToLicenseeForAcceptance(applicationAuditEntity, applicantUserName);
 
 	        return ResponseEntity.ok("NC verification submitted. The licensee can now eSign the acceptance letter.");
 
@@ -1397,9 +1384,9 @@ public class ApplicationAuditController {
 	    }
 	}
 
-	/** Schedule named by the request's schedule header, otherwise the licensee's active audit. */
-	private AnnualAuditScheduleEntity resolveLetterSchedule(String userName) {
-		Long scheduleId = AnnualAuditContext.getAuditScheduleId();
+	/** Schedule named by the request (parameter, then header), otherwise the licensee's active audit. */
+	private AnnualAuditScheduleEntity resolveLetterSchedule(String userName, Long requestedScheduleId) {
+		Long scheduleId = requestedScheduleId != null ? requestedScheduleId : AnnualAuditContext.getAuditScheduleId();
 		AnnualAuditScheduleEntity schedule = null;
 		if (scheduleId != null) {
 			schedule = licenseeAuditservice.getAnnualAuditScheduleById(scheduleId).orElse(null);
@@ -1416,9 +1403,10 @@ public class ApplicationAuditController {
 	}
 
 	@GetMapping("/acceptance-letter-status")
-	public ResponseEntity<?> getAcceptanceLetterStatus(@RequestParam("userName") String userName) {
+	public ResponseEntity<?> getAcceptanceLetterStatus(@RequestParam("userName") String userName,
+			@RequestParam(value = "auditScheduleId", required = false) Long auditScheduleId) {
 		try {
-			AnnualAuditScheduleEntity schedule = resolveLetterSchedule(userName.trim());
+			AnnualAuditScheduleEntity schedule = resolveLetterSchedule(userName.trim(), auditScheduleId);
 			boolean uploaded = hasAcceptanceLetter(schedule);
 			java.util.Map<String, Object> response = new java.util.HashMap<>();
 			response.put("auditScheduleId", schedule != null ? schedule.getAuditScheduleId() : null);
@@ -1426,6 +1414,8 @@ public class ApplicationAuditController {
 			// Without a letter, esignDocumentId is an older signature on the audit report itself.
 			response.put("signedDocId", uploaded ? schedule.getEsignDocumentId() : null);
 			response.put("signedReportDocId", !uploaded && schedule != null ? schedule.getEsignDocumentId() : null);
+			response.put("auditorSignedReportDocId", schedule != null ? schedule.getAuditorReportSignedDocId() : null);
+			response.put("scheduleStatus", schedule != null ? schedule.getStatus() : null);
 			return ResponseEntity.ok(response);
 		} catch (Exception ex) {
 			ex.printStackTrace();
@@ -1436,7 +1426,8 @@ public class ApplicationAuditController {
 
 	@PostMapping("/upload-acceptance-letter")
 	public ResponseEntity<?> uploadAcceptanceLetter(@RequestParam("userName") String userName,
-			@RequestParam("file") MultipartFile file) {
+			@RequestParam("file") MultipartFile file,
+			@RequestParam(value = "auditScheduleId", required = false) Long auditScheduleId) {
 		try {
 			String name = file.getOriginalFilename();
 			byte[] head = file.isEmpty() ? new byte[0] : Arrays.copyOf(file.getBytes(), 5);
@@ -1444,7 +1435,7 @@ public class ApplicationAuditController {
 					|| !"%PDF-".equals(new String(head, java.nio.charset.StandardCharsets.US_ASCII))) {
 				return ResponseEntity.badRequest().body("Please upload the acceptance letter as a PDF.");
 			}
-			AnnualAuditScheduleEntity schedule = resolveLetterSchedule(userName.trim());
+			AnnualAuditScheduleEntity schedule = resolveLetterSchedule(userName.trim(), auditScheduleId);
 			if (schedule == null) {
 				return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Annual audit schedule not found");
 			}
@@ -1463,9 +1454,10 @@ public class ApplicationAuditController {
 	}
 
 	@GetMapping("/download-uploaded-acceptance-letter")
-	public ResponseEntity<?> downloadUploadedAcceptanceLetter(@RequestParam("userName") String userName) {
+	public ResponseEntity<?> downloadUploadedAcceptanceLetter(@RequestParam("userName") String userName,
+			@RequestParam(value = "auditScheduleId", required = false) Long auditScheduleId) {
 		try {
-			AnnualAuditScheduleEntity schedule = resolveLetterSchedule(userName.trim());
+			AnnualAuditScheduleEntity schedule = resolveLetterSchedule(userName.trim(), auditScheduleId);
 			if (!hasAcceptanceLetter(schedule)) {
 				return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
 			}
@@ -1523,6 +1515,512 @@ public class ApplicationAuditController {
 	}
 
 	
+	@Autowired
+	private in.lms.cca.service.Impl.AnnexureA2ReportClient annexureA2ReportClient;
+
+	private static final String ANNUAL_REPORT_HEAD = "<html><head><style>"
+			+ "@page { size: A4 landscape; margin: 28pt 16pt 32pt 16pt; }"
+			+ "body { font-size: 9pt; font-family: 'Times New Roman', serif; }"
+			+ "table { border-collapse: collapse; width: 100%; table-layout: fixed; }"
+			+ "th, td { border: 1px solid black; padding: 3px; vertical-align: top; "
+			+ "word-wrap: break-word; overflow-wrap: anywhere; word-break: break-word; }"
+			+ ".section-title { font-size: 16pt; font-style: italic; font-weight: bold; color: #2f4f6f; }"
+			+ ".summary-title { font-size: 13pt; font-style: italic; font-weight: bold; color: #2f4f6f; }"
+			+ ".subsection-title { font-size: 14pt; font-style: italic; font-weight: bold; color: #6f2020; margin-top: 10px; }"
+			+ ".minor-title { font-size: 12pt; font-style: italic; font-weight: bold; color: #6f2020; margin-top: 10px; }"
+			+ "th { background-color: #d9534f; color: white; font-size: 8pt; }"
+			+ "td { font-size: 8pt; }"
+			+ "</style></head><body>";
+
+	/**
+	 * The annual audit report the auditors eSign, laid out as the fresh-application audit report:
+	 * the NC controls the licensee answered and the auditor reviewed, the summary of non-compliance,
+	 * the verified Annexure A-2, the licensee's action-taken PDFs, then the uploaded cover report and annexures.
+	 */
+	@PostMapping(value = "/download-annual-audit-report")
+	public ResponseEntity<?> downloadAnnualAuditReport(
+			@RequestParam("applicantUserName") String userName,
+			@RequestParam(value = "auditCoverReport", required = false) MultipartFile auditCoverReport,
+			@RequestParam(value = "annexureA5", required = false) MultipartFile annexureA5,
+			@RequestParam(value = "annexureA6", required = false) MultipartFile annexureA6,
+			@RequestParam(value = "annexureVI", required = false) MultipartFile annexureVI) {
+		String applicantUserName = userName == null ? "" : userName.trim();
+		if (applicantUserName.isEmpty()) {
+			return ResponseEntity.badRequest().body("Username is required");
+		}
+		try {
+			LicenseeAuditEntity audit = applicationAuditServ.getByApplicantUserName(applicantUserName);
+			if (audit == null) {
+				return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No annual audit found for " + applicantUserName);
+			}
+			List<AuditReportCriteriaEntity> criteriaRows = auditReportCriteriaService.findByAuditId(audit.getLicenseeAuditId());
+			if (criteriaRows == null) {
+				criteriaRows = new ArrayList<>();
+			}
+			Map<Long, ApplicantActionTakenEntity> actions = actionsOfAudit(audit, applicantUserName);
+			List<AuditCriteriaPayload> tree = applicationAuditorsService.getAllDatas(applicantUserName);
+
+			ByteArrayOutputStream htmlPdf = new ByteArrayOutputStream();
+			HtmlConverter.convertToPdf(annualReportHtml(tree, criteriaRows, actions), htmlPdf, new ConverterProperties());
+
+			ByteArrayOutputStream merged = new ByteArrayOutputStream();
+			try (PdfDocument out = new PdfDocument(new PdfWriter(merged))) {
+				PdfMerger merger = new PdfMerger(out);
+				mergePdf(merger, htmlPdf.toByteArray(), null);
+
+				Long scheduleId = audit.getAuditScheduleId() != null ? audit.getAuditScheduleId().getAuditScheduleId() : null;
+				mergePdf(merger, annexureA2ReportClient.fetchVerifiedAnnexureA2(applicantUserName, scheduleId), null);
+
+				// The licensee's action-taken PDFs, each under a title page naming the file
+				java.util.LinkedHashSet<String> actionFiles = new java.util.LinkedHashSet<>();
+				for (AuditReportCriteriaEntity row : criteriaRows) {
+					ApplicantActionTakenEntity action = actions.get(row.getCriteriaId());
+					if (isReviewedNc(row, action) && hasReportText(action.getActionReport())
+							&& action.getActionReport().trim().toLowerCase().endsWith(".pdf")) {
+						actionFiles.add(action.getActionReport().trim());
+					}
+				}
+				for (String fileName : actionFiles) {
+					mergePdf(merger, readStoredPdf("ApplicantActionTakenFile", fileName), fileName);
+				}
+
+				if (auditCoverReport != null && !auditCoverReport.isEmpty()) {
+					String title = auditCoverReport.getOriginalFilename();
+					mergePdf(merger, auditCoverReport.getBytes(), hasReportText(title) ? title.trim() : "Audit Cover Report");
+				}
+				for (MultipartFile annexure : Arrays.asList(annexureA5, annexureA6, annexureVI)) {
+					if (annexure != null && !annexure.isEmpty()) {
+						mergePdf(merger, annexure.getBytes(), null);
+					}
+				}
+
+				// The auditor's NC evidence for each reviewed control
+				for (AuditReportCriteriaEntity row : criteriaRows) {
+					if (isReviewedNc(row, actions.get(row.getCriteriaId())) && hasReportText(row.getDocument())) {
+						mergePdf(merger, readStoredPdf("AuditorNCFile", row.getDocument().trim()), null);
+					}
+				}
+			}
+
+			ByteArrayOutputStream numbered = addPageNumber(merged.toByteArray());
+			return ResponseEntity.ok()
+					.header("Content-Disposition", "attachment; filename=\"AnnualAuditReport.pdf\"")
+					.contentType(MediaType.APPLICATION_PDF)
+					.body(numbered != null ? numbered.toByteArray() : merged.toByteArray());
+		} catch (Exception ex) {
+			ex.printStackTrace();
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					.body("Error generating the annual audit report: " + ex.getMessage());
+		}
+	}
+
+	/** Adds a PDF, under a title page when a title is given; a missing or unreadable PDF is skipped. */
+	private void mergePdf(PdfMerger merger, byte[] pdf, String title) {
+		if (pdf == null || pdf.length == 0) {
+			return;
+		}
+		try {
+			if (title != null) {
+				ByteArrayOutputStream titlePdf = new ByteArrayOutputStream();
+				HtmlConverter.convertToPdf("<html><head><style>@page { size: A4 landscape; margin: 36pt; }"
+						+ "body { font-family: 'Times New Roman', serif; }"
+						+ ".title { font-size: 14pt; font-weight: bold; text-align: center; margin-top: 40pt; overflow-wrap: anywhere; }"
+						+ "</style></head><body><p class='title'>" + escapeHtml(title) + "</p></body></html>",
+						titlePdf, new ConverterProperties());
+				try (PdfDocument doc = new PdfDocument(new PdfReader(new ByteArrayInputStream(titlePdf.toByteArray())))) {
+					merger.merge(doc, 1, doc.getNumberOfPages());
+				}
+			}
+			try (PdfDocument doc = new PdfDocument(new PdfReader(new ByteArrayInputStream(pdf)))) {
+				merger.merge(doc, 1, doc.getNumberOfPages());
+			}
+		} catch (Exception ex) {
+			System.out.println("Skipping a PDF in the annual audit report" + (title != null ? " (" + title + ")" : "")
+					+ ": " + ex.getMessage());
+		}
+	}
+
+	private byte[] readStoredPdf(String folderName, String fileName) {
+		try {
+			Path folder = Paths.get(Constant.REAL_PATH, folderName).normalize();
+			Path file = folder.resolve(fileName).normalize();
+			return file.startsWith(folder) && Files.isRegularFile(file) ? Files.readAllBytes(file) : null;
+		} catch (Exception ex) {
+			return null;
+		}
+	}
+
+	/** An NC the licensee answered and the auditor has since approved or rejected. */
+	private boolean isReviewedNc(AuditReportCriteriaEntity row, ApplicantActionTakenEntity action) {
+		if (row == null || action == null) {
+			return false;
+		}
+		boolean answered = hasReportText(action.getActionReport()) || hasReportText(action.getRemarks());
+		boolean reviewed = action.getAuditorDecision() != null || action.getAuditorRemarks() != null
+				|| "Inactive".equalsIgnoreCase(action.getStatus());
+		return answered && reviewed;
+	}
+
+	private String annualReportHtml(List<AuditCriteriaPayload> tree, List<AuditReportCriteriaEntity> criteriaRows,
+			Map<Long, ApplicantActionTakenEntity> actions) {
+		Map<String, AuditReportCriteriaEntity> byMasterId = new java.util.HashMap<>();
+		for (AuditReportCriteriaEntity row : criteriaRows) {
+			String id = row.getAuditControlId();
+			if (id != null && id.lastIndexOf('-') >= 0) {
+				byMasterId.putIfAbsent(id.substring(id.lastIndexOf('-') + 1).trim(), row);
+			}
+		}
+
+		StringBuilder html = new StringBuilder(ANNUAL_REPORT_HEAD);
+		StringBuilder summaryRows = new StringBuilder();
+		int summarySerial = 1;
+		boolean anyControl = false;
+
+		html.append("<p class='section-title'>3. <i>Detailed Audit Controls</i></p>");
+		int criteriaIndex = 1;
+		for (AuditCriteriaPayload criteria : tree == null ? new ArrayList<AuditCriteriaPayload>() : tree) {
+			StringBuilder criteriaHtml = new StringBuilder();
+			int subIndex = 1;
+			for (AuditSubCriteriaPayload sub : criteria.getAuditSubCriteria()) {
+				StringBuilder subRows = new StringBuilder();
+				int controlIndex = 1;
+				for (AuditParameterPayload parameter : sub.getAuditParameterPayload()) {
+					StringBuilder parameterRows = new StringBuilder();
+					for (AuditControlPayload control : parameter.getAuditControlPayload()) {
+						String controlKey = "3." + criteriaIndex + "." + subIndex + "." + controlIndex++;
+						AuditReportCriteriaEntity row = control.getAuditControllId() == null ? null
+								: byMasterId.get(control.getAuditControllId().trim());
+						ApplicantActionTakenEntity action = row != null ? actions.get(row.getCriteriaId()) : null;
+						if (!isReviewedNc(row, action)) {
+							continue;
+						}
+						parameterRows.append("<tr><td style='width:7%'>").append(escapeHtml(controlKey)).append("</td>")
+								.append("<td style='width:16%'>").append(nullToEmpty(control.getAuditControl())).append("</td>")
+								.append("<td style='width:14%'>").append(nullToEmpty(control.getAuditCheck())).append("</td>")
+								.append("<td style='width:8%'>").append(breakLongWords(control.getControlType())).append("</td>")
+								.append("<td style='width:10%'>").append(breakLongWords(control.getReferences())).append("</td>")
+								.append("<td style='width:8%'>").append(breakLongWords(row.getCompliance())).append("</td>")
+								.append("<td style='width:12%'>").append(breakLongWords(row.getDocument())).append("</td>")
+								.append("<td style='width:9%'>").append(breakLongWords(row.getRemarks())).append("</td>")
+								.append("<td style='width:8%'>").append(breakLongWords(action.getActionReport())).append("</td>")
+								.append("<td style='width:8%'>").append(breakLongWords(action.getRemarks())).append("</td></tr>");
+
+						String actionTaken = hasReportText(action.getActionReport()) ? action.getActionReport() : action.getRemarks();
+						summaryRows.append("<tr><td style='width:6%'>").append(summarySerial++).append("</td>")
+								.append("<td style='width:10%'>").append(escapeHtml(controlKey)).append("</td>")
+								.append("<td style='width:14%'>").append(breakLongWords(control.getReferences())).append("</td>")
+								.append("<td style='width:28%'>").append(nullToEmpty(control.getAuditControl())).append("</td>")
+								.append("<td style='width:28%'>").append(breakLongWords(actionTaken)).append("</td>")
+								.append("<td style='width:14%'>").append(breakLongWords(row.getCompliance())).append("</td></tr>");
+					}
+					if (parameterRows.length() > 0) {
+						String parameterName = parameter.getAuditParameter();
+						if (hasReportText(parameterName) && !"No Any Parameter Available".equals(parameterName)) {
+							subRows.append("<tr><td colspan='10' style='font-weight: bold;background-color:#d9d9d9;'>")
+									.append(escapeHtml(parameterName)).append("</td></tr>");
+						}
+						subRows.append(parameterRows);
+					}
+				}
+				if (subRows.length() > 0) {
+					criteriaHtml.append("<p class='minor-title'>3.").append(criteriaIndex).append(".").append(subIndex)
+							.append(". <i>").append(escapeHtml(sub.getAuditSubCriteria())).append("</i></p>")
+							.append("<table><tr><th>Control No.</th><th>Control</th><th>Audit Checks</th>")
+							.append("<th>Control Type</th><th>References</th><th>Compliance</th><th>Document</th>")
+							.append("<th>Remarks</th><th>Applicant Document</th><th>Applicant Remarks</th></tr>")
+							.append(subRows).append("</table><p></p>");
+				}
+				subIndex++;
+			}
+			if (criteriaHtml.length() > 0) {
+				anyControl = true;
+				html.append("<p class='subsection-title'><i>3.").append(criteriaIndex).append(". ")
+						.append(escapeHtml(criteria.getAuditCriteria())).append("</i></p>").append(criteriaHtml);
+			}
+			criteriaIndex++;
+		}
+		if (!anyControl) {
+			html.append("<p>No NC controls answered by the licensee and reviewed by the auditor.</p>");
+		}
+
+		html.append("<p class='summary-title'><i>Summary of non-compliance observed</i></p>");
+		if (summaryRows.length() > 0) {
+			html.append("<table><tr><th>S.No.</th><th>Control No.</th><th>Reference(s)</th>")
+					.append("<th>Non-compliance observed</th><th>Action taken by CA, if any</th><th>Remarks</th></tr>")
+					.append(summaryRows).append("</table>");
+		} else {
+			html.append("<p>No NC controls answered by the licensee and reviewed by the auditor.</p>");
+		}
+		return html.append("</body></html>").toString();
+	}
+
+	private static String nullToEmpty(String value) {
+		return value == null ? "" : value;
+	}
+
+	private static boolean hasReportText(String value) {
+		return value != null && !value.trim().isEmpty() && !"undefined".equalsIgnoreCase(value.trim())
+				&& !"null".equalsIgnoreCase(value.trim());
+	}
+
+	/** Escapes the text and lets very long words (file names, ids) wrap inside narrow cells. */
+	private static String breakLongWords(String value) {
+		if (!hasReportText(value)) {
+			return "";
+		}
+		String escaped = escapeHtml(value.trim());
+		StringBuilder broken = new StringBuilder(escaped.length() + 8);
+		int run = 0;
+		for (char c : escaped.toCharArray()) {
+			broken.append(c);
+			if (Character.isWhitespace(c) || c == '-' || c == '/' || c == '.' || c == ',' || c == '_') {
+				run = 0;
+			} else if (++run >= 18) {
+				broken.append('\u200B');
+				run = 0;
+			}
+		}
+		return broken.toString();
+	}
+
+	private static String escapeHtml(String input) {
+		if (input == null) {
+			return "";
+		}
+		return input.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+				.replace("\"", "&quot;").replace("'", "&#39;");
+	}
+
+	/** Auditor verification is complete: the licensee uploads and eSigns the acceptance letter next. */
+	private void sendToLicenseeForAcceptance(LicenseeAuditEntity audit, String applicantUserName) {
+		updateAnnualScheduleStatus(audit, applicantUserName, Constant.STATUS_PENDING_LICENSEE_ESIGN);
+
+		NotificationsRequest notification = new NotificationsRequest();
+		notification.setUsername(applicantUserName);
+		notification.setMessage("The audit agency has verified the action-taken report. Please login, upload the acceptance letter and digitally sign it.");
+		notification.setSubject("eSign Acceptance Letter");
+		notification.setNotificationType("Email & Dashboard");
+		notification.setNotificationDescription("eSign Acceptance Letter");
+		notification.setRole("ROLE_LICENSEE");
+		notificationServ.sendNotification(notification);
+	}
+
+	private static final String ESIGN_PENDING = "PENDING";
+	private static final String ESIGN_COMPLETED = "COMPLETED";
+
+	private static boolean auditorHasSigned(ApplicationAuditorsEntity auditor) {
+		return ESIGN_COMPLETED.equalsIgnoreCase(auditor.getAuditReportEsignStatus());
+	}
+
+	/** As in the fresh-application audit: at least two auditors, and every listed auditor, must eSign. */
+	private static final int MIN_AUDITOR_SIGNATURES = 2;
+
+	private static boolean allAuditorsSigned(List<ApplicationAuditorsEntity> auditors) {
+		if (auditors == null || auditors.size() < MIN_AUDITOR_SIGNATURES) {
+			return false;
+		}
+		return auditors.stream().allMatch(ApplicationAuditController::auditorHasSigned);
+	}
+
+	/** The licensee's NC action-taken rows that belong to this audit, keyed by report criteria id. */
+	private Map<Long, ApplicantActionTakenEntity> actionsOfAudit(LicenseeAuditEntity audit, String userName) {
+		Map<Long, ApplicantActionTakenEntity> lookup = new java.util.HashMap<>();
+		List<ApplicantActionTakenEntity> actions = actionTakenService.getAllApplicationTakenAnyStatus(userName);
+		if (audit == null || actions == null) {
+			return lookup;
+		}
+		for (ApplicantActionTakenEntity action : actions) {
+			AuditReportCriteriaEntity criteria = action.getAuditReportCriteriaEntity();
+			if (criteria != null && criteria.getCriteriaId() != null && criteria.getLicenseeAuditId() != null
+					&& audit.getLicenseeAuditId().equals(criteria.getLicenseeAuditId().getLicenseeAuditId())) {
+				lookup.put(criteria.getCriteriaId(), action);
+			}
+		}
+		return lookup;
+	}
+
+	private List<ApplicationAuditorsEntity> auditorsOf(LicenseeAuditEntity audit) {
+		List<ApplicationAuditorsEntity> auditors = audit == null ? null
+				: applicationAuditorsService.getAllDataByAuditId(audit.getLicenseeAuditId());
+		return auditors == null ? new ArrayList<>() : auditors;
+	}
+
+	private static boolean isAwaitingAuditorVerification(AnnualAuditScheduleEntity schedule) {
+		return schedule != null && Constant.STATUS_NC_ACTION_TAKEN.equalsIgnoreCase(schedule.getStatus());
+	}
+
+	/** Each auditor of the licensee's current annual audit, with whether they have eSigned the audit report. */
+	@GetMapping("/annual-auditor-esign-status")
+	public ResponseEntity<?> getAnnualAuditorEsignStatus(@RequestParam("userName") String userName) {
+		try {
+			LicenseeAuditEntity audit = applicationAuditServ.getByApplicantUserName(userName.trim());
+			if (audit == null) {
+				return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No annual audit found");
+			}
+			AnnualAuditScheduleEntity schedule = audit.getAuditScheduleId();
+			List<ApplicationAuditorsEntity> auditors = auditorsOf(audit);
+			List<Map<String, Object>> rows = new ArrayList<>();
+			int completed = 0;
+			for (ApplicationAuditorsEntity auditor : auditors) {
+				Map<String, Object> row = new java.util.HashMap<>();
+				row.put("appAuditorId", auditor.getAppAuditorId());
+				row.put("auditorName", auditor.getFullName());
+				row.put("certificateType", auditor.getCertificationType());
+				boolean signed = auditorHasSigned(auditor);
+				row.put("esignStatus", signed ? ESIGN_COMPLETED : ESIGN_PENDING);
+				if (signed) {
+					completed++;
+				}
+				rows.add(row);
+			}
+			boolean allComplete = allAuditorsSigned(auditors);
+			String overall = allComplete ? ESIGN_COMPLETED : completed > 0 ? ESIGN_PENDING : "NONE";
+
+			Map<String, Object> response = new java.util.HashMap<>();
+			response.put("auditScheduleId", schedule != null ? schedule.getAuditScheduleId() : null);
+			response.put("auditors", rows);
+			response.put("completedCount", completed);
+			response.put("requiredMinimum", MIN_AUDITOR_SIGNATURES);
+			response.put("allComplete", allComplete);
+			response.put("esignStatus", overall);
+			response.put("canRetryEsign", ESIGN_PENDING.equals(overall) && isAwaitingAuditorVerification(schedule));
+			response.put("scheduleStatus", schedule != null ? schedule.getStatus() : null);
+			response.put("awaitingAuditorVerification", isAwaitingAuditorVerification(schedule));
+			return ResponseEntity.ok(response);
+		} catch (Exception ex) {
+			ex.printStackTrace();
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					.body("Failed to load the auditor eSign status.");
+		}
+	}
+
+	/** Checks one auditor may sign now and says which copy of the report they sign. */
+	@PostMapping("/prepare-annual-auditor-esign")
+	public ResponseEntity<?> prepareAnnualAuditorEsign(@RequestParam("userName") String userName,
+			@RequestParam("appAuditorId") Long appAuditorId) {
+		try {
+			LicenseeAuditEntity audit = applicationAuditServ.getByApplicantUserName(userName.trim());
+			AnnualAuditScheduleEntity schedule = audit != null ? audit.getAuditScheduleId() : null;
+			if (!isAwaitingAuditorVerification(schedule)) {
+				return ResponseEntity.badRequest()
+						.body("The audit report can be eSigned only after the licensee has submitted the action taken on the NCs.");
+			}
+			java.util.Collection<ApplicantActionTakenEntity> actions = actionsOfAudit(audit, userName.trim()).values();
+			if (actions.stream().anyMatch(action -> "Inactive".equalsIgnoreCase(action.getStatus()))) {
+				return ResponseEntity.badRequest()
+						.body("An NC response was rejected. Forward the NCs to the licensee instead of eSigning the report.");
+			}
+			if (actions.isEmpty() || !actions.stream().allMatch(action -> "APPROVED".equals(action.getAuditorDecision()))) {
+				return ResponseEntity.badRequest().body("Please approve every NC control point before eSigning the audit report.");
+			}
+			if (auditorsOf(audit).size() < MIN_AUDITOR_SIGNATURES) {
+				return ResponseEntity.badRequest().body("At least " + MIN_AUDITOR_SIGNATURES
+						+ " auditors must be listed for the audit to eSign the audit report.");
+			}
+			ApplicationAuditorsEntity auditor = auditorsOf(audit).stream()
+					.filter(row -> appAuditorId.equals(row.getAppAuditorId())).findFirst().orElse(null);
+			if (auditor == null) {
+				return ResponseEntity.status(HttpStatus.NOT_FOUND).body("This auditor is not listed for the audit.");
+			}
+			if (auditorHasSigned(auditor)) {
+				return ResponseEntity.badRequest().body("This auditor has already eSigned the audit report.");
+			}
+			String previous = schedule.getAuditorReportSignedDocId();
+			Map<String, Object> response = new java.util.HashMap<>();
+			response.put("auditScheduleId", schedule.getAuditScheduleId());
+			response.put("orgFileId", userName.trim() + "," + schedule.getAuditScheduleId() + "," + appAuditorId);
+			response.put("needsFreshReport", previous == null || previous.isBlank());
+			response.put("previousSignedDocId", previous);
+			return ResponseEntity.ok(response);
+		} catch (Exception ex) {
+			ex.printStackTrace();
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					.body("Failed to prepare the auditor eSign.");
+		}
+	}
+
+	/**
+	 * Called by esign-service once an auditor has signed; id is "userName,auditScheduleId,appAuditorId".
+	 * When the last auditor signs, the report goes to the licensee for acceptance.
+	 */
+	@GetMapping("/annual-auditor-esign-report")
+	public ResponseEntity<?> annualAuditorEsignReport(@RequestParam("id") String id, @RequestParam("did") String did) {
+		try {
+			String decryptedId = EncryptionUtil.decrypt(id);
+			String[] parts = (decryptedId != null ? decryptedId : id).split(",");
+			if (parts.length != 3 || !parts[1].trim().matches("\\d+") || !parts[2].trim().matches("\\d+")) {
+				return ResponseEntity.badRequest().body("Licensee username, audit schedule and auditor are required");
+			}
+			String applicantUserName = parts[0].trim();
+			Long scheduleId = Long.parseLong(parts[1].trim());
+			Long appAuditorId = Long.parseLong(parts[2].trim());
+
+			LicenseeAuditEntity audit = applicationAuditServ.getByApplicantUserName(applicantUserName);
+			AnnualAuditScheduleEntity schedule = audit != null ? audit.getAuditScheduleId() : null;
+			if (schedule == null || !scheduleId.equals(schedule.getAuditScheduleId())
+					|| !isAwaitingAuditorVerification(schedule)) {
+				return ResponseEntity.badRequest().body("No audit report is awaiting auditor eSign for this audit.");
+			}
+			List<ApplicationAuditorsEntity> auditors = auditorsOf(audit);
+			ApplicationAuditorsEntity auditor = auditors.stream()
+					.filter(row -> appAuditorId.equals(row.getAppAuditorId())).findFirst().orElse(null);
+			if (auditor == null) {
+				return ResponseEntity.status(HttpStatus.NOT_FOUND).body("This auditor is not listed for the audit.");
+			}
+
+			String decryptedDid = EncryptionUtil.decrypt(did);
+			String signedDocId = EncryptionUtil.encrypt(decryptedDid != null ? decryptedDid : did);
+			auditor.setAuditReportEsignStatus(ESIGN_COMPLETED);
+			auditor.setAuditReportSignedDocId(signedDocId);
+			auditor.setUpdated(new Date());
+			applicationAuditorsService.updateData(auditor);
+			licenseeAuditservice.recordAuditorReportEsign(scheduleId, signedDocId);
+
+			if (allAuditorsSigned(auditors)) {
+				sendToLicenseeForAcceptance(audit, applicantUserName);
+				return ResponseEntity.ok("All auditors have eSigned. The report is with the licensee for acceptance.");
+			}
+			return ResponseEntity.ok("Auditor eSign recorded.");
+		} catch (Exception ex) {
+			ex.printStackTrace();
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Failed to record the auditor eSign.");
+		}
+	}
+
+	/** An NC response was rejected: the licensee takes action on the NCs again and the eSign round restarts. */
+	@PostMapping("/annual-forward-to-licensee")
+	public ResponseEntity<?> forwardNcToLicensee(@RequestParam("applicantUserName") String applicantUserName) {
+		try {
+			LicenseeAuditEntity audit = applicationAuditServ.getByApplicantUserName(applicantUserName.trim());
+			AnnualAuditScheduleEntity schedule = audit != null ? audit.getAuditScheduleId() : null;
+			if (!isAwaitingAuditorVerification(schedule)) {
+				return ResponseEntity.badRequest().body("The NCs are not awaiting auditor verification.");
+			}
+			for (ApplicationAuditorsEntity auditor : auditorsOf(audit)) {
+				auditor.setAuditReportEsignStatus(null);
+				auditor.setAuditReportSignedDocId(null);
+				applicationAuditorsService.updateData(auditor);
+			}
+			licenseeAuditservice.recordAuditorReportEsign(schedule.getAuditScheduleId(), null);
+			updateAnnualScheduleStatus(audit, applicantUserName.trim(), Constant.STATUS_NC_ISSUED);
+
+			NotificationsRequest notification = new NotificationsRequest();
+			notification.setUsername(applicantUserName.trim());
+			notification.setMessage("The audit agency has rejected your action taken on one or more NCs. Please login and take action on the NCs again.");
+			notification.setSubject("NC Action Rejected By Auditor");
+			notification.setNotificationType("Email & Dashboard");
+			notification.setNotificationDescription("NC Action Rejected By Auditor");
+			notification.setRole("ROLE_LICENSEE");
+			notificationServ.sendNotification(notification);
+
+			return ResponseEntity.ok("NCs forwarded to the licensee for fresh action.");
+		} catch (Exception ex) {
+			ex.printStackTrace();
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+					.body("Failed to forward the NCs to the licensee.");
+		}
+	}
+
 	@GetMapping("/get-all-data")
 	public ResponseEntity<?> getAllData() {
 	    try {
@@ -1619,10 +2117,22 @@ public class ApplicationAuditController {
 	        @RequestParam("remarks") String remarks) {
 		return decide(() -> {
 			annualAuditDecisionService.approveByCommittee(applicantUserName, remarks);
-			notifyLicenseeOfDecision(applicantUserName, "Annual Audit Approved",
-					"Dear Licensee, your annual audit report and acceptance letter have been approved. The annual audit is now completed. CCA-MeitY",
+			notifyLicenseeOfDecision(applicantUserName, "Annual Audit Recommended for Approval",
+					"Dear Licensee, the Review Committee has approved your annual audit report and acceptance letter. It is now with CCA for final approval. CCA-MeitY",
 					false);
-		}, "Annual audit approved.");
+		}, "Annual audit approved and sent to CCA for final approval.");
+	}
+
+	/** CCA's final approval of an annual audit the Review Committee approved. */
+	@PostMapping("/cca-final-approval")
+	public ResponseEntity<?> ccaFinalApproval(@RequestParam("applicantUserName") String applicantUserName) {
+		return decide(() -> {
+			ccaOfficerClient.requireOfficer();
+			annualAuditDecisionService.approveByCca(applicantUserName);
+			notifyLicenseeOfDecision(applicantUserName, "Annual Audit Approved",
+					"Dear Licensee, CCA has approved your annual audit. The annual audit is now completed. CCA-MeitY",
+					false);
+		}, "Annual audit approved. The annual audit is now completed.");
 	}
 
 	private ResponseEntity<?> decide(Runnable decision, String successMessage) {

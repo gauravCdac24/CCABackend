@@ -53,6 +53,26 @@ public class ApplicationAuditorsEntity extends AbstractTimestampEntity{
 
        @Column(name="status",length = 15)
        private String status;
+
+    /** PENDING or COMPLETED: this auditor's eSign of the annual audit report. */
+    @Column(name = "audit_report_esign_status", length = 15)
+    private String auditReportEsignStatus;
+
+    @Column(name = "audit_report_signed_doc_id", length = 100)
+    private String auditReportSignedDocId;
+
+	public String getAuditReportEsignStatus() {
+		return auditReportEsignStatus;
+	}
+	public void setAuditReportEsignStatus(String auditReportEsignStatus) {
+		this.auditReportEsignStatus = auditReportEsignStatus;
+	}
+	public String getAuditReportSignedDocId() {
+		return auditReportSignedDocId;
+	}
+	public void setAuditReportSignedDocId(String auditReportSignedDocId) {
+		this.auditReportSignedDocId = auditReportSignedDocId;
+	}
 	public Long getAppAuditorId() {
 		return appAuditorId;
 	}

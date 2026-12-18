@@ -26,4 +26,7 @@ public interface CessationAppUndertakingRepository extends JpaRepository<Cessati
 	@Query("FROM CessationAppUndertakingEntity a WHERE a.undertakingId = :undertakingId AND a.status='Active'")
 	CessationAppUndertakingEntity getAllDataByUndertakingId(@Param("undertakingId")String undertakingId);
 
+	@Query("FROM CessationAppUndertakingEntity a WHERE a.cessationAppId = :cessationAppId AND a.undertakingId = :undertakingId AND a.status='Active'")
+	List<CessationAppUndertakingEntity> findActiveByCessationAndUndertaking(@Param("cessationAppId") Long cessationAppId, @Param("undertakingId") String undertakingId);
+
 }

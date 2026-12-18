@@ -21,4 +21,7 @@ public interface CessationAppUndertakingService {
 
 	CessationAppUndertakingEntity getAllDataByUndertakingId(String undertakingId);
 
+	/** The application's own document for one checklist item (item ids 1-8 repeat across applications). */
+	CessationAppUndertakingEntity getByCessationAndUndertaking(Long cessationAppId, String undertakingId);
+
 }

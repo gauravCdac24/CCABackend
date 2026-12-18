@@ -51,6 +51,18 @@ public class ApplicantActionTakenEntity extends AbstractTimestampEntity {
 	@Column(name = "status", length = 15)
 	private String status;
 
+	/** APPROVED or REJECTED once the auditor has reviewed this action; null until then. */
+	@Column(name = "auditor_decision", length = 15)
+	private String auditorDecision;
+
+	public String getAuditorDecision() {
+		return auditorDecision;
+	}
+
+	public void setAuditorDecision(String auditorDecision) {
+		this.auditorDecision = auditorDecision;
+	}
+
 	public Long getActionTakenId() {
 		return actionTakenId;
 	}

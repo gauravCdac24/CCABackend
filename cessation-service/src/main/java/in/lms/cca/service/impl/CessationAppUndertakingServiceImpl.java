@@ -82,4 +82,11 @@ public class CessationAppUndertakingServiceImpl implements CessationAppUndertaki
 		return cessationAppUndertakingRepository.getAllDataByUndertakingId(undertakingId);
 	}
 
+
+	@Override
+	public CessationAppUndertakingEntity getByCessationAndUndertaking(Long cessationAppId, String undertakingId) {
+		List<CessationAppUndertakingEntity> matches =
+				cessationAppUndertakingRepository.findActiveByCessationAndUndertaking(cessationAppId, undertakingId);
+		return matches == null || matches.isEmpty() ? null : matches.get(matches.size() - 1);
+	}
 }

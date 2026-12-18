@@ -656,11 +656,19 @@ public class LicenseCessationApplicationController {
 	    	  Map<String, Object> responseData = new HashMap<>();
 		        List<ReviewDocumentEntity> reviewDocuments = reviewDocumentService.getAllData(resolveCessationAppId(cessationAppId));
 		        responseData.put("reviewDocuments", reviewDocuments);
+		        // Checklist items marked for correction in each review, keyed by review id.
+		        Map<Long, List<Long>> flaggedItemsByReview = new HashMap<>();
 		        for(ReviewDocumentEntity documentEntity:reviewDocuments)
 		        {
 		        List<ReviewCessationDocumentEntity> cessationDocuments = cessationDocumentService.getAllData(documentEntity);
 		        responseData.put("cessationDocuments", cessationDocuments);
+		        flaggedItemsByReview.put(documentEntity.getReviewId(), cessationDocuments.stream()
+		                .map(ReviewCessationDocumentEntity::getUndertakingId)
+		                .filter(java.util.Objects::nonNull)
+		                .distinct()
+		                .collect(java.util.stream.Collectors.toList()));
 		        }
+		        responseData.put("flaggedItemsByReview", flaggedItemsByReview);
 	        return ResponseEntity.ok(responseData);
 	    } catch (Exception e) {
 	        e.printStackTrace();
@@ -722,7 +730,10 @@ public class LicenseCessationApplicationController {
 	                System.out.println("Processing file for key: " + formKey);
 	                System.out.println("File Name: " + file.getOriginalFilename());
 	                
-	                CessationAppUndertakingEntity cessationAppUndertakingEntity=appUndertakingService.getAllDataByUndertakingId(undertakingId);
+	                CessationAppUndertakingEntity cessationAppUndertakingEntity=appUndertakingService.getByCessationAndUndertaking(Long.valueOf(cessationAppId), undertakingId);
+	                if (cessationAppUndertakingEntity == null) {
+	                    return;
+	                }
 	 	           
 	                DocumentFileUtil.deleteFile(cessationAppUndertakingEntity.getFilename(), "ChecklistDocument");
 
@@ -770,36 +781,66 @@ public class LicenseCessationApplicationController {
 	@PostMapping(LicenseCessationApplicationAPIs.REJECT_FROM_CCA)
 	public ResponseEntity<?> rejectApplicationForCCA(
 	        @RequestParam("cessationAppId") String cessationAppId,
-	        @RequestParam("remarks") String remarks) {
+	        @RequestParam("remarks") String remarks,
+	        @RequestParam Map<String, String> formData) {
 	    try {
-	    	
-	    	ReviewDocumentEntity documentEntity=reviewDocumentService.getDataByCessationId(cessationAppId);
-	    	documentEntity.setCcaRemarks(remarks);
-	    	documentEntity.setUpdated(new Date());
-	    	
-	    	reviewDocumentService.updateData(documentEntity);
-	    	
-	    	
+	        String resolvedCessationAppId = resolveCessationAppId(cessationAppId);
 	        Optional<LicenseCessationApplicationEntity> licenseCessationOpt =
-	                licenseCessationApplicationService.getByCessationById(cessationAppId);
+	                licenseCessationApplicationService.getByCessationById(resolvedCessationAppId);
 	        if (licenseCessationOpt.isEmpty()) {
 	            return ResponseEntity.status(HttpStatus.NOT_FOUND)
 	                    .body("License cessation application not found for ID: " + cessationAppId);
 	        }
+	        // Checklist items the CCA marked: the licensee may re-upload only these documents.
+	        java.util.Set<Long> flaggedItems = new java.util.LinkedHashSet<>();
+	        formData.forEach((formKey, value) -> {
+	            if (formKey.startsWith("key_")) {
+	                String itemId = formData.get("id_" + formKey.substring(4));
+	                if (itemId != null && !itemId.isBlank()) {
+	                    flaggedItems.add(Long.valueOf(itemId.trim()));
+	                }
+	            }
+	        });
+	        if (flaggedItems.isEmpty()) {
+	            return ResponseEntity.badRequest().body("Mark at least one checklist document to send back to the licensee.");
+	        }
+
+	        ReviewDocumentEntity review = reviewDocumentService.getDataByCessationId(resolvedCessationAppId);
+	        if (review == null) {
+	            ReviewDocumentEntity newReview = new ReviewDocumentEntity();
+	            newReview.setCessationAppId(Long.valueOf(resolvedCessationAppId));
+	            newReview.setStatus("Active");
+	            review = reviewDocumentService.saveData(newReview).orElseThrow();
+	        }
+	        review.setCcaRemarks(remarks);
+	        review.setUpdated(new Date());
+	        reviewDocumentService.updateData(review);
+
+	        java.util.Set<Long> alreadyFlagged = cessationDocumentService.getAllDatas(review).stream()
+	                .map(ReviewCessationDocumentEntity::getUndertakingId)
+	                .collect(java.util.stream.Collectors.toSet());
+	        for (Long itemId : flaggedItems) {
+	            if (alreadyFlagged.contains(itemId)) {
+	                continue;
+	            }
+	            ReviewCessationDocumentEntity flagged = new ReviewCessationDocumentEntity();
+	            flagged.setReviewId(review);
+	            flagged.setUndertakingId(itemId);
+	            flagged.setStatus("Active");
+	            cessationDocumentService.saveData(flagged);
+	        }
+
 	        LicenseCessationApplicationEntity cessationApplication = licenseCessationOpt.get();
 	      	cessationApplication.setStatus("reject_from_cca_officer");
 	        cessationApplication.setUpdated(new Date());
 	        licenseCessationApplicationService.updateAllData(cessationApplication);
-	        return ResponseEntity.ok("License cessation application rejected successfully.");
+	        return ResponseEntity.ok("The application has been sent back to the licensee to re-upload the marked documents.");
 	    } catch (Exception e) {
 	        e.printStackTrace();
 	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-	                .body("An error occurred while rejecting the license cessation application.");
+	                .body("An error occurred while sending the application back to the licensee.");
 	    }
 	}
-
-	
-	
 	@GetMapping(LicenseCessationApplicationAPIs.GET_ALL_DATA_FROM_CCA)
 	public ResponseEntity<?> getAllDataForCCA() {
 		 try {

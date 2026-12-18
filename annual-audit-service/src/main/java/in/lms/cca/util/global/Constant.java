@@ -25,6 +25,8 @@ public class Constant {
 		public static final String STATUS_NC_ACTION_TAKEN = "NC Action taken By Applicant";
 		public static final String STATUS_PENDING_LICENSEE_ESIGN = "Pending Licensee eSign";
 		public static final String STATUS_REVIEW_NC_REPORT = "Review NC Report";
+		/** Approved by the Review Committee; CCA's final approval completes the annual audit. */
+		public static final String STATUS_PENDING_CCA_APPROVAL = "Pending CCA Approval";
 		public static final String STATUS_SEND_TO_REJECTION = "Send To Rejection";
 		public static final String STATUS_COMPLETED = "Completed";
 		public static final String STATUS_REJECTED = "Rejected";
